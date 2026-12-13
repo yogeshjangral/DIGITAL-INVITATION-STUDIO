@@ -29,7 +29,7 @@ import { sample } from '../../../core/invitations';
         <div class="demo">
           <figure>
             <div class="phone">
-              <app-opening [autoplay]="true" [names]="demo.names" (done)="details.scrollIntoView({block:'center'})" />
+              <app-opening [autoplay]="true" [card]="demo" [teaser]="true" (done)="details.scrollIntoView({block:'center'})" />
             </div>
             <figcaption>01 · The 3D opening</figcaption>
           </figure>
@@ -41,7 +41,7 @@ import { sample } from '../../../core/invitations';
             </div>
             <figcaption>02 · Scroll the invite ↓</figcaption>
           </figure>
-          <a class="full" routerLink="/preview/royal-wedding">Open full experience ↗</a>
+          <a class="full" routerLink="/preview/ruby-hour">Open full experience ↗</a>
         </div>
       </app-page-container>
       <div class="glints" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -110,5 +110,5 @@ import { sample } from '../../../core/invitations';
   `,
 })
 export class HeroSectionComponent {
-  protected readonly demo = sample();
+  protected readonly demo = sample('ruby-hour');
 }

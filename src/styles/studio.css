@@ -16,7 +16,7 @@
   }
   .studio-page .screen {
     width:100%;
-    aspect-ratio:0.54;
+    aspect-ratio:9/16;
     overflow-y:auto;
     scrollbar-width:thin;
     background:#fffaf1;

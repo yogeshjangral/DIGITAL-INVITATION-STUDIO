@@ -19,8 +19,8 @@ export async function renderCard(card: Invitation) {
   const ctx=canvas.getContext('2d')!;
   ctx.drawImage(image,0,0,1200,1800);
   ctx.textAlign='center';
-  ctx.fillStyle=card.theme === 'garden' ? '#622535' : '#634229';
-  const middle=card.theme==='palace'?755:910;
+  ctx.fillStyle=card.theme === 'riviera' ? '#674133' : card.theme === 'garden' ? '#622535' : '#634229';
+  const middle=card.theme==='riviera'?717:card.theme==='palace'?755:910;
   const line=(text:string, font:string, y:number) => {
     ctx.font=font;
     ctx.fillText(text,600,y,870);

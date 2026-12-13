@@ -11,7 +11,7 @@ import { DetailsComponent } from '../../shared/experience/details';
     <main tabindex="-1" id="main">
       @if (event(); as card) {
         @if (show()) {
-          <div class="cinema"><app-opening [scene]="card.scene" [names]="card.names" [guest]="true"
+          <div class="cinema"><app-opening [card]="card" [musicEnabled]="card.music" [guest]="true"
             (done)="show.set(false)" /></div>
         } @else {
           <button (click)="replay()">↻ Replay opening</button>
@@ -23,7 +23,7 @@ import { DetailsComponent } from '../../shared/experience/details';
   styles:`
     :host { background:#300b17 url('/assets/images/silk.webp') center/cover fixed; display:block; min-height:100svh; }
     main { max-width:30rem; margin:auto; text-align:center; background:#fffbf4; box-shadow:0 0 80px #36142255; }
-    .cinema { width:min(100%,54svh); aspect-ratio:0.54; margin:auto; }
+    .cinema { width:min(100%,56.25svh); aspect-ratio:9/16; margin:auto; }
     button,p { padding:1rem; color:#722237; }
   `,
 })

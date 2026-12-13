@@ -1,3 +1,4 @@
+import { soundtrack } from './soundtrack';
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -85,8 +86,7 @@ export class DetailsComponent {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly sounding = signal(false);
-  private audio?: AudioContext;
-  private timer?: number;
+  private audio?: HTMLAudioElement;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.stopMusic());
@@ -122,26 +122,14 @@ export class DetailsComponent {
 
   protected music() {
     if (this.sounding()) return this.stopMusic();
-    const ctx = this.audio = new AudioContext();
+    const song=this.audio=new Audio(soundtrack(this.card().template));
+    song.loop=true;
     this.sounding.set(true);
-    let i=0;
-    const next = () => {
-      const tone = ctx.createOscillator(), volume = ctx.createGain(), start=ctx.currentTime;
-      tone.frequency.value = [392,494,587,740,659,587,494,330,392,440,523,659,587,494,440,294][i++ % 16];
-      volume.gain.setValueAtTime(0,start);
-      volume.gain.linearRampToValueAtTime(0.045,start+0.055);
-      volume.gain.exponentialRampToValueAtTime(0.0001,start+2.2);
-      tone.connect(volume).connect(ctx.destination);
-      tone.start();
-      tone.stop(start+2.3);
-    };
-    next();
-    this.timer = window.setInterval(next,550);
+    void song.play().catch(()=>this.stopMusic());
   }
 
   private stopMusic() {
-    clearInterval(this.timer);
-    void this.audio?.close();
+    this.audio?.pause();
     this.audio=undefined;
     this.sounding.set(false);
   }

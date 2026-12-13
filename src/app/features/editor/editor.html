@@ -1,9 +1,9 @@
 <div class="studio-page">
   <div>
     <a class="studio-link" routerLink="/templates">← Browse templates</a>
-    <h1>Invitation Editor</h1>
+    <h1>{{ video(card.template) ? 'Edit video details' : 'Invitation Editor' }}</h1>
     @if (ready()) {
-      <form class="studio-form" (ngSubmit)="save()" ngNativeValidate>
+      <form class="studio-form" (ngSubmit)="save()" ngNativeValidate (input)="edited($event)">
         <section class="panel">
           <label>Design
             <select name="design" [ngModel]="card.template" (ngModelChange)="choose($event)">
@@ -14,15 +14,19 @@
             <label>Paper
               <select name="theme" [(ngModel)]="card.theme">
                 <option value="palace">Royal palace</option><option value="linen">Ivory linen</option>
+                <option value="riviera">Riviera watercolor</option>
                 <option value="garden">Rose garden</option>
               </select>
             </label>
             <label>3D scene
-              <select name="scene" [(ngModel)]="card.scene" (ngModelChange)="showing.set(false)">
+              <select name="scene" [(ngModel)]="card.scene" (ngModelChange)="showing.set(video(card.template))">
+                <option value="riviera">Riviera bow</option>
+                <option value="lanterns">Moonlit Nikah</option>
                 <option value="dance">Velvet waltz</option><option value="cake">Candlelight cake</option>
               </select>
             </label>
           </div>
+          <label><input type="checkbox" name="music" [(ngModel)]="card.music"> Include music in the video and guest invitation</label>
           <label>Names or headline<input name="names" required type="text" maxlength="50" [(ngModel)]="card.names"></label>
           <label>Occasion<input name="occasion" type="text" required maxlength="36" [(ngModel)]="card.occasion"></label>
           <div class="pair">
@@ -31,7 +35,10 @@
           </div>
           <label>Venue or signature<input name="venue" type="text" required maxlength="70" [(ngModel)]="card.venue"></label>
           <label>Address<input name="address" type="text" maxlength="160" [(ngModel)]="card.address"></label>
-          <label>Personal message<textarea name="message" maxlength="1000" [(ngModel)]="card.message"></textarea></label>
+          @if (video(card.template)) {
+            <button type="button" appSecondaryButton class="mobile-preview" (click)="previewVideo()">Preview video ↓</button>
+          }
+          <label>Personal message {{ video(card.template) ? '(guest page)' : '' }}<textarea name="message" maxlength="1000" [(ngModel)]="card.message"></textarea></label>
         </section>
         <details class="panel">
           <summary>Schedule, dress code and guest information</summary>
@@ -41,11 +48,10 @@
           <label>Wishlist<input name="wishlist" type="text" maxlength="250" [(ngModel)]="card.wishlist"></label>
         </details>
         <details class="panel">
-          <summary>Photo, music and RSVP</summary>
+          <summary>Photo and RSVP</summary>
           <label>Event photo<input type="file" accept="image/png,image/jpeg,image/webp" #file (change)="photo(file)"></label>
           <p role="alert">{{ fileError() }}</p>
           @if (card.photo) { <button type="button" class="studio-link" (click)="card.photo=''">Remove photo</button> }
-          <label><input type="checkbox" name="music" [(ngModel)]="card.music"> Offer background music</label>
           <label><input type="checkbox" name="rsvp" [(ngModel)]="card.rsvp"> Collect RSVPs</label>
           @if (card.rsvp) {
             <label><input type="checkbox" name="plus" [(ngModel)]="card.plusOne"> Allow a plus-one</label>
@@ -54,34 +60,34 @@
         <div class="studio-actions mt-6">
           <button appPrimaryButton [disabled]="busy()">{{ studio.user() ? (published ? 'Update live invitation' : 'Save invitation') : 'Register to save' }}</button>
           <button appSecondaryButton type="button" (click)="download()">Download PNG</button>
-          @if (canRecord) {
-            @if (progress() === null) {
-              <button appSecondaryButton type="button" (click)="record()">Download video</button>
-            } @else {
-              <button appSecondaryButton type="button" (click)="cancel()">Cancel recording · {{ progress() }}%</button>
-            }
-          }
           @if (!studio.user()) {
             <a class="studio-link" routerLink="/login" [queryParams]="{resume:card.template}" (click)="remember()">Log in to save</a>
           }
         </div>
-        <p class="mt-3 text-sm">The PNG includes your card details.
-          @if (canRecord) { Keep this tab visible while recording the 12-second silent video. }
-          @else { Video recording is unavailable in this browser. }
-          Photos, music and RSVP are part of the guest link.</p>
+        <p class="mt-3 text-sm">The PNG includes your card details. Photos and RSVP are part of the guest link.</p>
       </form>
     }
     <p role="alert">{{ notice() }}</p>
   </div>
   @if (ready()) {
-    <aside class="preview">
-      <p class="eyebrow">Live preview</p>
+    <aside #viewer class="preview">
+      <p class="eyebrow">{{ video(card.template) ? "Your video" : "Live preview" }}</p>
       <div class="screen">
         @if (showing()) {
-          <app-opening [scene]="card.scene" [names]="card.names" [autoplay]="true" (done)="showing.set(false)" />
+          @for (scene of [card.template + card.scene]; track scene) {
+            <app-opening [card]="card" [musicEnabled]="card.music" [editor]="video(card.template)" [autoplay]="true" (done)="showing.set(false)" />
+          }
         } @else { <app-event-details [card]="card" /> }
       </div>
-      <button appSecondaryButton (click)="showing.set(!showing())">{{ showing() ? 'See event details' : 'Play 3D opening' }}</button>
+      <div class="controls">
+        @if (video(card.template)) {
+          <button appPrimaryButton type="button" (click)="previewVideo()">Preview video</button>
+          @if (showing()) { <button appSecondaryButton type="button" (click)="showing.set(false)">Guest page</button> }
+        } @else {
+          <button appSecondaryButton (click)="showing.set(!showing())">{{ showing() ? 'See event details' : 'Play 3D opening' }}</button>
+        }
+      </div>
+      <app-video-download [card]="card" />
     </aside>
   }
 </div>

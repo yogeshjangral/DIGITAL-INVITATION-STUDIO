@@ -40,6 +40,59 @@ describe('Studio routing', () => {
     expect(preview.querySelector('a')?.getAttribute('href')).toBe('/editor/luxury-floral');
   });
 
+  it('filters the gallery by format and occasion and links each video to its own sample', async () => {
+    const harness = await RouterTestingHarness.create('/templates?format=video');
+    const gallery = harness.routeNativeElement!;
+    expect(gallery.querySelectorAll('.films article')).toHaveLength(5);
+    const intros = gallery.querySelectorAll<HTMLVideoElement>('.films .poster video');
+    expect(intros).toHaveLength(5);
+    for (const clip of intros) {
+      expect(clip.loop && clip.playsInline && clip.defaultMuted).toBe(true);
+      expect(clip.preload).toBe('none');
+      expect(clip.getAttribute('src')).toBe('assets/videos/'+clip.closest('a')!.pathname.split('/').pop()+'-intro.mp4');
+    }
+    expect(gallery.querySelector('.card-grid')).toBeNull();
+    await harness.navigateByUrl('/templates?format=video&category=birthday');
+    expect(gallery.querySelectorAll('.films article')).toHaveLength(1);
+    expect(gallery.querySelector('.poster')?.getAttribute('href')).toBe('/preview/birthday');
+    expect(gallery.querySelector('.films [download]')?.getAttribute('href')).toBe('assets/videos/birthday.mp4');
+    await harness.navigateByUrl('/templates?format=card');
+    expect(gallery.querySelector('.films')).toBeNull();
+    expect(gallery.querySelector('.card-grid')).toBeTruthy();
+  });
+
+  it.each([['ruby-hour','Ruby Hour','dance'],['niqah','Niqah','lanterns'],['pastel-riviera','Pastel Riviera','riviera']])(
+    'links the %s film to its editor and offers video export in both views', async (id, name, scene) => {
+    vi.stubGlobal('VideoEncoder', class {});
+    try {
+      const harness = await RouterTestingHarness.create('/preview/'+id);
+      const preview = harness.routeNativeElement!.querySelector('main')!;
+      expect(preview.querySelector('h1')?.textContent).toContain(name);
+      expect(preview.querySelector('a')?.getAttribute('href')).toBe('/editor/'+id);
+      const film = preview.querySelector('video')!;
+      expect(film.getAttribute('src')).toBe('assets/videos/'+id+'.mp4');
+      expect(film.controls).toBe(true);
+      expect(preview.querySelector('.sound')?.textContent).toContain('Sound on');
+      expect(film.autoplay).toBe(true);
+      expect(preview.querySelector('[download]')?.getAttribute('href')).toBe(film.getAttribute('src'));
+      await harness.navigateByUrl('/editor/'+id);
+      await harness.fixture.whenStable();
+      const editor = harness.routeNativeElement!.querySelector('app-editor')!;
+      expect(editor.querySelector<HTMLSelectElement>('[name=design]')?.value).toBe(id);
+      expect(editor.querySelector<HTMLSelectElement>('[name=scene]')?.value).toBe(scene);
+      expect(editor.querySelector('app-opening')).toBeTruthy();
+      const music = editor.querySelector<HTMLInputElement>('[name=music]')!;
+      expect(music.checked).toBe(true);
+      expect(editor.querySelector('app-video-download')?.textContent).toContain('Music included');
+      music.click();
+      harness.detectChanges();
+      expect(editor.querySelector('app-video-download')?.textContent).toContain('Silent');
+      expect(editor.querySelector('app-video-download button')?.textContent).toContain('Download video');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('opens one FAQ answer at a time and allows collapsing it', async () => {
     const harness = await RouterTestingHarness.create('/');
     const buttons = harness.routeNativeElement!.querySelectorAll<HTMLButtonElement>('app-faq-section button');

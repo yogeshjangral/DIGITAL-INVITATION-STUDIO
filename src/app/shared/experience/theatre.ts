@@ -1,6 +1,13 @@
+import { waltz } from './couple';
 import * as T from 'three';
 
 type XYZ = [number, number, number];
+// The same particles and light positions are used when seeking or encoding.
+function randomSequence() {
+  let state = 113;
+  return () => (state = Math.imul(1664525, state) + 1013904223 >>> 0) / 4294967296;
+}
+
 const tau = Math.PI * 2;
 const material = (color: number, shine = 0) => new T.MeshStandardMaterial({
   color, roughness: 0.66 - shine * 0.38, metalness: shine * 0.6, side: T.DoubleSide,
@@ -27,76 +34,6 @@ function hoop(root: T.Object3D, radius: number, y: number, mat: T.Material, widt
   part(root, new T.TorusGeometry(radius, width, 8, 80), mat, 0,y,0).rotation.x = Math.PI/2;
 }
 
-// Porcelain figures share a turn axis and joined hands, like a wind-up music box.
-function dancers(root: T.Group) {
-  const satin = material(0xffedd9, 0.24), pearl = material(0xfffbea, 0.48);
-  const jacket = material(0x241d2b), hair = material(0x301418), skin = material(0xd69c78);
-  const gold = material(0xf3b451, 0.8);
-  for (const side of [-1, 1]) {
-    const bride = side === -1;
-    const x = side * 0.215;
-    const height = bride ? 1.55 : 1.68;
-    const head = new T.Group();
-    head.position.set(x * 0.82, height, 0);
-    head.rotation.z = -side * 0.14;
-    root.add(head);
-    oval(head, skin, [0,0,0], [0.105,0.143,0.098]);
-    oval(head, hair, [side * 0.023,0.049,0], [0.115,0.115,0.11]);
-    oval(head, hair, [side * 0.071,0,0], [0.059,0.119,0.094]);
-    oval(head, skin, [-side * 0.1,-0.021,0], [0.018,0.02,0.018]);
-    link(root, skin, [x,height-0.24,0], [x*0.83,height-0.09,0],0.06,0.05);
-    if (bride) {
-      oval(head, hair, [-0.124,0.008,0], [0.071,0.08,0.085]);
-      for (let i=0;i<11;i++) {
-        oval(head, pearl, [-0.128,0.054+0.045*Math.sin(i*0.31),0.084*Math.cos(i*0.31)], [0.013,0.014,0.013]);
-      }
-    }
-    for (const z of [-1,1]) {
-      oval(head, hair, [-side*0.092,0,z*0.049], [0.004,0.003,0.018]);
-      oval(head, skin, [0,-0.024,z*0.097], [0.02,0.027,0.012]);
-      if (bride) oval(head, pearl, [0,-0.056,z*0.102], [0.012,0.019,0.012]);
-    }
-  }
-
-  // Pleats fan out at the hem and trail the rotation of the skirt.
-  const profile = [[0.52,0],[0.53,0.035],[0.46,0.19],[0.35,0.5],[0.23,0.81],
-    [0.134,1.01],[0.16,1.19],[0.184,1.27],[0.165,1.33],[0.065,1.36]];
-  const dress = new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),112);
-  const p = dress.getAttribute('position');
-  for (let i=0;i<p.count;i++) {
-    const y=p.getY(i), a=Math.atan2(p.getX(i),p.getZ(i)), flare=Math.max(0,1-y);
-    const fold=1+flare*0.086*Math.sin(a*18+3*y);
-    p.setXYZ(i,p.getX(i)*fold*0.83-0.22*flare,p.getY(i)+0.008,p.getZ(i)*fold);
-  }
-  dress.computeVertexNormals();
-  part(root,dress,satin,-0.22,0,0);
-  oval(root,skin,[-0.215,1.34,0],[0.094,0.055,0.192]);
-  const belt = part(root,new T.TorusGeometry(0.14,0.014,8,48),gold,-0.22,1.016,0);
-  belt.rotation.x=Math.PI/2;
-  belt.scale.x=0.85;
-  for (const z of [-1,1]) {
-    const foot: XYZ = [0.22+z*0.055,0.065,z*0.108];
-    link(root,jacket,foot,[0.22,0.98,z*0.088],0.066,0.108);
-    oval(root,jacket,[foot[0]-0.035,0.046,foot[2]],[0.125,0.047,0.064]);
-  }
-  const coat=part(root,new T.CylinderGeometry(0.222,0.177,0.62,32),jacket,0.215,1.15,0);
-  coat.scale.x=0.68;
-  oval(root,jacket,[0.215,1.447,0],[0.141,0.07,0.225]);
-  oval(root,pearl,[0.099,1.411,0],[0.045,0.118,0.075]);
-  for (const z of [-1,1]) oval(root,jacket,[0.053,1.463,z*0.029],[0.019,0.024,0.032]);
-  function arm(a: XYZ, joint: XYZ, hand: XYZ, suit: boolean) {
-    const mat=suit?jacket:skin, r=suit?0.068:0.043;
-    link(root,mat,a,joint,r*1.12,r*0.9);
-    oval(root,mat,joint,[r*0.91,r*0.91,r*0.91]);
-    link(root,mat,joint,hand,r*0.92,r*0.68);
-    oval(root,skin,hand,[0.042,0.049,0.033]);
-  }
-  arm([-0.21,1.34,0.16],[-0.19,1.27,0.435],[0,1.48,0.52],false);
-  arm([0.205,1.438,0.188],[0.193,1.29,0.46],[0.026,1.49,0.532],true);
-  arm([0.215,1.43,-0.178],[-0.014,1.17,-0.246],[-0.318,1.155,-0.081],true);
-  arm([-0.21,1.34,-0.16],[-0.056,1.28,-0.296],[0.157,1.484,-0.19],false);
-}
-
 function celebration(root: T.Group) {
   const icing=material(0xffefdf), gold=material(0xffc66c,0.8);
   for(let i=0;i<3;i++) {
@@ -112,10 +49,10 @@ function celebration(root: T.Group) {
   }
 }
 
-function curtains(scene: T.Scene) {
-  const velvet = new T.MeshPhongMaterial({color:0x780922, specular:0x9e4041, shininess:22, side:T.DoubleSide});
+function curtains(scene: T.Scene, color: number) {
+  const velvet = new T.MeshPhongMaterial({color, specular:0x6a353c, shininess:9, side:T.DoubleSide});
   const panels = [-1,1].map(side => {
-    const cloth = new T.PlaneGeometry(1,1,88,26);
+    const cloth = new T.PlaneGeometry(1,1,120,24);
     part(scene,cloth,velvet,0,0,1.28);
     return {side,cloth};
   });
@@ -124,10 +61,10 @@ function curtains(scene: T.Scene) {
       const uv=cloth.getAttribute('uv'), pos=cloth.getAttribute('position');
       for(let i=0;i<pos.count;i++){
         const u=uv.getX(i), v=uv.getY(i);
-        const pull=open*(0.52+0.21*Math.sin(v*Math.PI)+0.13*v);
+        const pull=open*(0.625+0.096*Math.sin(v*Math.PI)+0.064*v);
         const x=T.MathUtils.lerp(pull-0.016,1.32,u);
         const angle=u*51+Math.sin(u*16+v*3)+0.5*Math.sin(time*2+v*5)*open;
-        const z=0.076*Math.cos(angle)+0.019*Math.sin(angle*2)+0.03*Math.sin(u*18);
+        const z=0.057*Math.cos(angle)+0.019*Math.sin(angle*2)+0.03*Math.sin(u*18);
         pos.setXYZ(i,x*side,v*4.4-0.75,z+side*0.007);
       }
       pos.needsUpdate=true;
@@ -138,18 +75,18 @@ function curtains(scene: T.Scene) {
 
 // Instanced crystal drops keep the chandelier to a single draw call.
 function chandelier(scene: T.Scene) {
-  const brass=material(0xf0af50,0.88);
-  const crystal = new T.InstancedMesh(new T.OctahedronGeometry(1),material(0xffdda0,0.48),720);
+  const brass=material(0x7c4832,0.88);
+  const crystal = new T.InstancedMesh(new T.OctahedronGeometry(1),material(0xbd8770,0.48),720);
   const dummy=new T.Object3D();
   let index=0;
   for(let ring=0;ring<3;ring++) {
-    const r=0.7-ring*0.21, top=3.05-ring*0.13;
+    const r=1.16-ring*0.31, top=3.53-ring*0.17;
     hoop(scene,r,top,brass,0.018);
     for(let i=0;i<30;i++) {
       const a=tau*i/30;
       for(let j=0;j<8;j++){
-        dummy.position.set(Math.sin(a)*r,top-j*(0.041+0.013*Math.sin(5*a)),-0.12+r*Math.cos(a));
-        dummy.scale.set(0.013,j===7?0.068:0.024,0.013);
+        dummy.position.set(Math.sin(a)*r,top-j*(0.089+0.02*Math.sin(5*a)),-0.12+r*Math.cos(a));
+        dummy.scale.set(0.013,j===7?0.095:0.049,0.013);
         dummy.updateMatrix();
         crystal.setMatrixAt(index++,dummy.matrix);
       }
@@ -158,34 +95,39 @@ function chandelier(scene: T.Scene) {
   scene.add(crystal);
 }
 
-function sparkles(scene:T.Scene) {
-  const geometry=new T.BufferGeometry(), seeds=new Float32Array(14000*3);
-  for(let i=0;i<seeds.length;i++) seeds[i]=Math.random();
+function sparkles(scene:T.Scene, tint: T.Vector3, dancing:boolean) {
+  const geometry=new T.BufferGeometry(), seeds=new Float32Array(62000*3);
+  const random=randomSequence();
+  for(let i=0;i<seeds.length;i++) seeds[i]=random();
   geometry.setAttribute('position',new T.BufferAttribute(seeds,3));
-  const uniforms={time:{value:0},spread:{value:0},resolution:{value:1}};
+  const uniforms={dancing:{value:dancing?1:0},glitterColor:{value:tint},time:{value:0},spread:{value:0},resolution:{value:1}};
   const glitter=new T.ShaderMaterial({
     transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms,
     vertexShader:`
-      uniform float time,spread,resolution;
+      uniform float time,spread,resolution,dancing;
+      uniform vec3 glitterColor;
       varying vec3 tint;
       void main() {
         vec3 p=position;
-        float star=step(.982,p.z);
-        float left=sign(p.x-.5);
-        float drift=spread*(.85+1.45*p.z);
+        float star=step(.997,p.z);
         vec2 xy=p.xy*2.-1.;
-        xy.x+=left*drift+sin(6.*p.y+time*1.5)*.16*spread;
-        xy.y+=spread*(p.z-.42)*1.6;
+        float drift = .15*sin(18.*p.x) + .08*sin(42.*p.x+p.y);
+        float fall = spread*(.66+1.55*p.z+drift);
+        xy.y -= 3.55*fall*fall;
+        xy.x += .08*fall*sin(p.y*16.+p.z*19.+time*2.);
         if(star>.5){
           xy=p.xy*2.-1.;
-          xy.y=mod(xy.y-time*.055+2.,2.)-1.;
-          xy.x+=.08*sin(time+p.x*9.);
+          xy.y=mod(xy.y-time*.075+2.,2.)-1.;
+          xy.x+=.065*sin(time+p.x*9.);
         }
-        float flicker=pow(.5+.5*sin(360.*p.x+time*(2.+p.z*4.)),6.);
-        float intensity=mix(.08+.65*flicker,.24+flicker*.66,star);
-        tint=mix(vec3(.83,.12,.15),vec3(1.,.82,.54),step(.74,p.z))*intensity;
-        gl_Position=vec4(xy,0.,1.);
-        gl_PointSize=resolution*(.9+p.z*1.3+star*flicker*6.);
+        float shimmer=pow(.5+.5*sin(333.*p.x+time*(2.+p.z*4.)),9.);
+        float energy = .44+.35*sin(6.*p.y+3.*p.x)+.14*cos(p.x*18.+p.y*12.);
+        vec3 base = glitterColor*(.22+energy)*(.19+shimmer);
+        tint = mix(base,vec3(1.,.78,.64)*(.17+shimmer),step(.96,p.z));
+        if(star>.5) tint=vec3(1.,.75,.58)*(.25+.85*shimmer);
+        // Once the curtains open, the glitter settles behind the dancers.
+        gl_Position=vec4(xy,0.973*smoothstep(2.1,2.9,time)*dancing,1.);
+        gl_PointSize=resolution*(1.5+p.z*1.6+shimmer*(star*4.+1.));
       }`,
     fragmentShader:`
       varying vec3 tint;
@@ -202,26 +144,50 @@ function sparkles(scene:T.Scene) {
   return uniforms;
 }
 
-export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake') {
+export async function loadPortraits() {
+  const atlas=await new T.TextureLoader().loadAsync('assets/images/wedding-portraits.webp');
+  atlas.colorSpace=T.SRGBColorSpace;
+  atlas.anisotropy=4;
+  return atlas;
+}
+
+export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake', template:string, portraits?:T.Texture) {
+  const midnight = template === 'midnight-vows';
+  const candle = template === 'birthday';
   const renderer = new T.WebGLRenderer({ canvas, antialias:true, alpha:false, powerPreference:'low-power' });
   const scene=new T.Scene();
+  const random=randomSequence();
   const canvasSky = document.createElement('canvas');
   canvasSky.width=512;
   canvasSky.height=1024;
   const sky=canvasSky.getContext('2d')!;
-  const night=sky.createRadialGradient(230,580,10,250,600,520);
-  night.addColorStop(0,'#b95e51');
-  night.addColorStop(0.55,'#54152c');
-  night.addColorStop(1,'#180611');
+  const night=sky.createRadialGradient(240,792,10,250,770,490);
+  night.addColorStop(0,midnight?'#456dc0':candle?'#d28347':'#b45852');
+  night.addColorStop(0.55,midnight?'#132954':candle?'#802747':'#401423');
+  night.addColorStop(1,midnight?'#040b26':candle?'#401934':'#10040b');
   sky.fillStyle=night;
   sky.fillRect(0,0,512,1024);
   for (let i=0;i<32;i++) {
-    const x=Math.random()*512, y=Math.random()*960;
-    const light=sky.createRadialGradient(x,y,0,x,y,Math.random()*38+3);
+    const x=random()*512, y=random()*960;
+    const light=sky.createRadialGradient(x,y,0,x,y,random()*38+3);
     light.addColorStop(0,'#ffd2a23d');
     light.addColorStop(1,'#fbc39100');
     sky.fillStyle=light;
     sky.fillRect(0,0,512,1024);
+  }
+  if (midnight) {
+    sky.fillStyle='#fff1cd';
+    for(let i=0;i<260;i++) {
+      sky.beginPath();
+      sky.arc(random()*512,random()*780,random()*1.6,0,tau);
+      sky.fill();
+    }
+    sky.shadowBlur=25;
+    sky.shadowColor='#ffe8c9';
+    sky.beginPath();
+    sky.arc(390,136,60,-1.06,2.9);
+    sky.bezierCurveTo(386,173,436,132,420,84);
+    sky.fill();
   }
   const skyTexture=new T.CanvasTexture(canvasSky);
   skyTexture.colorSpace=T.SRGBColorSpace;
@@ -231,23 +197,52 @@ export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake') {
   const key=new T.DirectionalLight(0xffdfcc,2.2);
   key.position.set(3,4,3);
   scene.add(key);
-  const rim=new T.PointLight(0xff9576,10,8);
+  const rim=new T.PointLight(midnight?0x9caeff:0xff897a,8,8);
   rim.position.set(-0.8,2.1,-0.9);
   scene.add(rim);
   const light=new T.PointLight(0xffcc95,3,5);
-  light.position.set(0.34,2.6,0.48);
+  light.position.set(0.34,1.85,0.15);
   scene.add(light);
-  const stage=material(0x945450,0.52);
+  const stage=material(midnight?0x243666:candle?0xa35442:0x592037,0.36);
   part(scene,new T.CylinderGeometry(1.18,1.24,0.22,80),stage,0,-0.11,0);
-  for(const y of [0,-0.056,-0.2]) hoop(scene,1.18-y*0.28,y,glow(0xffce91),0.012);
-  hoop(scene,0.9,0.008,glow(0xffd6a6),0.005);
-  oval(scene,material(0x4b2025),[0,0.005,0],[0.72,0.002,0.55]);
+  for(const y of [0,-0.056,-0.2]) hoop(scene,1.18-y*0.28,y,glow(0xffce91),0.006);
+  hoop(scene,0.87,0.008,glow(0xffe2d9),0.016);
+  oval(scene,material(midnight?0x202247:0x441c2a),[0,0.005,0],[0.49,0.002,0.32]);
   const figures=new T.Group();
-  if(kind==='dance') dancers(figures); else celebration(figures);
+  const pose=kind==='dance' && portraits?waltz(figures,portraits):null;
+  if(!pose) celebration(figures);
   scene.add(figures);
-  chandelier(scene);
-  const drawCurtains=curtains(scene);
-  const stars=sparkles(scene);
+  figures.scale.setScalar(kind==='dance' ? 0.666 : 0.74);
+  if (!midnight) chandelier(scene);
+  // Moving follow spots behind the figures, scattered by the stage haze.
+  const haze=new T.ShaderMaterial({
+    uniforms:{time:{value:0},beamColor:{value:midnight?new T.Vector3(.45,.6,1):new T.Vector3(1,.51,.43)}},
+    transparent:true, depthWrite:false, blending:T.AdditiveBlending,
+    vertexShader:`
+      varying vec2 v;
+      void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }
+    `,
+    fragmentShader:`
+      varying vec2 v;
+      uniform float time;
+      uniform vec3 beamColor;
+      float beam(float x) {
+        return .34*exp(-abs(x)*256.)+.12*exp(-abs(x)*36.);
+      }
+      void main(){
+        float x=v.x-.5, y=v.y;
+        float sweep=.21*cos(.66*time);
+        float glow=beam(x-.39+(y-.15)*(.68+sweep))+beam(x+.39-(y-.15)*(.68-sweep));
+        float mist=sin(x*24.+time)*sin(y*29.-time*.54)+.4*cos(57.*y+sin(x*36.+time*.45)*3.);
+        glow+=exp(-abs(y-.18+.02*mist)*8.)*(.29+.09*mist);
+        gl_FragColor=vec4(beamColor,glow);
+      }
+    `,
+  });
+  part(scene,new T.PlaneGeometry(3.3,5.5),haze,0,1.72,-1.31);
+  const drawCurtains=curtains(scene,midnight?0x102151:candle?0x963243:0x51061a);
+  const stars=sparkles(scene,midnight?new T.Vector3(.03,.12,.52):
+    candle?new T.Vector3(.51,.26,.06):new T.Vector3(.43,.009,.054),!!pose);
   let size=0;
   const smooth=(x:number)=>T.MathUtils.smoothstep(x,0,1);
   return {
@@ -261,13 +256,21 @@ export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake') {
         stars.resolution.value=Math.max(1,size/270);
       }
       stars.time.value=t;
-      stars.spread.value=smooth((t-0.52)/2.1);
-      const opened=smooth((t-1.15)/3.3);
+      stars.spread.value=smooth((t-0.82)/2.32);
+      haze.uniforms['time'].value=t;
+      const opened=smooth((t-2.18)/2.8);
       drawCurtains(opened,t);
-      camera.position.set(0.18*Math.sin(t*0.73)*opened,1.58,5.25-0.15*opened);
-      camera.lookAt(0,1.29-0.13*opened,0);
-      figures.rotation.y=0.32+(t-4)*1.18;
-      figures.rotation.z=Math.sin(t*2.2)*0.018;
+      camera.position.set(0.18*Math.sin(t*0.73)*opened,1.92,5.35-0.22*opened);
+      // Frame the faces as the curtains open, then pull back for the full turn.
+      const close=pose ? smooth((t-2.05)/.84)*(1-smooth((t-4.03)/1.42)) : 0;
+      camera.zoom=1+1.68*close;
+      camera.updateProjectionMatrix();
+      camera.lookAt(0,1.45-0.055*opened-.23*close,0);
+      if(pose) pose(t);
+      else {
+        figures.rotation.y=.42*t;
+        figures.position.y=.01*Math.sin(t*3);
+      }
       renderer.render(scene,camera);
     },
     dispose(){
@@ -279,7 +282,9 @@ export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake') {
         }
       });
       skyTexture.dispose();
+      portraits?.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 }

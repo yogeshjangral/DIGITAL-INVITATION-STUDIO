@@ -20,6 +20,8 @@ import type { Invitation } from '../../core/invitations';
     article { display:flex; flex-direction:column; align-items:center; justify-content:center;
       background-size:100% 100%; aspect-ratio:2/3; text-align:center; padding:15% 13% 16%;
       color:#622535; overflow-wrap:anywhere; }
+    .riviera { background-image:url('/assets/images/riviera.webp'); padding:16% 12% 47%; color:#674133; }
+    .riviera h2 { font-size:11cqw; }
     .garden { background-image:url('/assets/images/garden.webp'); }
     .linen { background-image:url('/assets/images/linen.webp'); color:#413c33; }
     .palace { background-image:url('/assets/images/palace.webp'); padding:15% 13% 39%; color:#784820; }

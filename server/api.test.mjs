@@ -55,6 +55,18 @@ test('host drafts, guest replies, messages and newsletter', async t => {
   await guest('guest/'+id,undefined,404);
   await host('events',{id,remove:true});
   assert.equal((await host('events')).length,0);
+  const niqah = {...card,template:'niqah',scene:'lanterns',occasion:'Nikah',music:true};
+  const event = await host('events',{card:niqah,published:true});
+  const published = await guest('guest/'+event.id);
+  assert.equal(published.scene,'lanterns');
+  assert.equal(published.template,'niqah');
+  assert.equal(published.music,true);
+  const riviera = {...card,template:'pastel-riviera',scene:'riviera',theme:'riviera'};
+  const seaside = await host('events',{card:riviera,published:true});
+  const preview = await guest('guest/'+seaside.id);
+  assert.equal(preview.scene,'riviera');
+  assert.equal(preview.theme,'riviera');
+  assert.equal(preview.template,'pastel-riviera');
   await host('logout',{});
   assert.equal(await host('me'),null);
   await host('login',login);

@@ -26,7 +26,7 @@ function invitation(data) {
   for (const key of ['message', 'schedule', 'dress', 'faq', 'wishlist', 'address']) {
     card[key] = field(data[key] ?? '', 1000, false);
   }
-  requireValue(['palace','linen','garden'].includes(card.theme) && ['dance','cake'].includes(card.scene));
+  requireValue(['palace','linen','garden','riviera'].includes(card.theme) && ['dance','cake','lanterns','riviera'].includes(card.scene));
   requireValue(/^\d{4}-\d{2}-\d{2}$/.test(card.date) && /^\d{2}:\d{2}$/.test(card.time)
     && Number.isFinite(Date.parse(card.date + 'T' + card.time)), 'Choose a valid date and time.');
   card.photo = field(data.photo ?? '', 1000000, false);
