@@ -1,0 +1,4 @@
+:host, :host > * { display: block; min-width: 0; }
+:host { background: #fffdf9; }
+app-category-section, app-why-choose-us, app-pricing-section { background: var(--color-ivory); }
+app-invitation-showcase { overflow: clip; }

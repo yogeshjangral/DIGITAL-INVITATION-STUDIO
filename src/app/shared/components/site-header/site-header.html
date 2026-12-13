@@ -1,0 +1,48 @@
+<header (focusout)="onFocusOut($event)" (keydown.escape)="closeMenu(true)">
+  <app-page-container>
+    <app-brand-logo (click)="closeMenu()" />
+    <button
+      #toggle
+      type="button"
+      class="menu-toggle"
+      aria-controls="navigation"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()"
+    >
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+           stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path [attr.d]="menuOpen() ? 'M5 5L19 19M5 19L19 5' : 'M2 5H22M2 12H22M2 19H22'" />
+      </svg>
+    </button>
+    <nav id="navigation" aria-label="Main" [class.open]="menuOpen()">
+      <div class="links">
+        @for (link of links; track link.label) {
+          <a
+            [routerLink]="link.path"
+            [fragment]="link.fragment"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="link.path === '/templates' ? sectionMatch : pageMatch"
+            (click)="closeMenu()"
+          >{{ link.label }}</a>
+        }
+      </div>
+      <div class="actions">
+        @if (studio.user()) {
+          <a appPrimaryButton routerLink="/dashboard" (click)="closeMenu()">My Studio</a>
+        } @else {
+        <a routerLink="/login" routerLinkActive="active" ariaCurrentWhenActive="page"
+           (click)="closeMenu()">Login</a>
+        <a appPrimaryButton routerLink="/register" (click)="closeMenu()">
+          Get Started
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 10h15m-6-6 6 6-6 6" />
+          </svg>
+        </a>
+        }
+      </div>
+    </nav>
+  </app-page-container>
+</header>

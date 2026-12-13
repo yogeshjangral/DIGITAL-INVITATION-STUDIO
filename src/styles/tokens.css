@@ -1,0 +1,37 @@
+@theme static {
+  --color-champagne: #c6a15b;
+  --color-ivory: #f8f5ef;
+  --color-beige: #e9dfd0;
+  --color-charcoal: #242321;
+  --color-white: #ffffff;
+  --color-dusty-rose: #d8b7b0;
+  --color-gold-ink: #846129;
+  --color-muted: #665f56;
+  --color-error: #973d36;
+
+  --font-sans: Inter, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-invitation: "Cormorant Garamond", Georgia, serif;
+
+  --spacing: 0.25rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+  --shadow-card: 0 10px 40px rgb(68 47 18 / 7%);
+  --shadow-button: 0 4px 12px rgb(116 83 21 / 14%);
+}
+
+:root {
+  --gutter: clamp(1rem, 5vw, 5rem);
+  --page-width: 84rem;
+  --section-space: clamp(2.5rem, 6vw, 6rem);
+  --ease-ui: 180ms ease-out;
+}
+
+:root { --header-height: clamp(5rem, 6.2vw, 5.75rem); }
+@media (max-width: 74.99rem) {
+  :root { --header-height: 4.5rem; }
+}

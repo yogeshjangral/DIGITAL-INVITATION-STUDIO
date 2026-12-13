@@ -1,0 +1,62 @@
+<section class="studio-page">
+  <h1>{{ admin() ? 'Admin Dashboard' : 'Customer Dashboard' }}</h1>
+  @if (studio.user(); as user) {
+    <div class="studio-actions mt-6">
+      <span>{{ user.name }}</span>
+      <a appPrimaryButton routerLink="/templates">New invitation</a>
+      <a appSecondaryButton routerLink="/contact" [queryParams]="{custom:'yes'}">Custom design</a>
+      @if (user.admin) {
+        <a class="studio-link" [routerLink]="admin()?'/dashboard':'/admin'">{{ admin()?'My studio':'Admin' }}</a>
+      }
+      <button class="studio-link" (click)="logout()">Log out</button>
+    </div>
+    <p role="status">{{ notice() }}</p>
+    @if (admin()) {
+      @if (user.admin) {
+        <app-inbox />
+        <h2 class="mt-10">Newsletter subscribers</h2>
+        @for (subscriber of subscriptions(); track subscriber.email) { <p>{{ subscriber.email }}</p> }
+      } @else { <p>Studio administrator access is required.</p> }
+    } @else {
+      @for (item of events(); track item.id) {
+        <article class="panel event">
+          <app-card-face [card]="item.card" />
+          <div>
+            <h2>{{ item.card.names }}</h2>
+            <p>{{ item.card.date }} · {{ item.published ? 'Published' : 'Private draft' }}</p>
+            <div class="studio-actions">
+              <a appSecondaryButton [routerLink]="['/editor',item.card.template]" [queryParams]="{edit:item.id}">Edit</a>
+              <button appPrimaryButton [disabled]="busy()" (click)="change(item)">
+                {{ item.published ? 'Unpublish' : 'Publish guest link' }}
+              </button>
+              <button class="studio-link" (click)="download(item.card)">Download PNG</button>
+              <button class="studio-link" [disabled]="busy()" (click)="change(item,true)">Delete</button>
+            </div>
+            @if (item.published) {
+              <a class="guest-link" [routerLink]="['/i',item.id]">{{ link(item) }}</a>
+              @if (local) { <p class="text-sm">Local preview only. Deploy the studio before sending links to other devices.</p> }
+              <div class="studio-actions">
+                <button appSecondaryButton (click)="copy(item)">Copy link</button>
+                @if (!local) { <a appSecondaryButton [href]="whatsapp(item)" target="_blank" rel="noopener">WhatsApp</a> }
+                <button class="studio-link" (click)="load()">Refresh replies</button>
+              </div>
+            }
+            @if (item.card.rsvp || item.replies.length) {
+              <details>
+                <summary>RSVP · {{ count(item) }} attending · {{ item.replies.length }} replies</summary>
+                @for (r of item.replies; track $index) {
+                  <p>{{ r.name }} · {{ r.attending ? 'Attending' : 'Declined' }} {{ r.plusOne ? '+1' : '' }} · {{ r.note }}</p>
+                }
+                @if (item.replies.length) { <button class="studio-link" (click)="export(item)">Export CSV</button> }
+              </details>
+            }
+          </div>
+        </article>
+      } @empty { <p class="mt-6">Choose a design to create your first invitation.</p> }
+      <app-inbox />
+    }
+  } @else {
+    <p>Sign in to manage your invitations and replies.</p>
+    <a appPrimaryButton routerLink="/login">Login</a>
+  }
+</section>

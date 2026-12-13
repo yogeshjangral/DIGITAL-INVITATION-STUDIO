@@ -1,0 +1,80 @@
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-gold-ink);
+    outline-offset: 4px;
+  }
+
+  a, button {
+    transition: color var(--ease-ui), background-color var(--ease-ui),
+      box-shadow var(--ease-ui), border-color var(--ease-ui);
+  }
+
+  button:enabled { cursor: pointer; }
+  :disabled { opacity: 0.55; cursor: not-allowed; }
+  label { font-size: 0.875rem; font-weight: 500; }
+  input, select, textarea { accent-color: var(--color-gold-ink); }
+
+  :where(input:not([type]), input[type="text"], input[type="email"], input[type="tel"],
+    input[type="search"], input[type="password"], input[type="url"], input[type="number"],
+    input[type="date"], select, textarea) {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid #a59a89;
+    border-radius: var(--radius-control);
+    background: var(--color-white);
+  }
+
+  :is(input, select, textarea):hover:enabled { border-color: var(--color-gold-ink); }
+  :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--color-error); }
+  textarea { resize: vertical; min-height: 7rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    min-height: 2.875rem;
+    padding: 0.75rem 1.375rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    font-size: 0.875rem;
+    font-weight: 550;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: transform var(--ease-ui), box-shadow var(--ease-ui),
+      background-color var(--ease-ui), border-color var(--ease-ui);
+  }
+
+  .button:hover:enabled, a.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgb(116 83 21 / 18%);
+  }
+
+  .button:active { transform: none; }
+  .button-primary {
+    background: var(--color-champagne) linear-gradient(110deg, #fff3 0%, transparent 72%);
+    color: var(--color-charcoal);
+    box-shadow: var(--shadow-button);
+  }
+
+  .button-primary:hover:not(:disabled) { background: #d3b172; }
+
+  .button-secondary {
+    color: var(--color-gold-ink);
+    border-color: var(--color-champagne);
+  }
+
+  .button-secondary:hover:not(:disabled) { background: var(--color-beige); }
+}

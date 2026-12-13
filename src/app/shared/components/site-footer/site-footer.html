@@ -1,0 +1,29 @@
+<footer>
+  <app-page-container>
+    <div class="columns">
+      <div class="brand">
+        <app-brand-logo />
+        <p>Beautiful Invitations.<br>Unforgettable Celebrations.</p>
+      </div>
+      <nav aria-label="Quick links">
+        <h2>Quick Links</h2>
+        <div class="quick-links">
+          @for (link of links; track link.path) {
+            <a [routerLink]="link.path">{{ link.label }}</a>
+          }
+        </div>
+      </nav>
+      <div class="contact">
+        <h2>Get in Touch</h2>
+        <a class="studio-link" routerLink="/contact">Message the studio</a><br>
+        <a class="studio-link" routerLink="/contact" [queryParams]="{custom:'yes'}">Custom design brief</a>
+      </div>
+      <div class="social">
+        <h2>My Studio</h2>
+        <a class="studio-link" routerLink="/dashboard">My invitations</a><br>
+        <a class="studio-link" routerLink="/guide">Studio guide</a>
+      </div>
+    </div>
+    <p class="copyright">© {{ year }} Digital Invitation Studio. All rights reserved.</p>
+  </app-page-container>
+</footer>
