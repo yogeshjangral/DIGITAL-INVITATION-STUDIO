@@ -1,5 +1,13 @@
 # Digital Invitation Studio
 
+## Design and asset rights
+
+- Consult Open Design (Local Codex) for every design question, concept, prototype and review. Use the current design brief and compare proposals with the user's requirements. If the integration is unavailable, disclose that and flag the pending review.
+- Apply the user's copyright-free requirement across the storefront, dashboards, demos, every invitation template and guest experience. Cover copy, illustrations, photos, icons, logos, fonts, 3D assets, motion, audio and video.
+- Create original studio-controlled work or use verified public-domain or CC0 material. Do not copy reference designs. For any other third-party license, including open font licenses, obtain explicit user approval before use. Free downloads, royalty-free labels and AI generation alone do not establish clearance.
+- Document the source, creator, rights evidence and any obligations for each asset. Verify commercial use, adaptation, embedding and reuse across paid customer sites. Flag unverified assets for replacement or clearance before publication. Check existing assets before reuse.
+- Keep customer uploads separate from reusable designs. Require confirmation of rights for the specific invitation and never repurpose private or Exclusive material without permission.
+
 ## Working with existing code
 
 - Start code analysis with Codebase Memory MCP. Use `list_projects` to match the current checkout by its full root path, then check `index_status`.
