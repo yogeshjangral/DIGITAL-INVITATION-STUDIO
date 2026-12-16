@@ -1,3 +1,4 @@
+import { seal } from './ornament';
 import { Invitation } from '../../core/invitations';
 
 export function saveFile(blob: Blob, name: string) {
@@ -12,22 +13,24 @@ export async function renderCard(card: Invitation) {
   const image = new Image();
   image.src = 'assets/images/' + card.theme + '.webp';
   await image.decode();
-  await document.fonts.ready;
+  await Promise.all(['500 34px Inter','500 49px "Playfair Display"','italic 500 142px "Cormorant Garamond"']
+    .map(font=>document.fonts.load(font)));
   const canvas = document.createElement('canvas');
   canvas.width=1200;
   canvas.height=1800;
   const ctx=canvas.getContext('2d')!;
   ctx.drawImage(image,0,0,1200,1800);
   ctx.textAlign='center';
-  ctx.fillStyle=card.theme === 'riviera' ? '#674133' : card.theme === 'garden' ? '#622535' : '#634229';
-  const middle=card.theme==='riviera'?717:card.theme==='palace'?755:910;
+  const dark = card.theme==='swans' || card.theme==='jali';
+  ctx.fillStyle=dark ? '#fff8e3' : card.theme==='coast' ? '#153f52' : card.theme==='garden' ? '#622535' : '#634229';
+  const middle=dark || card.theme==='coast' ? 776 : card.theme==='palace' ? 755 : 910;
   const line=(text:string, font:string, y:number) => {
     ctx.font=font;
     ctx.fillText(text,600,y,870);
   };
   line(card.occasion.toUpperCase(),'500 34px Inter',middle-265);
   line(card.names,card.theme==='linen'?'500 108px "Playfair Display"':'italic 500 142px "Cormorant Garamond"',middle-80);
-  line('✦','42px Georgia',middle+10);
+  seal(ctx,600,middle-6,53,dark?'#ffda99':'#ac7638');
   const date = new Date(card.date+'T'+card.time);
   const greeting = card.occasion === 'Greeting Card';
   const stamp = date.toLocaleDateString('en-IN',{dateStyle:'long'}) +

@@ -1,5 +1,4 @@
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
-import { gsap } from 'gsap';
 
 @Directive({ selector: '[appHomeMotion]' })
 export class HomeMotionDirective {
@@ -8,43 +7,36 @@ export class HomeMotionDirective {
   constructor() {
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
-      if (!window.matchMedia || !window.IntersectionObserver) return;
-      const media = gsap.matchMedia();
-      media.add('(prefers-reduced-motion: no-preference)', () => {
-        const hero = gsap.utils.selector(this.root.querySelector('app-hero-section')!);
-        gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.85, clearProps: 'transform,opacity' } })
-          .from(hero('picture'), { y: 18, opacity: 0.25, duration: 1.15 })
-          .from(hero('.eyebrow'), { y: 10, opacity: 0 }, 0)
-          .from(hero('h1 span'), { y: 30, opacity: 0, stagger: 0.12 }, 0.08)
-          .from(hero('.intro'), { y: 16, opacity: 0 }, 0.26)
-          .from(hero('.actions'), { y: 14, opacity: 0 }, 0.38);
-        const shimmer = gsap.to(hero('.glints i'), {
-          y: -12, opacity: 0.15, duration: 2.8, stagger: 0.7, ease: 'sine.inOut', repeat: -1, yoyo: true,
-        });
-
-        // Create every tween in the media context so a route or preference change reverts them.
-        const reveals = new Map<Element, gsap.core.Tween>();
-        const observer = new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (entry.target.localName === 'app-hero-section') {
-              shimmer.paused(!entry.isIntersecting);
-            } else if (entry.isIntersecting) {
-              reveals.get(entry.target)?.play();
-              observer.unobserve(entry.target);
-            }
-          }
-        });
-        observer.observe(this.root.querySelector('app-hero-section')!);
-        for (const element of this.root.querySelectorAll('[data-reveal]')) {
-          reveals.set(element, gsap.from(element, {
-            y: 22, opacity: 0.32, duration: 0.72, ease: 'power2.out',
-            paused: true, clearProps: 'opacity,transform',
-          }));
-          observer.observe(element);
+      if (!window.matchMedia || !window.IntersectionObserver || !Element.prototype.animate) return;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const playing = new Set<Animation>();
+      const reveal = (element:Element,delay=0) => {
+        if (motion.matches) return;
+        const animation = element.animate([
+          {opacity:0,transform:'translateY(20px)'}, {opacity:1,transform:'translateY(0)'}
+        ], {duration:800,delay,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'});
+        playing.add(animation);
+        animation.onfinish = () => playing.delete(animation);
+      };
+      const cancel = () => {
+        playing.forEach(animation=>animation.cancel());
+        playing.clear();
+      };
+      motion.addEventListener('change',cancel);
+      this.root.querySelectorAll('app-hero-section :is(.eyebrow,h1 span,.intro,.actions,.gallery)')
+        .forEach((element,i)=>reveal(element,i*65));
+      const observer = new IntersectionObserver(entries=>{
+        for(const entry of entries) if(entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          reveal(entry.target);
         }
-        return () => observer.disconnect();
       });
-      destroy.onDestroy(() => media.revert());
+      this.root.querySelectorAll('[data-reveal]').forEach(element=>observer.observe(element));
+      destroy.onDestroy(()=>{
+        observer.disconnect();
+        motion.removeEventListener('change',cancel);
+        cancel();
+      });
     });
   }
 }

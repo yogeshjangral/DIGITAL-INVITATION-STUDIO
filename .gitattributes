@@ -1,0 +1,5 @@
+# Keep registered vector bytes identical on Windows and Linux.
+src/assets/**/*.svg text eol=lf
+src/assets/**/*.webp binary
+src/assets/**/*.mp4 binary
+src/assets/**/*.m4a binary

@@ -1,8 +1,8 @@
 import type { Invitation } from '../../core/invitations';
+import { seal } from './ornament';
 import { renderCard } from './files';
-import { makeTheatre, loadPortraits } from './theatre';
-import { rivieraBook } from './riviera';
-import { lanternCourt } from './lanterns';
+import { makeTheatre } from './theatre';
+import { illustratedScene } from './landscapes';
 
 type Context = CanvasRenderingContext2D;
 const gold = '#ffda9e';
@@ -42,91 +42,76 @@ function lettering(ctx: Context, text: string, font: string, y: number, color = 
   ctx.restore();
 }
 
-function rivieraTitles(ctx:Context, card:Invitation, date:Date, t:number) {
-  const ink='#704437', blue='#455f76', rose='#a46552';
-  const fade=(start:number, length=.65)=>ease((t-start)/length);
+function illustratedTitles(ctx: Context, card: Invitation, date: Date, t: number) {
+  const coast = card.scene==='coast', night = card.scene==='jali';
+  const ink = coast ? '#153f52' : '#fff7e3';
+  const accent = coast ? '#854227' : '#ffda99';
   const names=card.names.trim().split(/\s*(?:&|\band\b)\s*/i).filter(Boolean);
-  lettering(ctx,'Together with our families',serif(28),194,blue,fade(3.46),false,303);
-  if(names.length===2) {
-    lettering(ctx,names[0],script(83),301,ink,fade(3.74,1.06),true,382);
-    lettering(ctx,'&',serif(42),354,rose,fade(4.42));
-    lettering(ctx,names[1],script(83),441,ink,fade(4.7,1.06),true,388);
-  } else {
-    lettering(ctx,card.names,script(73),373,ink,fade(3.74,1.35),true,413);
-  }
-  lettering(ctx,card.occasion.toUpperCase(),book(19),498,rose,fade(5.4),false,330);
-  lettering(ctx,date.toLocaleDateString('en-GB',{dateStyle:'long'}),book(34),549,blue,fade(5.75),false,350);
-  lettering(ctx,card.venue,serif(30),598,ink,fade(6.1),false,348);
-}
-
-function courtyardTitles(ctx: Context, card: Invitation, date: Date, t: number) {
-  const fade = (start:number, length=.75)=>ease((t-start)/length);
-  const names = card.names.trim().split(/\s*(?:&|\band\b)\s*/i).filter(Boolean);
+  const pair=names.length===2;
+  const intro=1-ease((t-(night?2:1.1))/.65);
+  const fade=(start:number)=>ease((t-start-(night ? .95 : 0))/.87);
+  const baseline=night?281:238;
   ctx.save();
-  const shade=ctx.createLinearGradient(0,674,0,900);
-  shade.addColorStop(0,'#002c2300');
-  shade.addColorStop(.45,'#002c23ba');
-  shade.addColorStop(1,'#002c23');
-  ctx.fillStyle=shade;
-  ctx.fillRect(0,674,540,286);
-  for(let i=0;i<68;i++) {
-    const x=i*187.1%540, y=(i*117.3+285-t*4)%285;
-    ctx.fillStyle='rgba(255,235,184,'+(.4+.38*Math.sin(t*3+i))+')';
-    ctx.beginPath();
-    ctx.arc(x,y,.5+i%4*.35,0,2*Math.PI);
-    ctx.fill();
+  if (!coast) {
+    ctx.shadowColor = night ? '#082535' : '#531326';
+    ctx.shadowOffsetY = 1;
+    ctx.shadowBlur = 4;
   }
-  ctx.shadowColor='#031429';
-  ctx.shadowBlur=7;
-  if(names.length===2) {
-    lettering(ctx,names[0],book(56),119,gold,fade(2.5),false,342);
-    lettering(ctx,'W E D S',book(17),162,ivory,fade(2.78));
-    lettering(ctx,names[1],book(56),226,gold,fade(2.99),false,368);
-  } else {
-    lettering(ctx,card.names,book(54),176,gold,fade(2.5),false,420);
+  const display=night ? book(63) : coast ? serif(92) : script(89);
+  if(!night) {
+    ctx.save();
+    ctx.strokeStyle=accent;
+    ctx.lineWidth=1.5;
+    ctx.stroke(new Path2D('M218 176Q255 176 270 157Q285 176 322 176 M236 176Q261 176 270 188Q279 176 304 176'));
+    ctx.fillStyle=accent;
+    ctx.fill(new Path2D('M270 166L275 174L270 182L265 174Z'));
+    ctx.restore();
   }
-  const blessing=1-fade(4.6);
-  lettering(ctx,'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','35px serif',769,gold,blessing);
-  lettering(ctx,'Bismillahir Rahmanir Raheem',serif(29),821,ivory,blessing);
-  lettering(ctx,card.occasion.toUpperCase(),book(20),741,gold,fade(5.2));
-  lettering(ctx,date.toLocaleDateString('en-GB',{dateStyle:'long'}),book(34),792,ivory,fade(5.5));
-  lettering(ctx,card.venue,serif(30),835,gold,fade(5.85),false,398);
+  lettering(ctx,card.occasion.toUpperCase().split('').join(' '),book(18),baseline,accent,1,false,302);
+  if(intro>0) {
+    lettering(ctx,pair ? names.map(n=>Array.from(n)[0]).join('  &  ') : card.names,display,402,ink,intro,false,350);
+    lettering(ctx,night ? 'Bismillahir Rahmanir Raheem' : 'An invitation for you',serif(31),482,ink,intro,false,365);
+  }
+  if(pair) {
+    lettering(ctx,names[0],display,night?348:329,ink,fade(1.6),!night,364);
+    lettering(ctx,'&',serif(40),389,accent,fade(2.25));
+    lettering(ctx,names[1],display,night?460:477,ink,fade(2.62),!night,367);
+  } else lettering(ctx,card.names,display,419,ink,fade(1.65),true,390);
+  lettering(ctx,date.toLocaleDateString('en-GB',{dateStyle:'long'}),book(28),533,ink,fade(3.65),false,340);
+  lettering(ctx,card.venue,serif(28),572,ink,fade(4.2),false,315);
   ctx.restore();
 }
 
 function titles(ctx: Context, card: Invitation, date: Date, t: number) {
-  const names = card.names.trim().split(/\s*(?:&|\band\b)\s*/i).filter(Boolean);
-  const pair = names.length === 2;
-  const initials = names.map(n=>Array.from(n)[0]).join('   &   ');
-  const fade = (start: number, length = 0.72) => ease((t-start)/length);
+  const moon=card.scene==='dance';
+  const fade=(start:number)=>ease((t-start)/.85);
   ctx.save();
-  const moon = card.template==='midnight-vows';
-  const height = card.scene==='dance' ? 476+154*fade(4.1,1.3) : 630;
-  const shade = ctx.createLinearGradient(0,0,0,height);
-  shade.addColorStop(0,moon?'#030d290f':'#110008b0');
-  shade.addColorStop(0.4,moon?'#0816379a':'#19010dbd');
-  shade.addColorStop(0.81,'#18030d94');
-  shade.addColorStop(1,'#19010900');
-  ctx.fillStyle = shade;
-  ctx.fillRect(0,0,540,630);
-  ctx.shadowColor = '#170007';
-  ctx.shadowBlur = 9;
-  const intro = 1-fade(0.86,0.75);
-  lettering(ctx,card.occasion.toUpperCase(),book(22),133,gold,intro);
-  lettering(ctx,pair ? initials : card.names,script(82),258,ivory,intro);
-  lettering(ctx,'You’re invited',script(74),741,ivory,intro);
-  lettering(ctx,'✦',book(26),797,gold,intro);
-  lettering(ctx,pair ? 'Together with our families' : 'Please join us',serif(31),85,ivory,fade(1.9));
-  if (pair) {
-    lettering(ctx,names[0],moon?book(73):script(94),185,ivory,fade(2.65,1.25),true,398);
-    lettering(ctx,'&',script(50),247,gold,fade(3.6));
-    lettering(ctx,names[1],moon?book(73):script(94),332,ivory,fade(3.95,1.3),true,398);
+  const shade=ctx.createLinearGradient(0,0,0,522);
+  shade.addColorStop(0,moon?'#0c134277':'#50162fcc');
+  shade.addColorStop(.67,moon?'#0b143990':'#541432a0');
+  shade.addColorStop(1,'#18051600');
+  ctx.fillStyle=shade;
+  ctx.fillRect(0,0,540,522);
+  ctx.shadowColor='#2e1026';
+  ctx.shadowBlur=6;
+  const when=date.toLocaleDateString('en-GB',{dateStyle:'long'});
+  if (moon) {
+    lettering(ctx,card.occasion.toUpperCase(),book(21),102,gold,1,false,380);
+    const names=card.names.split(/\s*(?:&|\band\b)\s*/i);
+    if(names.length===2) {
+      lettering(ctx,names[0],book(63),188,ivory,fade(.2),true,394);
+      lettering(ctx,'&',script(44),236,gold,fade(.95));
+      lettering(ctx,names[1],book(63),301,ivory,fade(1.4),true,394);
+    } else lettering(ctx,card.names,book(67),222,ivory,fade(.2),true,410);
+    lettering(ctx,when,book(32),353,gold,fade(3.2));
+    lettering(ctx,card.venue,serif(28),381,ivory,fade(4),false,400);
   } else {
-    lettering(ctx,card.names,script(95),252,ivory,fade(2.65,1.5),true,405);
+    lettering(ctx,'An invitation for you',script(51),154,ivory,1-fade(1.6));
+    lettering(ctx,card.occasion.toUpperCase(),book(23),125,gold,fade(2.3),false,390);
+    lettering(ctx,card.names,script(92),237+35*(1-fade(1.55)),ivory,fade(1.55),true,410);
+    lettering(ctx,when,book(35),317,ivory,fade(2.9));
+    lettering(ctx,card.venue,serif(30),364,gold,fade(3.7),false,396);
   }
-  lettering(ctx,card.occasion.toUpperCase(),book(21),396,gold,fade(5));
-  lettering(ctx,date.toLocaleDateString('en-GB',{dateStyle:'long'}),book(34),448,ivory,fade(5.45));
-  lettering(ctx,card.venue,serif(31),493,ivory,fade(5.98),false,397);
   ctx.restore();
 }
 
@@ -166,8 +151,8 @@ function monthSheet(event: Date, offset: number) {
 const palettes = {
   wine: { sky:['#911635','#440919','#18030a'], envelope:['#49061c','#6c1027','#8b172e','#6e0e25','#9f203a'] },
   moon: { sky:['#203979','#14254b','#040b1a'], envelope:['#0b1238','#142759','#254377','#142557','#31578e'] },
-  lanterns: { sky:['#126653','#053f34','#021813'], envelope:['#03231f','#074338','#116252','#075044','#18705e'] },
-  riviera: { sky:['#ffefdf','#f6d6cd','#a8c2dc'], envelope:['#875c59','#c78a81','#efb4a8','#dfa197','#fac9be'] },
+  jali: { sky:['#126653','#053f34','#021813'], envelope:['#03231f','#074338','#116252','#075044','#18705e'] },
+  coast: { sky:['#ffefd6','#afdad6','#527f95'], envelope:['#875c59','#c78a81','#efb4a8','#dfa197','#fac9be'] },
 } as const;
 
 function calendar(ctx: Context, sheets: ReturnType<typeof monthSheet>[], t: number, pastel:boolean) {
@@ -175,7 +160,7 @@ function calendar(ctx: Context, sheets: ReturnType<typeof monthSheet>[], t: numb
   ctx.globalAlpha = ease((t-9.25)/0.68);
   ctx.translate(0,(1-ctx.globalAlpha)*55);
   lettering(ctx,'Save the date',script(76),171,pastel?'#704437':ivory);
-  lettering(ctx,'✦',book(24),232,pastel?'#9a6954':gold);
+  seal(ctx,270,221,28,pastel?'#9a6954':gold);
   ctx.translate(60,314);
   ctx.shadowColor='#0d0009';
   ctx.shadowBlur=24;
@@ -253,58 +238,70 @@ function envelope(ctx: Context, card: HTMLCanvasElement, t: number, colors: read
     ctx.beginPath();
     ctx.arc(270,flap,28,0,Math.PI*2);
     ctx.fill();
-    lettering(ctx,'✦',book(26),flap+9,wine);
+    seal(ctx,270,flap,32,wine);
   }
   ctx.restore();
 }
 
-// Small pools of light move along the stage rim, with petals drifting in the updraft.
-function atmosphere(ctx:Context, time:number, moon:boolean, birthday:boolean) {
-  const appear=ease((time-3.2)/1.25);
-  if(!appear) return;
+// A brass date dial for the waltz and a pleated paper rosette for the birthday.
+function dateMedallion(ctx: Context, date: Date, t: number, moon: boolean) {
+  const open=ease((t-9.22)/1.02);
+  const tau=2*Math.PI;
   ctx.save();
-  ctx.globalCompositeOperation='screen';
-  const tint=moon?'160,194,255':'255,171,139';
-  for(let i=0;i<10;i++) {
-    const angle=tau*i/10+time*.33;
-    const x=270+207*Math.cos(angle), y=800+79*Math.sin(angle);
-    const r=69+24*Math.sin(angle*2-time*3);
-    const glow=ctx.createRadialGradient(x,y,0,x,y,r);
-    glow.addColorStop(0,'rgba('+tint+',.55)');
-    glow.addColorStop(.33,'rgba('+tint+',.28)');
-    glow.addColorStop(1,'rgba('+tint+',0)');
-    ctx.fillStyle=glow;
-    ctx.globalAlpha=appear*(.48+.45*Math.sin(time*2+i)**2);
-    ctx.fillRect(x-r,y-r,r*2,r*2);
-  }
-  ctx.globalCompositeOperation='source-over';
-  for(let i=0;i<36;i++) {
-    const fall=(time*(.13+(i%5)*.023)+.618*i)%1;
-    const phase=i*33+time*2;
-    const x=42+(i*193%456)+29*Math.sin(phase*.78)+12*Math.cos(phase);
-    const y=920*fall;
-    const margin=birthday?122:183-61*ease((time-4.03)/1.42);
-    const clear=1-ease((margin-Math.abs(x-270))/36)*ease((birthday ? 119-Math.abs(y-590) : 147-Math.abs(y-570))/36);
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.rotate(phase*.75);
-    ctx.scale(1+.27*Math.cos(phase),.7*Math.sin(phase*1.36));
-    ctx.globalAlpha=clear*appear*.86*Math.sin(Math.PI*fall);
-    ctx.fillStyle=moon?'#b2d8ff':i%3===0?'#fce1a9':'#f79093';
-    if(birthday) ctx.fillRect(-3,-6,6,12);
-    else {
+  ctx.globalAlpha=open;
+  lettering(ctx,moon?'Save the date':'Join us on',script(72),176);
+  ctx.translate(270,477);
+  if (moon) {
+    ctx.strokeStyle=gold;
+    for (const r of [186,213]) {
       ctx.beginPath();
-      ctx.moveTo(-6,0);
-      ctx.bezierCurveTo(-1,-8,8,-5,6,0);
-      ctx.bezierCurveTo(4,4,0,6,-6,0);
+      ctx.arc(0,0,r,-Math.PI/2,-Math.PI/2+tau*open);
+      ctx.stroke();
+    }
+    ctx.rotate((1-open)*1.7);
+    for (let i=0;i<60;i++) {
+      ctx.rotate(tau/60);
+      ctx.fillStyle=gold;
+      if (i%5===0) seal(ctx,0,-199,16,gold);
+      else ctx.fillRect(-.75,-204,1.5,9);
+    }
+    ctx.rotate(.5*t);
+    for (let i=0;i<2;i++) {
+      ctx.rotate(Math.PI);
+      ctx.shadowColor=gold;
+      ctx.shadowBlur=16;
+      ctx.beginPath();
+      ctx.arc(0,-213,5,0,tau);
       ctx.fill();
     }
-    ctx.restore();
+  } else {
+    for(let i=0;i<64;i++) {
+      ctx.rotate(tau/64);
+      const fold=ease((t-9.2-(i%16)*.045)/.62);
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      const edge=(r:number)=>163+(r-163)*fold;
+      ctx.lineTo(0,-edge(i%2?232:208));
+      const r=edge(i%2?208:232);
+      ctx.lineTo(r*Math.sin(tau/64),-r*Math.cos(tau/64));
+      ctx.fillStyle=['#f3a997','#cd5b63','#ffd39a','#e78a6c'][i%4];
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(0,0,164,0,tau);
+    ctx.fillStyle=wine;
+    ctx.fill();
+    ctx.strokeStyle=gold;
+    ctx.lineWidth=4;
+    ctx.stroke();
   }
   ctx.restore();
+  const reveal=(start:number)=>ease((t-start)/.56);
+  lettering(ctx,date.toLocaleString('en-GB',{month:'long'}),serif(47),411,gold,reveal(9.74),false,246);
+  lettering(ctx,String(date.getDate()),book(108),528,ivory,reveal(10.04));
+  lettering(ctx,String(date.getFullYear()),book(32),589,gold,reveal(10.36));
+  lettering(ctx,date.toLocaleString('en-GB',{weekday:'long'}),serif(46),800,ivory,reveal(10.72));
 }
-
-const tau=2*Math.PI;
 
 // One time-based renderer for playback, scrubbing and encoding. Controls stay outside the canvas.
 export async function makeFilm(surface: HTMLCanvasElement, card: Invitation) {
@@ -312,20 +309,20 @@ export async function makeFilm(surface: HTMLCanvasElement, card: Invitation) {
   if (!Number.isFinite(date.valueOf())) throw Error('Enter an event date and time.');
   await Promise.all([script(96),serif(31),book(35),'500 17px Inter'].map(font=>document.fonts.load(font)));
   let still = await renderCard(card);
-  let sheets = [-3,-2,-1,0].map(offset=>monthSheet(date,offset));
+  const makeSheets = () => card.scene==='dance' || card.scene==='cake'
+    ? [] : [-3,-2,-1,0].map(offset=>monthSheet(date,offset));
+  let sheets = makeSheets();
   const ctx = surface.getContext('2d',{alpha:false})!;
   ctx.scale(surface.width/540,surface.height/960);
-  const stage = canvas(surface.width,surface.height);
-  const portraits=card.scene==='dance' ? await loadPortraits() : undefined;
-  const courtyard = card.scene==='lanterns';
-  const pastel = card.scene==='riviera';
-  const theatre: {frame(t:number):void; dispose():void; engrave?(names:string):void} =
-    card.scene==='riviera' ? await rivieraBook(stage,card.names)
-    : card.scene==='lanterns' ? await lanternCourt(stage)
-    : makeTheatre(stage,card.scene,card.template,portraits);
+  const scene = card.scene;
+  const stage = scene==='dance' || scene==='cake' ? canvas(surface.width,surface.height) : undefined;
+  const theatre = stage && (scene==='dance' || scene==='cake')
+    ? makeTheatre(stage,scene,card.template)
+    : undefined;
+  const paint = scene==='dance' || scene==='cake' ? undefined : illustratedScene(scene);
   const velvet = ctx.createRadialGradient(100,510,20,266,433,588);
-  const moon = card.template==='midnight-vows';
-  const palette = pastel ? palettes.riviera : courtyard ? palettes.lanterns : moon ? palettes.moon : palettes.wine;
+  const moon = scene==='dance';
+  const palette = scene==='coast' || scene==='jali' ? palettes[scene] : moon ? palettes.moon : palettes.wine;
   velvet.addColorStop(0,palette.sky[0]);
   velvet.addColorStop(.55,palette.sky[1]);
   velvet.addColorStop(1,palette.sky[2]);
@@ -335,20 +332,19 @@ export async function makeFilm(surface: HTMLCanvasElement, card: Invitation) {
       const nextStill = await renderCard(next);
       if (card.date !== next.date) {
         date = new Date(next.date+'T'+next.time);
-        sheets = [-3,-2,-1,0].map(offset=>monthSheet(date,offset));
+        sheets = makeSheets();
       }
-      theatre.engrave?.(next.names);
       still = nextStill;
       card = next;
     },
     frame(t: number) {
       if (t<9.86) {
-        theatre.frame(t);
-        ctx.drawImage(stage,0,0,540,960);
-        if (pastel) rivieraTitles(ctx,card,date,t);
-        else if (courtyard) courtyardTitles(ctx,card,date,t);
-        else {
-          atmosphere(ctx,t,moon,card.scene==='cake');
+        if (paint) {
+          paint(ctx,t);
+          illustratedTitles(ctx,card,date,t);
+        } else if (stage && theatre) {
+          theatre.frame(t);
+          ctx.drawImage(stage,0,0,540,960);
           titles(ctx,card,date,t);
         }
       }
@@ -368,12 +364,13 @@ export async function makeFilm(surface: HTMLCanvasElement, card: Invitation) {
         if (t<13.8) {
           ctx.save();
           ctx.translate(0,-802*ease((t-13)/0.8));
-          calendar(ctx,sheets,t,pastel);
+          if (theatre) dateMedallion(ctx,date,t,moon);
+          else calendar(ctx,sheets,t,scene==='coast');
           ctx.restore();
         }
         if (t>13.35) envelope(ctx,still,t,palette.envelope);
       }
     },
-    dispose: () => theatre.dispose(),
+    dispose: () => theatre?.dispose(),
   };
 }

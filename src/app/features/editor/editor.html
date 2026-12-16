@@ -14,15 +14,18 @@
             <label>Paper
               <select name="theme" [(ngModel)]="card.theme">
                 <option value="palace">Royal palace</option><option value="linen">Ivory linen</option>
-                <option value="riviera">Riviera watercolor</option>
+                <option value="swans">Petals on Pichola</option>
+                <option value="coast">Lemon Tide</option>
+                <option value="jali">Eight Stars at Dusk</option>
                 <option value="garden">Rose garden</option>
               </select>
             </label>
-            <label>3D scene
+            <label>Opening scene
               <select name="scene" [(ngModel)]="card.scene" (ngModelChange)="showing.set(video(card.template))">
-                <option value="riviera">Riviera bow</option>
-                <option value="lanterns">Moonlit Nikah</option>
-                <option value="dance">Velvet waltz</option><option value="cake">Candlelight cake</option>
+                <option value="swans">Unfolding water lilies</option>
+                <option value="coast">Lemon harbour</option>
+                <option value="jali">Eight-point mosaic</option>
+                <option value="dance">Sapphire waltz</option><option value="cake">Candlelight cake</option>
               </select>
             </label>
           </div>
@@ -49,16 +52,20 @@
         </details>
         <details class="panel">
           <summary>Photo and RSVP</summary>
-          <label>Event photo<input type="file" accept="image/png,image/jpeg,image/webp" #file (change)="photo(file)"></label>
+          <label>Event photo<input type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="photo-rights" #file (change)="photo(file)"></label>
+          <p id="photo-rights" class="text-sm">Choose a photo you took or have permission to share. Anyone with the published guest link can see it.</p>
           <p role="alert">{{ fileError() }}</p>
-          @if (card.photo) { <button type="button" class="studio-link" (click)="card.photo=''">Remove photo</button> }
+          @if (card.photo) { <button type="button" class="studio-link" (click)="card.photo=''; confirmed=false">Remove photo</button> }
           <label><input type="checkbox" name="rsvp" [(ngModel)]="card.rsvp"> Collect RSVPs</label>
           @if (card.rsvp) {
             <label><input type="checkbox" name="plus" [(ngModel)]="card.plusOne"> Allow a plus-one</label>
           }
         </details>
+        @if (published) {
+          <label class="text-sm"><input type="checkbox" name="rights" required [(ngModel)]="confirmed"> I own or have permission to publish and share all content I added, including photos and text. I accept the <a class="studio-link" routerLink="/terms" target="_blank" rel="noopener">terms</a>.</label>
+        }
         <div class="studio-actions mt-6">
-          <button appPrimaryButton [disabled]="busy()">{{ studio.user() ? (published ? 'Update live invitation' : 'Save invitation') : 'Register to save' }}</button>
+          <button appPrimaryButton [disabled]="busy() || (published && !confirmed)">{{ studio.user() ? (published ? 'Update live invitation' : 'Save invitation') : 'Register to save' }}</button>
           <button appSecondaryButton type="button" (click)="download()">Download PNG</button>
           @if (!studio.user()) {
             <a class="studio-link" routerLink="/login" [queryParams]="{resume:card.template}" (click)="remember()">Log in to save</a>
@@ -84,7 +91,7 @@
           <button appPrimaryButton type="button" (click)="previewVideo()">Preview video</button>
           @if (showing()) { <button appSecondaryButton type="button" (click)="showing.set(false)">Guest page</button> }
         } @else {
-          <button appSecondaryButton (click)="showing.set(!showing())">{{ showing() ? 'See event details' : 'Play 3D opening' }}</button>
+          <button appSecondaryButton (click)="showing.set(!showing())">{{ showing() ? 'See event details' : 'Play opening' }}</button>
         }
       </div>
       <app-video-download [card]="card" />

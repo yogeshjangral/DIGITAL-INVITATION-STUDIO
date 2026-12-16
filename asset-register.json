@@ -1,0 +1,276 @@
+{
+  "reviewed": "2026-12-17",
+  "scope": "37 built-in media files and four fonts. Group sources and terms apply to every member. Group status records baseline evidence. A separate private review is required for each commercial release.",
+  "groups": {
+    "drawn": {
+      "origin": "Project SVG geometry, gradients and seeded paper grain. Sharp 0.35.6 reproduced all 16 WebPs byte for byte on 2026-12-17 without source images.",
+      "sources": [
+        "tools/draw-art.cjs"
+      ],
+      "holder": "Project contributors. Signed chain of title or equivalent permission remains to be verified.",
+      "terms": "Retain drawing source, contributor and tool records, permitted inputs and visual review for customization, distribution and exports.",
+      "status": "Pending documented commercial review"
+    },
+    "illustrated": {
+      "origin": "AI-assisted project drawings in src/app/shared/experience/landscapes.ts. Rendered with tools/render-landscapes.cjs.",
+      "holder": "Project contributors, assignments unverified",
+      "terms": "No imported illustration in these scenes. Retain the drawing source and contributor agreements.",
+      "status": "Source recorded, external similarity review pending",
+      "sources": [
+        "tools/render-landscapes.cjs",
+        "src/app/shared/experience/landscapes.ts"
+      ]
+    },
+    "icons": {
+      "origin": "AI-assisted, code-drawn V and mogra bud in a scalloped seal, 17 December 2026. Shared logo and favicon. Inline controls and the companion petal ornament are local path data.",
+      "sources": [
+        "src/assets/icons/studio.svg",
+        "src/app/shared/ui/icon.ts",
+        "src/app/shared/ui/brand-logo.ts",
+        "src/app/shared/components/site-header/site-header.html",
+        "src/app/features/templates/catalogue.ts",
+        "src/app/features/home/components/hero-section.ts",
+        "src/app/shared/experience/ornament.ts"
+      ],
+      "holder": "Project contributors. Signed chain of title or equivalent permission remains to be verified.",
+      "terms": "Verify contributor permission for each vector and the Digital Invitation Studio name and device mark. Retain similarity and trademark reviews.",
+      "status": "Pending documented commercial review"
+    },
+    "music": {
+      "origin": "Stereo synthesis from tools/verify-scores.cjs, original local FFmpeg encoder. Both files reproduced byte-for-byte 2026-12-17.",
+      "holder": "Confirm composition and recording ownership",
+      "terms": "Check both compositions and both masters, synchronization, hosting, sample distribution, customer exports, sharing and applicable royalty obligations. No imported sample library in the generator.",
+      "status": "Source recorded, authorship unverified",
+      "sources": [
+        "tools/verify-scores.cjs",
+        "src/app/shared/experience/soundtrack.ts"
+      ]
+    },
+    "films": {
+      "origin": "Project scenes in landscapes.ts, film.ts and files.ts. Production renders from tools/render-landscapes.cjs.",
+      "holder": "Depends on source illustrations, scores, code and fonts",
+      "terms": "Illustrated papers and fonts. Full MP4s include the waltz. Silent intros and posters contain no audio. Verify title, composition, master, synchronization and download rights.",
+      "status": "Review underlying rights and title searches",
+      "sources": [
+        "tools/render-landscapes.cjs",
+        "src/app/shared/experience/film.ts",
+        "src/app/shared/experience/files.ts",
+        "src/app/shared/experience/ornament.ts",
+        "src/app/shared/experience/record.ts",
+        "src/app/shared/experience/soundtrack.ts",
+        "src/app/shared/experience/landscapes.ts"
+      ]
+    },
+    "dance": {
+      "origin": "Three.js geometry, star orbits, waltz and brass date dial rendered with the shared film renderer. No portrait texture.",
+      "sources": [
+        "tools/render-landscapes.cjs",
+        "src/app/shared/experience/film.ts",
+        "src/app/shared/experience/files.ts",
+        "src/app/shared/experience/ornament.ts",
+        "src/app/shared/experience/record.ts",
+        "src/app/shared/experience/soundtrack.ts",
+        "src/app/shared/experience/theatre.ts",
+        "src/app/shared/experience/portrait.ts",
+        "src/app/shared/experience/couple.ts"
+      ],
+      "holder": "Project contributors. Signed chain of title or equivalent permission remains to be verified.",
+      "terms": "Review choreography, layout and title, linen, fonts and the waltz in the full film. Silent intro and poster share the stage.",
+      "status": "Pending documented commercial review"
+    },
+    "cake": {
+      "origin": "Three.js hinged gift, balloons, sequential candle ignition and a pleated date rosette from the shared film renderer.",
+      "sources": [
+        "tools/render-landscapes.cjs",
+        "src/app/shared/experience/film.ts",
+        "src/app/shared/experience/files.ts",
+        "src/app/shared/experience/ornament.ts",
+        "src/app/shared/experience/record.ts",
+        "src/app/shared/experience/soundtrack.ts",
+        "src/app/shared/experience/theatre.ts"
+      ],
+      "holder": "Project contributors. Signed chain of title or equivalent permission remains to be verified.",
+      "terms": "Review motion, layout and title, garden paper, fonts and candlelight in the full film. Silent intro and poster share the stage.",
+      "status": "Pending documented commercial review"
+    },
+    "font": {
+      "origin": "Fontsource package and WOFF2 file as specified in src/styles/typography.css.",
+      "holder": "Project authors named in each package LICENSE",
+      "terms": "SIL Open Font License 1.1. Keep original license and copyright text with font. Respect reserved names.",
+      "status": "Notices packaged",
+      "sources": [
+        "src/styles/typography.css",
+        "node_modules/@fontsource/great-vibes/LICENSE",
+        "node_modules/@fontsource-variable/inter/LICENSE",
+        "node_modules/@fontsource-variable/playfair-display/LICENSE",
+        "node_modules/@fontsource-variable/cormorant-garamond/LICENSE"
+      ]
+    }
+  },
+  "files": {
+    "src/assets/icons/studio.svg": {
+      "group": "icons",
+      "sha256": "3d23f8609b6173dd506906ac995952a5899f655c7066db9e7c93d126a4fb552d"
+    },
+    "src/assets/images/art-anniversary.webp": {
+      "group": "drawn",
+      "sha256": "3f1ca46fd33c5c599e3861c237c00bf684c23a2c73fdf72d62f87c636779ec6f"
+    },
+    "src/assets/images/art-baby-shower.webp": {
+      "group": "drawn",
+      "sha256": "b7154166fbefab71145da4b97d68140fa07e6cee042aa11d0c0b6ce851282a5b"
+    },
+    "src/assets/images/art-birthday.webp": {
+      "group": "drawn",
+      "sha256": "31b1b1d4c693fc5580dee0c6832590bf156a4c6071d932f8e39cb2fec4dc8817"
+    },
+    "src/assets/images/art-bouquet.webp": {
+      "group": "drawn",
+      "sha256": "49503f387109cf7d6b20cb529d504e0453563328824da58bdfd001d00b5422af"
+    },
+    "src/assets/images/art-engagement.webp": {
+      "group": "drawn",
+      "sha256": "6189a709ce149155755564f42e9f326124e207076bda0aa8a9e7352cd6d5226f"
+    },
+    "src/assets/images/art-other.webp": {
+      "group": "drawn",
+      "sha256": "9c9ccb6f70ab1817f5865adbb894b45811d47f643aa64e6b43fc0b14c209e71f"
+    },
+    "src/assets/images/art-reception.webp": {
+      "group": "drawn",
+      "sha256": "e267ed0547904e0870ea3b95ba7cde38e1131c4b16d46298ec766c14889ea54f"
+    },
+    "src/assets/images/art-wedding.webp": {
+      "group": "drawn",
+      "sha256": "15f7a45d13dfe71ad93bbba1a27e9fb5aa701aa50f3bba891f2f9bc23387eedd"
+    },
+    "src/assets/images/coast.webp": {
+      "group": "illustrated",
+      "sha256": "2bdfecbb7719043a48bd4eea2fd2fafda3563fb65e86b847dd8570f2c7b063c4"
+    },
+    "src/assets/images/garden.webp": {
+      "group": "drawn",
+      "sha256": "64843a900d8d75c35e4e8f285e6a9899bb5f371052e6826ed2a2937c8b4fef5d"
+    },
+    "src/assets/images/hero.webp": {
+      "group": "drawn",
+      "sha256": "a307a2e3ff277361f29ced391ff985b08d403080a1b207414ebd39e7be9612ec"
+    },
+    "src/assets/images/jali.webp": {
+      "group": "illustrated",
+      "sha256": "a68f3e0b7a49aa65aae01b94c947bea2a33e7b0a7fc335ff41e12ef3ea65749c"
+    },
+    "src/assets/images/linen.webp": {
+      "group": "drawn",
+      "sha256": "d3eaf53d839d58ceb39b16aff8e70d3a41c164457656971c45c05ae9ac1ab749"
+    },
+    "src/assets/images/luxury-floral.webp": {
+      "group": "drawn",
+      "sha256": "32929f980124e413c5c23e2def6116ee15858ed7683213b7e7b78f6dc8cf71aa"
+    },
+    "src/assets/images/modern-minimal.webp": {
+      "group": "drawn",
+      "sha256": "8fbf03cd64bb44abdca1284dfb6cad7149a122c757efc5d542498fe818f16bf3"
+    },
+    "src/assets/images/palace.webp": {
+      "group": "drawn",
+      "sha256": "50022b04c888dbe6599f8ea1ec242cb2f2164e41e6e074630235f0ae2be2ed95"
+    },
+    "src/assets/images/royal-wedding.webp": {
+      "group": "drawn",
+      "sha256": "24dfbae93ab08fbd14bce879ccdb005498a3336d4b247aac9c1e27934b553b75"
+    },
+    "src/assets/images/silk.webp": {
+      "group": "drawn",
+      "sha256": "6ac6dcc25ed4ccdb88fd5e9261e4b3f85c0505d059b6df8de9cb0728f16be971"
+    },
+    "src/assets/images/swans.webp": {
+      "group": "illustrated",
+      "sha256": "d858455b187ec02401545c5b5ffb4a6799c55f24e697c12fb75a2284e4c7fed4"
+    },
+    "src/assets/music/candlelight.m4a": {
+      "group": "music",
+      "sha256": "6e64e27e740666a8eaba30eab4dbe971fcd22a5dfebfe6a204ca86222ceec6ab"
+    },
+    "src/assets/music/waltz.m4a": {
+      "group": "music",
+      "sha256": "9c69755ebb219fa85fc3a3a303e414aff6a4842d1b6cf36257bff4edd22e608c"
+    },
+    "src/assets/videos/birthday-intro.mp4": {
+      "group": "cake",
+      "sha256": "99d2c00d24ed759104f8cdf99569bbfb1cfc746fb5c62bdd8f702379ae2722a8"
+    },
+    "src/assets/videos/birthday.mp4": {
+      "group": "cake",
+      "sha256": "99c96bea74917f7a8e0a562581dc3128ba700c92da149abfdf2f6db4e5bc95c4"
+    },
+    "src/assets/videos/birthday.webp": {
+      "group": "cake",
+      "sha256": "ad4582ed7f88a0d51296de21c14c20bd9e3d24be4361fcf2dd667b259fe0c5ad"
+    },
+    "src/assets/videos/eight-stars-at-dusk-intro.mp4": {
+      "group": "films",
+      "sha256": "c217082c223e236a95d8d6dc0b28cad06d5679a078f3b63684ad6d697d3fdd02"
+    },
+    "src/assets/videos/eight-stars-at-dusk.mp4": {
+      "group": "films",
+      "sha256": "1416451cfb357e2e8f83e0a7c60c2f7558662b61865aee2035fb5bccbd495990"
+    },
+    "src/assets/videos/eight-stars-at-dusk.webp": {
+      "group": "films",
+      "sha256": "242d3c9cd8a0e9d1a775941dfb313b18dd939022101627213c5697eee63fe141"
+    },
+    "src/assets/videos/lemon-tide-intro.mp4": {
+      "group": "films",
+      "sha256": "e872d1691c758cdc0767a3763c7d931c7b6955a657f48570b0d8d1ddc42462e0"
+    },
+    "src/assets/videos/lemon-tide.mp4": {
+      "group": "films",
+      "sha256": "4047a74ceba1ebab4ff6c7166205e31ca9fd016b09dc23d3408390f20bf28de5"
+    },
+    "src/assets/videos/lemon-tide.webp": {
+      "group": "films",
+      "sha256": "be469462f689586358872b8b70bda85e7e81499fc4d4c0f0d909b91f5aea6b56"
+    },
+    "src/assets/videos/midnight-vows-intro.mp4": {
+      "group": "dance",
+      "sha256": "a11b300855b98e5aea9cd905841c2426db7aa85b6b49a92daf1ff69c4bb8fdc8"
+    },
+    "src/assets/videos/midnight-vows.mp4": {
+      "group": "dance",
+      "sha256": "40ad463600b7ccafc5f7ac08560a4ffff7d23c1b9583d695ac36c87242062168"
+    },
+    "src/assets/videos/midnight-vows.webp": {
+      "group": "dance",
+      "sha256": "f2fb77cdab64f2048c8cebe8c4084eb4b6cd36196b2fafdc450d09aea14b1a3f"
+    },
+    "src/assets/videos/petals-on-pichola-intro.mp4": {
+      "group": "films",
+      "sha256": "3fe73d9f373a4aa8a5c127ed1e34f1a77785ad3c3fc29edf484d22ec0faf2682"
+    },
+    "src/assets/videos/petals-on-pichola.mp4": {
+      "group": "films",
+      "sha256": "c5325d7bb1d0f797062c05dc3d4536144cf1285635e638583d5478f5bf52f2a9"
+    },
+    "src/assets/videos/petals-on-pichola.webp": {
+      "group": "films",
+      "sha256": "a024074330eb3ec3f36dfa0674bfcb9ad8ee77bcb49e4ff20524b8243a64a55c"
+    },
+    "node_modules/@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2": {
+      "group": "font",
+      "sha256": "c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856"
+    },
+    "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+      "group": "font",
+      "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90"
+    },
+    "node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2": {
+      "group": "font",
+      "sha256": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2"
+    },
+    "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2": {
+      "group": "font",
+      "sha256": "6f2f5c3b1abc3d0bb035a927f66a90ca873f94fc31c4966c8d024142c2036e55"
+    }
+  }
+}

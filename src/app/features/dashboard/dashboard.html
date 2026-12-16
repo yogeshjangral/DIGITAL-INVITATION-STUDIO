@@ -13,6 +13,17 @@
     <p role="status">{{ notice() }}</p>
     @if (admin()) {
       @if (user.admin) {
+        <app-rights-panel />
+        <section class="studio-form panel">
+          <h2>Copyright review</h2>
+          <label>Guest link or invitation ID<input #linkInput maxlength="500"></label>
+          <label>Case reference and reason<input #reason maxlength="500"></label>
+          <p>Disabling stops guest access and RSVPs. Lifting a restriction leaves the invitation private.</p>
+          <div class="studio-actions">
+            <button appPrimaryButton [disabled]="busy()" (click)="moderate(linkInput.value,reason.value,true)">Disable invitation</button>
+            <button appSecondaryButton [disabled]="busy()" (click)="moderate(linkInput.value,reason.value,false)">Lift restriction</button>
+          </div>
+        </section>
         <app-inbox />
         <h2 class="mt-10">Newsletter subscribers</h2>
         @for (subscriber of subscriptions(); track subscriber.email) { <p>{{ subscriber.email }}</p> }
@@ -24,9 +35,15 @@
           <div>
             <h2>{{ item.card.names }}</h2>
             <p>{{ item.card.date }} · {{ item.published ? 'Published' : 'Private draft' }}</p>
+            @if (item.blocked) {
+              <p>Publication is disabled during copyright review. <a routerLink="/contact" class="studio-link">Contact the studio</a> with ID {{ item.id }}.</p>
+            }
+            <label class="mt-3 text-sm" [hidden]="!!item.published || !!item.blocked">
+              <input type="checkbox" [checked]="!!item.confirmed" #rights (change)="item.confirmed = rights.checked"> I own or have permission to publish and share all content I added, including photos and text. I accept the <a class="studio-link" routerLink="/terms" target="_blank" rel="noopener">terms</a>.
+            </label>
             <div class="studio-actions">
               <a appSecondaryButton [routerLink]="['/editor',item.card.template]" [queryParams]="{edit:item.id}">Edit</a>
-              <button appPrimaryButton [disabled]="busy()" (click)="change(item)">
+              <button appPrimaryButton [disabled]="busy() || !!item.blocked || (!item.published && !item.confirmed)" (click)="change(item,false,!!item.confirmed)">
                 {{ item.published ? 'Unpublish' : 'Publish guest link' }}
               </button>
               <button class="studio-link" (click)="download(item.card)">Download PNG</button>

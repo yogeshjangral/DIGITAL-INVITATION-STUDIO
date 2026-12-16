@@ -11,8 +11,8 @@ import { duration } from './duration';
     <div class="stage">
       <canvas #screen aria-hidden="true"></canvas>
       @if (!available()) {
-        <img src="assets/images/garden.webp" alt="">
-        <strong>{{ card().names }}</strong>
+        <img [src]="'assets/images/'+card().theme+'.webp'" alt="">
+        <strong [class.light]="card().theme==='jali' || card().theme==='swans'">{{ card().names }}</strong>
       }
       <button class="surface" type="button" (click)="toggle()" [attr.aria-label]="action()"></button>
       @if (musicEnabled() && available()) {
@@ -38,6 +38,7 @@ import { duration } from './duration';
     .surface:focus-visible { outline-offset:-6px; }
     strong { position:absolute; top:43%; inset-inline:6%; text-align:center; color:#731e36;
       font:italic 500 12cqw/1.05 var(--font-invitation); overflow-wrap:anywhere; }
+    strong.light { color:#fff8e3; }
     .transport { display:flex; gap:5px; justify-content:center; align-items:center; position:absolute;
       bottom:1.5%; inset-inline:0; padding:2% 5%; background:linear-gradient(transparent,#17000885); }
     .transport input { width:0; flex:1; accent-color:#ffd6a6; cursor:pointer; height:32px; }
@@ -168,7 +169,7 @@ export class OpeningComponent {
     if (!this.available()) return 'Open invitation';
     if (this.playing()) return 'Ⅱ  Pause';
     if (this.elapsed() >= this.end) return '↻  Replay';
-    return this.elapsed() ? '▶  Resume' : this.editor() ? '▶  Play' : '▶  Tap the glitter';
+    return this.elapsed() ? '▶  Resume' : this.editor() ? '▶  Play' : '▶  Play invitation';
   }
 
   protected toggle() {

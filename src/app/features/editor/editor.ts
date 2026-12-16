@@ -1,8 +1,9 @@
+import { termsVersion } from '../../core/invitations';
 import { VideoDownloadComponent } from '../../shared/experience/video-download';
 import { Component, ChangeDetectorRef, OnInit, inject, input, signal, viewChild, DestroyRef, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { Invitation, SavedEvent, isVideoTemplate, library, sample } from '../../core/invitations';
+import { Invitation, SavedEvent, designId, isVideoTemplate, library, restoreCard, sample } from '../../core/invitations';
 import { request, message, Studio } from '../../core/studio';
 import { DetailsComponent } from '../../shared/experience/details';
 import { OpeningComponent } from '../../shared/experience/opening';
@@ -33,7 +34,7 @@ import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/u
   `,
 })
 export default class EditorComponent implements OnInit {
-  readonly id = input('royal-wedding');
+  readonly id = input('royal-wedding', {transform: designId});
   readonly edit = input('');
   protected readonly library = library;
   protected readonly studio = inject(Studio);
@@ -45,6 +46,7 @@ export default class EditorComponent implements OnInit {
   protected readonly notice = signal('');
   protected readonly busy = signal(false);
   protected published = false;
+  protected confirmed = false;
   protected readonly video = isVideoTemplate;
   private readonly movie = viewChild(OpeningComponent);
   private readonly viewer = viewChild<ElementRef<HTMLElement>>('viewer');
@@ -56,6 +58,8 @@ export default class EditorComponent implements OnInit {
 
   protected edited(event: Event) {
     const field=(event.target as HTMLInputElement).name;
+    if (field==='rights') return;
+    this.confirmed=false;
     if (field==='music') return;
     if (!this.video(this.card.template)) { this.showing.set(false); return; }
     if (!['names','occasion','date','time','venue','address','theme'].includes(field)) return;
@@ -91,7 +95,7 @@ export default class EditorComponent implements OnInit {
       try {
         const item = (await request<SavedEvent[]>('events')).find(row=>row.id === this.edit());
         if (!item) throw Error('Invitation not found in your studio.');
-        this.card = item.card;
+        this.card = restoreCard(item.card);
         this.published = !!item.published;
       } catch (err) { this.notice.set(message(err)); return; }
     } else {
@@ -129,6 +133,7 @@ export default class EditorComponent implements OnInit {
       canvas.height = Math.round(bitmap.height*scale);
       canvas.getContext('2d')!.drawImage(bitmap,0,0,canvas.width,canvas.height);
       bitmap.close();
+      this.confirmed=false;
       this.card = {...this.card, photo:canvas.toDataURL('image/jpeg',0.78)};
       this.view.markForCheck();
     } catch { this.fileError.set('Choose a JPG, PNG or WebP image under 12 MB.'); }
@@ -144,7 +149,7 @@ export default class EditorComponent implements OnInit {
     }
     this.busy.set(true);
     try {
-      await request('events',{id:this.edit(), card:this.card, published:this.published});
+      await request('events',{id:this.edit(), card:this.card, published:this.published, rightsConfirmed:this.confirmed, terms:termsVersion});
       await this.router.navigate(['/dashboard']);
     } catch (err) { this.notice.set(message(err)); }
     finally { this.busy.set(false); }

@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-17",
+  "origin": "Former generated images. Input permissions unverified. Excluded from distribution.",
+  "retired": [
+    {
+      "file": "src/assets/images/art-anniversary.webp",
+      "retiredSha256": "acf3bb9a2c2765bd933635e6142bf6b0b0e8ffa5d7ca273fd8058b1d2acc562e",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/art-baby-shower.webp",
+      "retiredSha256": "06d0f05543c93c68968dbac78501c5879ecacb5a07b8ea074df8135784df7e56",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/art-birthday.webp",
+      "retiredSha256": "a93a8223dc127f45ff292f9763508bc2c04500cf1b6c626f663d16e18c2244f9",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/art-bouquet.webp",
+      "retiredSha256": "99e805393987aec3c6a1eed00048bcc803e71a71a4b4efa56a5a2e5a2822a0a9",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/art-engagement.webp",
+      "retiredSha256": "9ae67373d2a42f47d1ab98bc1434aa093988ee488c708a50edf63a8d6387e910",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/art-other.webp",
+      "retiredSha256": "baec9669e5959c49d19ec846df286448c53625fc7e4e14a86e1d8495021adeca",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/art-reception.webp",
+      "retiredSha256": "da5bbfb5583f457f7e747f829bc41ec3073af1f034102127b61522a14984fb89",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/art-wedding.webp",
+      "retiredSha256": "811cc6ebf2eb6e0848f9e241a60a21321ac2d22a84713a5a55ac7248271fcfdc",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/garden.webp",
+      "retiredSha256": "6fecd3ae6a10f2a79c4788dd586bb019f6d8864e6eb471c44dc71956fdfc44dc",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/hero-mobile.webp",
+      "retiredSha256": "8fb911809aab6bf98ab3fac45b513deae6942b77810ae8d14d3e6116edde6b0c",
+      "action": "Removed"
+    },
+    {
+      "file": "src/assets/images/hero.webp",
+      "retiredSha256": "35b4cf67b2101f542b71045bfb0fdb7654db610525b84bd03cbc7ae305601434",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/linen.webp",
+      "retiredSha256": "78e25b41557c3f95a3610c91670dbeea596847fc2e2ebfc87e30f91f55effb75",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/luxury-floral.webp",
+      "retiredSha256": "cfe7381272ffc8ea63927434df5a7cb6f85e352d22a31c6f9e7218e645d692d9",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/modern-minimal.webp",
+      "retiredSha256": "4463ec8179378960a1957d3cf8b3b0d0c7290517e15bfc1cb5d67c8182c8c836",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/palace.webp",
+      "retiredSha256": "c99165dd6e47f074248c225f97e6664e88e427aad3efcbd84cdc569e1dcdc5c5",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/royal-wedding.webp",
+      "retiredSha256": "1c68d3673e8d0526105bcf77366ef7b24a5048535e6883adac636cfd19d3500e",
+      "action": "Replaced from tools/draw-art.cjs"
+    },
+    {
+      "file": "src/assets/images/silk.webp",
+      "retiredSha256": "22dd89de6ff89416dca5d1df4f9d4241a4097e6f785ac53fadbd7226c3b7c027",
+      "action": "Replaced from tools/draw-art.cjs"
+    }
+  ]
+}

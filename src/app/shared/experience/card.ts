@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { petalSeal } from './ornament';
 import { DatePipe } from '@angular/common';
 import type { Invitation } from '../../core/invitations';
 
@@ -10,7 +11,7 @@ import type { Invitation } from '../../core/invitations';
     <article [class]="card().theme">
       <small>{{ card().occasion }}</small>
       <h2 [style.font-size]="card().names.length > 26 ? '7.5cqw' : card().names.length > 17 ? '9cqw' : null">{{ card().names }}</h2>
-      <div class="ornament">✦</div>
+      <svg class="ornament" width="1em" height="1em" viewBox="-24 -24 48 48" fill="currentColor" aria-hidden="true"><path [attr.d]="seal"/></svg>
       <p>{{ card().date | date:'d MMMM yyyy' }}</p>
       <p [style.font-size]="card().venue.length > 32 ? '3.4cqw' : null">{{ card().venue }}</p>
     </article>
@@ -20,8 +21,12 @@ import type { Invitation } from '../../core/invitations';
     article { display:flex; flex-direction:column; align-items:center; justify-content:center;
       background-size:100% 100%; aspect-ratio:2/3; text-align:center; padding:15% 13% 16%;
       color:#622535; overflow-wrap:anywhere; }
-    .riviera { background-image:url('/assets/images/riviera.webp'); padding:16% 12% 47%; color:#674133; }
-    .riviera h2 { font-size:11cqw; }
+    .swans, .coast, .jali { padding:28% 15% 47%; color:#fff8e3; }
+    .swans { background-image:url('/assets/images/swans.webp'); }
+    .coast { background-image:url('/assets/images/coast.webp'); color:#153f52; }
+    .jali { background-image:url('/assets/images/jali.webp'); }
+    :is(.swans,.jali,.coast) h2 { font-size:11cqw; }
+    :is(.swans,.jali) .ornament { color:#ffda99; }
     .garden { background-image:url('/assets/images/garden.webp'); }
     .linen { background-image:url('/assets/images/linen.webp'); color:#413c33; }
     .palace { background-image:url('/assets/images/palace.webp'); padding:15% 13% 39%; color:#784820; }
@@ -33,5 +38,6 @@ import type { Invitation } from '../../core/invitations';
   `,
 })
 export class CardComponent {
+  protected readonly seal = petalSeal;
   readonly card = input.required<Invitation>();
 }

@@ -42,117 +42,86 @@ function celebration(root: T.Group) {
     hoop(root,radius,y+0.05,gold,0.018);
     for(let j=0;j<20;j++) oval(root,gold,[Math.sin(j*tau/20)*radius,y+0.31,Math.cos(j*tau/20)*radius],[0.018,0.018,0.018]);
   }
+  const flames:T.Mesh[]=[];
   for(let j=-1;j<=1;j++) {
     const h=1.55-0.13*Math.abs(j);
     link(root,gold,[j*0.16,1.05,0],[j*0.16,h,0],0.025);
-    oval(root,glow(0xffe4a1),[j*0.16,h+0.082,0],[0.035,0.088,0.035]);
+    link(root,material(0x492135),[j*.16,h,0],[j*.16,h+.038,0],.009);
+    const flame=oval(root,glow(0xffe4a1),[j*.16,h+.03,0],[1,1,1]);
+    flame.geometry.translate(0,1,0);
+    flames.push(flame);
   }
-}
-
-function curtains(scene: T.Scene, color: number) {
-  const velvet = new T.MeshPhongMaterial({color, specular:0x6a353c, shininess:9, side:T.DoubleSide});
-  const panels = [-1,1].map(side => {
-    const cloth = new T.PlaneGeometry(1,1,120,24);
-    part(scene,cloth,velvet,0,0,1.28);
-    return {side,cloth};
-  });
-  return (open: number, time: number) => {
-    for (const {side,cloth} of panels) {
-      const uv=cloth.getAttribute('uv'), pos=cloth.getAttribute('position');
-      for(let i=0;i<pos.count;i++){
-        const u=uv.getX(i), v=uv.getY(i);
-        const pull=open*(0.625+0.096*Math.sin(v*Math.PI)+0.064*v);
-        const x=T.MathUtils.lerp(pull-0.016,1.32,u);
-        const angle=u*51+Math.sin(u*16+v*3)+0.5*Math.sin(time*2+v*5)*open;
-        const z=0.057*Math.cos(angle)+0.019*Math.sin(angle*2)+0.03*Math.sin(u*18);
-        pos.setXYZ(i,x*side,v*4.4-0.75,z+side*0.007);
-      }
-      pos.needsUpdate=true;
-      cloth.computeVertexNormals();
-    }
+  return (t:number)=> {
+    // Light the wicks one by one, keeping the base of each flame on the wick.
+    flames.forEach((flame,i)=>{
+      const lit=T.MathUtils.smoothstep(t,2.5+i*.5,2.85+i*.5);
+      const flicker=Math.sin(11*t+3*i)+.45*Math.sin(19*t+i);
+      flame.visible=lit>0;
+      flame.scale.set(.038*lit,(.089+.012*flicker)*lit,.035*lit);
+      flame.rotation.z=.12*flicker;
+    });
+    root.rotation.y=.36*Math.sin(1.24*t);
   };
 }
 
-// Instanced crystal drops keep the chandelier to a single draw call.
-function chandelier(scene: T.Scene) {
-  const brass=material(0x7c4832,0.88);
-  const crystal = new T.InstancedMesh(new T.OctahedronGeometry(1),material(0xbd8770,0.48),720);
-  const dummy=new T.Object3D();
-  let index=0;
-  for(let ring=0;ring<3;ring++) {
-    const r=1.16-ring*0.31, top=3.53-ring*0.17;
-    hoop(scene,r,top,brass,0.018);
-    for(let i=0;i<30;i++) {
-      const a=tau*i/30;
-      for(let j=0;j<8;j++){
-        dummy.position.set(Math.sin(a)*r,top-j*(0.089+0.02*Math.sin(5*a)),-0.12+r*Math.cos(a));
-        dummy.scale.set(0.013,j===7?0.095:0.049,0.013);
-        dummy.updateMatrix();
-        crystal.setMatrixAt(index++,dummy.matrix);
-      }
+// A rotating brass orrery framing the couple, or four gift box panels on hinges.
+// All transforms use absolute film time so exports and scrubbing agree.
+function orrery(scene:T.Scene) {
+  const brass=glow(0xffd693);
+  const wheels=[0,1,2].map(i=>{
+    const pivot=new T.Group();
+    pivot.position.set(0,.515,-.68);
+    pivot.rotation.z=i*.86;
+    scene.add(pivot);
+    const radius=.88+i*.113;
+    part(pivot,new T.TorusGeometry(radius,.006,6,112),brass,0,0,0);
+    for(let j=0;j<12;j++) {
+      const a=tau*j/12;
+      part(pivot,new T.OctahedronGeometry(j===0?.073:.022),brass,radius*Math.sin(a),radius*Math.cos(a),0);
     }
-  }
-  scene.add(crystal);
-}
-
-function sparkles(scene:T.Scene, tint: T.Vector3, dancing:boolean) {
-  const geometry=new T.BufferGeometry(), seeds=new Float32Array(62000*3);
-  const random=randomSequence();
-  for(let i=0;i<seeds.length;i++) seeds[i]=random();
-  geometry.setAttribute('position',new T.BufferAttribute(seeds,3));
-  const uniforms={dancing:{value:dancing?1:0},glitterColor:{value:tint},time:{value:0},spread:{value:0},resolution:{value:1}};
-  const glitter=new T.ShaderMaterial({
-    transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms,
-    vertexShader:`
-      uniform float time,spread,resolution,dancing;
-      uniform vec3 glitterColor;
-      varying vec3 tint;
-      void main() {
-        vec3 p=position;
-        float star=step(.997,p.z);
-        vec2 xy=p.xy*2.-1.;
-        float drift = .15*sin(18.*p.x) + .08*sin(42.*p.x+p.y);
-        float fall = spread*(.66+1.55*p.z+drift);
-        xy.y -= 3.55*fall*fall;
-        xy.x += .08*fall*sin(p.y*16.+p.z*19.+time*2.);
-        if(star>.5){
-          xy=p.xy*2.-1.;
-          xy.y=mod(xy.y-time*.075+2.,2.)-1.;
-          xy.x+=.065*sin(time+p.x*9.);
-        }
-        float shimmer=pow(.5+.5*sin(333.*p.x+time*(2.+p.z*4.)),9.);
-        float energy = .44+.35*sin(6.*p.y+3.*p.x)+.14*cos(p.x*18.+p.y*12.);
-        vec3 base = glitterColor*(.22+energy)*(.19+shimmer);
-        tint = mix(base,vec3(1.,.78,.64)*(.17+shimmer),step(.96,p.z));
-        if(star>.5) tint=vec3(1.,.75,.58)*(.25+.85*shimmer);
-        // Once the curtains open, the glitter settles behind the dancers.
-        gl_Position=vec4(xy,0.973*smoothstep(2.1,2.9,time)*dancing,1.);
-        gl_PointSize=resolution*(1.5+p.z*1.6+shimmer*(star*4.+1.));
-      }`,
-    fragmentShader:`
-      varying vec3 tint;
-      void main(){
-        vec2 d=abs(gl_PointCoord-.5);
-        float shape=max(0.,1.-length(d)*2.);
-        gl_FragColor=vec4(tint,shape*shape+max(0.,1.-d.x*d.y*100.)*shape);
-      }`,
+    return pivot;
   });
-  const points=new T.Points(geometry,glitter);
-  points.frustumCulled=false;
-  points.renderOrder=8;
-  scene.add(points);
-  return uniforms;
+  return (t:number)=>wheels.forEach((wheel,i)=>{
+    wheel.rotation.x=1.48*(1-T.MathUtils.smoothstep(t,i*.45,3+i*.42))+.24*Math.sin(t+i);
+    wheel.rotation.y=.29*Math.cos(t*.67+i);
+    wheel.rotation.z=t*(i%2?-.23:.26)+i*1.62;
+  });
 }
 
-export async function loadPortraits() {
-  const atlas=await new T.TextureLoader().loadAsync('assets/images/wedding-portraits.webp');
-  atlas.colorSpace=T.SRGBColorSpace;
-  atlas.anisotropy=4;
-  return atlas;
+function unwrap(scene:T.Scene) {
+  const ribbon=material(0xf6be61,.54);
+  const folds=[0,1,2,3].map(i=>{
+    const edge=new T.Group(), panel=new T.Group();
+    edge.rotation.y=i*tau/4;
+    scene.add(edge);
+    edge.add(panel);
+    panel.position.z=.56;
+    part(panel,new T.BoxGeometry(1.12,1.34,.025),material(i%2?0xbc5150:0xdb7371),0,.67,0);
+    part(panel,new T.BoxGeometry(.135,1.35,.038),ribbon,0,.67,0);
+    part(panel,new T.BoxGeometry(1.13,.09,.04),ribbon,0,1.25,0);
+    return panel;
+  });
+  const floats=[0xf28e80,0xffc55e,0x60b5ac,0xe493a2,0x74c2b9,0xffbe57].map(color=>{
+    const balloon=new T.Group();
+    scene.add(balloon);
+    oval(balloon,material(color,.42),[0,0,0],[.165,.22,.165]);
+    link(balloon,ribbon,[0,-.21,0],[0,-.97,0],.003);
+    return balloon;
+  });
+  return (t:number)=>{
+    folds.forEach((p,i)=>p.rotation.x=1.68*T.MathUtils.smoothstep(t,.41+i*.29,1.83+i*.29));
+    floats.forEach((b,i)=>{
+      const f=T.MathUtils.smoothstep(t,1.3+i*.32,4+i*.35);
+      b.visible=f>0;
+      const side=i%2?-1:1;
+      b.position.set(side*(.82+.18*Math.cos(i*4+t)),-.9+f*(2.1+.18*i)+.08*Math.sin(i+t*2),-.58);
+      b.rotation.z=side*(.14+.14*Math.sin(t+i));
+    });
+  };
 }
 
-export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake', template:string, portraits?:T.Texture) {
-  const midnight = template === 'midnight-vows';
+export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake', template:string) {
+  const midnight = kind === 'dance';
   const candle = template === 'birthday';
   const renderer = new T.WebGLRenderer({ canvas, antialias:true, alpha:false, powerPreference:'low-power' });
   const scene=new T.Scene();
@@ -185,8 +154,8 @@ export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake', temp
     sky.shadowBlur=25;
     sky.shadowColor='#ffe8c9';
     sky.beginPath();
-    sky.arc(390,136,60,-1.06,2.9);
-    sky.bezierCurveTo(386,173,436,132,420,84);
+    sky.arc(416,97,54,-1.06,2.9);
+    sky.bezierCurveTo(412,130,457,94,443,49);
     sky.fill();
   }
   const skyTexture=new T.CanvasTexture(canvasSky);
@@ -203,46 +172,19 @@ export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake', temp
   const light=new T.PointLight(0xffcc95,3,5);
   light.position.set(0.34,1.85,0.15);
   scene.add(light);
-  const stage=material(midnight?0x243666:candle?0xa35442:0x592037,0.36);
-  part(scene,new T.CylinderGeometry(1.18,1.24,0.22,80),stage,0,-0.11,0);
-  for(const y of [0,-0.056,-0.2]) hoop(scene,1.18-y*0.28,y,glow(0xffce91),0.006);
-  hoop(scene,0.87,0.008,glow(0xffe2d9),0.016);
-  oval(scene,material(midnight?0x202247:0x441c2a),[0,0.005,0],[0.49,0.002,0.32]);
+  const animate=midnight?orrery(scene):unwrap(scene);
+  const base=material(midnight?0x283469:0xab4251,.42);
+  if(midnight){
+    part(scene,new T.CylinderGeometry(.85,.49,.23,12),base,0,-.115,0);
+    hoop(scene,.835,.003,glow(0xffdc98),.009);
+    hoop(scene,.54,-.195,glow(0xffdc98));
+  } else {
+    part(scene,new T.BoxGeometry(1.13,.09,1.13),base,0,-.045,0);
+  }
   const figures=new T.Group();
-  const pose=kind==='dance' && portraits?waltz(figures,portraits):null;
-  if(!pose) celebration(figures);
+  const pose=midnight ? waltz(figures) : celebration(figures);
   scene.add(figures);
   figures.scale.setScalar(kind==='dance' ? 0.666 : 0.74);
-  if (!midnight) chandelier(scene);
-  // Moving follow spots behind the figures, scattered by the stage haze.
-  const haze=new T.ShaderMaterial({
-    uniforms:{time:{value:0},beamColor:{value:midnight?new T.Vector3(.45,.6,1):new T.Vector3(1,.51,.43)}},
-    transparent:true, depthWrite:false, blending:T.AdditiveBlending,
-    vertexShader:`
-      varying vec2 v;
-      void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }
-    `,
-    fragmentShader:`
-      varying vec2 v;
-      uniform float time;
-      uniform vec3 beamColor;
-      float beam(float x) {
-        return .34*exp(-abs(x)*256.)+.12*exp(-abs(x)*36.);
-      }
-      void main(){
-        float x=v.x-.5, y=v.y;
-        float sweep=.21*cos(.66*time);
-        float glow=beam(x-.39+(y-.15)*(.68+sweep))+beam(x+.39-(y-.15)*(.68-sweep));
-        float mist=sin(x*24.+time)*sin(y*29.-time*.54)+.4*cos(57.*y+sin(x*36.+time*.45)*3.);
-        glow+=exp(-abs(y-.18+.02*mist)*8.)*(.29+.09*mist);
-        gl_FragColor=vec4(beamColor,glow);
-      }
-    `,
-  });
-  part(scene,new T.PlaneGeometry(3.3,5.5),haze,0,1.72,-1.31);
-  const drawCurtains=curtains(scene,midnight?0x102151:candle?0x963243:0x51061a);
-  const stars=sparkles(scene,midnight?new T.Vector3(.03,.12,.52):
-    candle?new T.Vector3(.51,.26,.06):new T.Vector3(.43,.009,.054),!!pose);
   let size=0;
   const smooth=(x:number)=>T.MathUtils.smoothstep(x,0,1);
   return {
@@ -253,24 +195,14 @@ export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake', temp
         camera.aspect=canvas.clientHeight ? canvas.clientWidth/canvas.clientHeight : canvas.width/canvas.height;
         camera.updateProjectionMatrix();
         renderer.setSize(size,Math.round(size/camera.aspect),false);
-        stars.resolution.value=Math.max(1,size/270);
       }
-      stars.time.value=t;
-      stars.spread.value=smooth((t-0.82)/2.32);
-      haze.uniforms['time'].value=t;
-      const opened=smooth((t-2.18)/2.8);
-      drawCurtains(opened,t);
-      camera.position.set(0.18*Math.sin(t*0.73)*opened,1.92,5.35-0.22*opened);
-      // Frame the faces as the curtains open, then pull back for the full turn.
-      const close=pose ? smooth((t-2.05)/.84)*(1-smooth((t-4.03)/1.42)) : 0;
-      camera.zoom=1+1.68*close;
+      animate(t);
+      const open=smooth((t-.25)/3.6);
+      camera.position.set(midnight?1.2*(1-open)+.22*Math.sin(.69*t):1.95*(1-open),midnight?2.35-.53*open:3.55-1.67*open,5.02);
+      camera.zoom=midnight?1.17-.17*open:1.14-.14*open;
       camera.updateProjectionMatrix();
-      camera.lookAt(0,1.45-0.055*opened-.23*close,0);
-      if(pose) pose(t);
-      else {
-        figures.rotation.y=.42*t;
-        figures.position.y=.01*Math.sin(t*3);
-      }
+      camera.lookAt(0,1.29,0);
+      pose(t);
       renderer.render(scene,camera);
     },
     dispose(){
@@ -282,7 +214,6 @@ export function makeTheatre(canvas: HTMLCanvasElement, kind:'dance'|'cake', temp
         }
       });
       skyTexture.dispose();
-      portraits?.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },

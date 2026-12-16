@@ -18,6 +18,20 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS events (
     id TEXT PRIMARY KEY, owner TEXT REFERENCES users(id), card TEXT, published INTEGER, updated INTEGER
   );
+  CREATE TABLE IF NOT EXISTS publication_terms (
+    version TEXT PRIMARY KEY, policy TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS publication_acceptances (
+    id INTEGER PRIMARY KEY, event TEXT NOT NULL, owner TEXT NOT NULL,
+    terms TEXT NOT NULL, card_sha256 TEXT NOT NULL, accepted INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS moderation (
+    id INTEGER PRIMARY KEY, event TEXT NOT NULL, admin TEXT NOT NULL, blocked INTEGER NOT NULL,
+    reason TEXT NOT NULL, created INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS moderation_event ON moderation(event,id);
+  CREATE VIEW IF NOT EXISTS blocked_events AS
+    SELECT event FROM moderation WHERE blocked=1 AND id IN (SELECT MAX(id) FROM moderation GROUP BY event);
   CREATE TABLE IF NOT EXISTS replies (
     id TEXT PRIMARY KEY, event TEXT REFERENCES events(id) ON DELETE CASCADE,
     name TEXT, attending INTEGER, plusOne INTEGER, note TEXT, created INTEGER

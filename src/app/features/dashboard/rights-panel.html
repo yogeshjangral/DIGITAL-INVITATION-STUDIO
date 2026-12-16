@@ -1,0 +1,59 @@
+<section class="panel" aria-labelledby="rights-heading">
+  <div class="bar">
+    <h2 id="rights-heading">Asset permissions</h2>
+    <button type="button" class="studio-link" (click)="refresh()" [disabled]="busy()">Refresh checks</button>
+  </div>
+  @if (report(); as data) {
+    <div class="summary" aria-live="polite">
+      <strong [class.clear]="data.ready">{{ data.ready ? 'Recorded permissions verified' : 'Commercial release blocked' }}</strong>
+      <span>{{ pending() }} outstanding reviews · Checked {{ data.checkedAt | date:'shortTime' }}</span>
+    </div>
+    @if (!data.ready) {
+      <p>Do not use unverified or blocked files commercially. Document the source and permission, or replace the file. See rights/README.md for the review steps.</p>
+    }
+    @for (issue of data.issues; track issue) { <p class="issue">{{ issue }}</p> }
+    @if (data.alerts.length) {
+      <div class="renew" role="alert">
+        <strong>Renew permissions</strong>
+        @for (alert of data.alerts; track alert.key) {
+          <p>{{ alert.key }} expires {{ alert.expires }} UTC · {{ alert.days === 0 ? 'today' : alert.days + ' days left' }}</p>
+        }
+      </div>
+    }
+    <div class="filters" aria-label="Filter by permission status" role="group">
+      @for (state of states; track state) {
+        <button type="button" [attr.data-state]="state" [attr.aria-pressed]="filter()===state"
+                (click)="filter.set(filter()===state ? null : state)">
+          <strong>{{ counts()[state] }}</strong> {{ state }}
+        </button>
+      }
+    </div>
+    <div class="bar">
+      <input type="search" placeholder="Search files or groups" aria-label="Search files or groups" #query (input)="search.set(query.value)">
+      <span>{{ rows().length }} of {{ data.assets.length }} files</span>
+    </div>
+    <ul aria-label="Registered and detected media" tabindex="0">
+      @for (row of rows(); track row.file) {
+        <li>
+          <b [attr.data-state]="row.status">{{ row.status }}</b>
+          <div><strong>{{ row.file }}</strong><p>{{ row.reason }}</p></div>
+          @if (row.expires) { <span>Until {{ row.expires }} UTC</span> }
+        </li>
+      } @empty { <li>No matching files.</li> }
+    </ul>
+    <p class="software">{{ data.dependencies === null ? 'Dependency check failed' : data.dependencies + ' dependency licenses checked' }}</p>
+    <details>
+      <summary>Release reviews ({{ data.reviews.length }})</summary>
+      <ul tabindex="0" aria-label="Commercial permission reviews">
+        @for (row of data.reviews; track row.key) {
+          <li><b [attr.data-state]="row.status">{{ row.status }}</b>
+            <div><strong>{{ row.key }}</strong><p>{{ row.reason }}</p></div>
+            @if (row.expires) { <span>Until {{ row.expires }} UTC</span> }
+          </li>
+        }
+      </ul>
+    </details>
+  } @else if (failed()) {
+    <p role="alert">Permission checks unavailable. Do not release until the checks pass. Try Refresh checks.</p>
+  } @else { <p role="status">Checking permissions…</p> }
+</section>

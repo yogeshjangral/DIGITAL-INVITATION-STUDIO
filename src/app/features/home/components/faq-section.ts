@@ -47,10 +47,10 @@ import { IconComponent } from '../../../shared/ui/icon';
 export class FaqSectionComponent {
   protected readonly open = signal<number | null>(null);
   protected readonly questions = [
-    { title: 'What is DIGITAL INVITATION STUDIO?', answer: 'Digital Invitation Studio lets you make digital invitations with a 3D opening, event details and guest replies.' },
+    { title: 'What is DIGITAL INVITATION STUDIO?', answer: 'Digital Invitation Studio lets you make digital invitations with an animated opening, event details and guest replies.' },
     { title: 'How do I create an invitation?', answer: 'Choose a template, try Preview and use Customize to open the editor.' },
     { title: 'Can I customize my invitation?', answer: 'Yes. Choose the names, paper, opening, schedule and venue. You can also add a personal message, music and a photo.' },
-    { title: 'Can I preview before downloading?', answer: 'Your editor shows a live preview. Play the 3D opening or scroll down to try the RSVP form.' },
+    { title: 'Can I preview before downloading?', answer: 'Your editor shows a live preview. Play the animated opening or scroll down to try the RSVP form.' },
     { title: 'Which download formats are available?', answer: 'Download a PNG from your editor or dashboard. Guests can save an ICS calendar file and hosts can export replies as CSV.' },
     { title: 'Can I share invitations through WhatsApp?', answer: 'Share a hosted invitation from My Studio. Local preview links work only on the computer running the studio.' },
     { title: 'Can I edit my invitation later?', answer: 'Log in to My Studio and select Edit. Publishing an update keeps your guest link and existing replies.' },

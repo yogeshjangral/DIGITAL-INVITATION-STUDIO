@@ -13,6 +13,7 @@ import { SecondaryButtonComponent } from '../ui/buttons';
       <details class="panel mb-4">
         <summary>{{ item.subject }} · {{ item.status }}</summary>
         <p>{{ item.email }}</p>
+        @if (item.subject==='Copyright complaint') { <p>Case reference {{ item.id }}</p> }
         <p class="my-3 whitespace-pre-line">{{ item.message }}</p>
         @for (reply of item.messages; track $index) {
           <p class="py-2 border-t border-beige"><strong>{{ reply.author }}</strong> · {{ reply.message }}</p>

@@ -1,6 +1,35 @@
-import { randomUUID, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { createHash, randomUUID, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { db } from './database.mjs';
+
+import publication from '../src/app/core/publication.json' with { type: 'json' };
+import monitor from '../tools/rights-monitor.cjs';
+
+// Coalesce concurrent admin requests without loading contracts into the API response.
+let rightsScan;
+let scannedAt=0;
+async function rightsStatus() {
+  if (!rightsScan || Date.now()-scannedAt>5000) {
+    scannedAt=Date.now();
+    rightsScan=monitor.scan();
+  }
+  try { return await rightsScan; }
+  catch { rightsScan=undefined; requireValue(false,'Rights check unavailable. Do not release until it passes.',503); }
+}
+
+const terms = publication.version;
+const policy = JSON.stringify(publication);
+function transaction(fn) {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const result = fn();
+    db.exec('COMMIT');
+    return result;
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
 
 const hash = promisify(scrypt);
 const get = (sql, ...args) => db.prepare(sql).get(...args);
@@ -26,7 +55,7 @@ function invitation(data) {
   for (const key of ['message', 'schedule', 'dress', 'faq', 'wishlist', 'address']) {
     card[key] = field(data[key] ?? '', 1000, false);
   }
-  requireValue(['palace','linen','garden','riviera'].includes(card.theme) && ['dance','cake','lanterns','riviera'].includes(card.scene));
+  requireValue(['palace','linen','garden','riviera','swans','coast','jali'].includes(card.theme) && ['dance','cake','lanterns','riviera','swans','coast','jali'].includes(card.scene));
   requireValue(/^\d{4}-\d{2}-\d{2}$/.test(card.date) && /^\d{2}:\d{2}$/.test(card.time)
     && Number.isFinite(Date.parse(card.date + 'T' + card.time)), 'Choose a valid date and time.');
   card.photo = field(data.photo ?? '', 1000000, false);
@@ -54,6 +83,7 @@ async function handle(req, res) {
     try { data = JSON.parse(body); } catch { requireValue(false, 'Invalid data.'); }
     requireValue(data && typeof data === 'object');
   }
+  if (path === 'copyright' && !post) return {email:process.env.STUDIO_COPYRIGHT_EMAIL ? email(process.env.STUDIO_COPYRIGHT_EMAIL) : ''};
   if (path === 'me') return user ?? null;
   if (post && (path === 'login' || path === 'register')) {
     const address = email(data.email);
@@ -93,7 +123,7 @@ async function handle(req, res) {
   }
   if (path.startsWith('guest/')) {
     const id = field(path.slice(6));
-    const event = get('SELECT card FROM events WHERE id=? AND published=1', id);
+    const event = get('SELECT card FROM events WHERE id=? AND published=1 AND id NOT IN (SELECT event FROM blocked_events)', id);
     requireValue(event, 'This invitation is private or no longer available.', 404);
     const card = JSON.parse(event.card);
     if (!post) return card;
@@ -104,8 +134,26 @@ async function handle(req, res) {
   }
 
   requireValue(user, 'Please log in to continue.', 401);
+  if (path === 'admin/rights' && !post) {
+    requireValue(user.admin, 'Administrator access required.', 403);
+    return rightsStatus();
+  }
+  if (path === 'moderation' && post) {
+    requireValue(user.admin, 'Administrator access required.', 403);
+    const id = field(data.id);
+    const reason = field(data.reason,500);
+    requireValue(typeof data.blocked === 'boolean');
+    return transaction(()=>{
+      requireValue(get('SELECT id FROM events WHERE id=?',id),'Invitation not found.',404);
+      const blocked = !!get('SELECT event FROM blocked_events WHERE event=?',id);
+      requireValue(blocked !== data.blocked, 'This invitation is already in that state.',409);
+      run('INSERT INTO moderation(event,admin,blocked,reason,created) VALUES(?,?,?,?,?)',id,user.id,+data.blocked,reason,now);
+      run('UPDATE events SET published=0,updated=? WHERE id=?',now,id);
+      return {blocked:data.blocked};
+    });
+  }
   if (path === 'events' && !post) {
-    return all('SELECT id,card,published,updated FROM events WHERE owner=? ORDER BY updated DESC', user.id)
+    return all('SELECT id,card,published,updated,id IN (SELECT event FROM blocked_events) AS blocked FROM events WHERE owner=? ORDER BY updated DESC', user.id)
       .map(row => ({...row, card:JSON.parse(row.card), replies:all('SELECT * FROM replies WHERE event=? ORDER BY created DESC', row.id)}));
   }
   if (path === 'events' && post) {
@@ -115,11 +163,25 @@ async function handle(req, res) {
       run('DELETE FROM events WHERE id=? AND owner=?', id, user.id);
       return {};
     }
-    const card = invitation(data.card);
-    run(`INSERT INTO events VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
-      card=excluded.card,published=excluded.published,updated=excluded.updated WHERE owner=excluded.owner`,
-      id, user.id, JSON.stringify(card), +(data.published === true), now);
-    return {id};
+    const card = JSON.stringify(invitation(data.card));
+    const live = data.published === true;
+    if (live) requireValue(data.rightsConfirmed === true && data.terms === terms,
+      'Confirm your content rights and accept the current terms before publishing.');
+    return transaction(()=>{
+      if (live) {
+        requireValue(!get('SELECT event FROM blocked_events WHERE event=?',id),
+          'Publication has been disabled pending review. Contact the studio.',403);
+        run('INSERT OR IGNORE INTO publication_terms(version,policy) VALUES(?,?)',terms,policy);
+        requireValue(get('SELECT policy FROM publication_terms WHERE version=?',terms).policy===policy,
+          'Terms changed. Contact the studio for a new version.',409);
+      }
+      run(`INSERT INTO events VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+        card=excluded.card,published=excluded.published,updated=excluded.updated WHERE owner=excluded.owner`,
+        id,user.id,card,+live,now);
+      if (live) run('INSERT INTO publication_acceptances(event,owner,terms,card_sha256,accepted) VALUES(?,?,?,?,?)',
+        id,user.id,terms,createHash('sha256').update(card).digest('hex'),now);
+      return {id};
+    });
   }
   if (path === 'inbox' && !post) {
     const rows = user.admin ? all('SELECT * FROM inbox ORDER BY updated DESC') :
