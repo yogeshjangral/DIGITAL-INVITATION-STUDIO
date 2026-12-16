@@ -1,0 +1,12 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const {execFileSync,spawnSync}=require('node:child_process');
+const configured=spawnSync('git',['config','--get','core.hooksPath'],{windowsHide:true});
+if(configured.status!==1) throw Error('Custom Git hooks are configured. Add node tools/rights-staged.cjs to the existing pre-commit hook.');
+const dir=execFileSync('git',['rev-parse','--git-path','hooks'],{encoding:'utf8'}).trim();
+const hook=path.join(dir,'pre-commit');
+const contents='#!/bin/sh\nexec node tools/rights-staged.cjs\n';
+fs.mkdirSync(dir,{recursive:true});
+if(!fs.existsSync(hook)) fs.writeFileSync(hook,contents,{flag:'wx',mode:0o755});
+else if(fs.readFileSync(hook,'utf8')!==contents) throw Error('Existing hook preserved. Add node tools/rights-staged.cjs to it.');
+console.log('Installed the project copyright check in '+hook);

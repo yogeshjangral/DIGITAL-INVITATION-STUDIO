@@ -184,5 +184,5 @@ export default class CatalogueComponent {
   protected readonly results = computed(()=>library.filter(d=>
     (!this.category() || this.category() === this.slug(d.category)) &&
     this.term().trim().toLowerCase().split(/\s+/).every(word=>
-      (d.name+' '+d.category+(d.id==='niqah'?' nikah walima':'')+(isVideoTemplate(d.id)?' videos':' cards')).toLowerCase().includes(word))));
+      (d.name+' '+d.category+(d.id==='eight-stars-at-dusk'?' nikah niqah walima':'')+(isVideoTemplate(d.id)?' videos':' cards')).toLowerCase().includes(word))));
 }

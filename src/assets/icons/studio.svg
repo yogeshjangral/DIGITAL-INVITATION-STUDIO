@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#ad813b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M5 24 30 6q2-1.5 4 0l25 18v31q0 3-3 3H8q-3 0-3-3Z" fill="#fffaf1"/>
-  <path d="M6 25 28 41m8 0 22-16M6 56l21-16m10 0 21 16"/>
-  <path d="m13 23 19 13 19-13M19 25l13-9 13 9" stroke-width="1.3"/>
-  <circle cx="32" cy="40" r="6.5" fill="#c6a15b" stroke="#c6a15b"/>
-  <path d="m32 36 1.2 2.8L36 40l-2.8 1.2L32 44l-1.2-2.8L28 40l2.8-1.2Z" fill="white" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Digital Invitation Studio</title>
+  <!-- A folded V holds a three-petal mogra bud inside a scalloped seal. -->
+  <path fill="#651d36" d="M32 1C41 1 42 7 49 9Q57 11 57 20C57 26 63 26 63 33S57 42 56 47Q55 54 47 56C40 57 40 63 32 63S24 57 17 56Q9 54 8 47C7 42 1 40 1 33S7 26 7 20Q7 11 15 9C22 7 23 1 32 1Z"/>
+  <path fill="#fff5d8" d="M32 31Q20 20 32 9Q44 20 32 31ZM28 34Q15 32 14 20Q26 20 28 34ZM36 34Q38 20 50 20Q49 32 36 34Z"/>
+  <path fill="#efbd68" d="M11 29Q18 35 26 37L36 51L32 56Z"/>
+  <path fill="#ffdf9d" d="M53 29Q46 35 38 37L28 51L32 56Z"/>
+  <path fill="#fff5d8" d="M32 33L35 36L32 40L29 36Z"/>
 </svg>

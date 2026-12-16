@@ -1,3 +1,4 @@
+import { restoreCard, sample } from './core/invitations';
 import { vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
@@ -13,7 +14,7 @@ describe('Studio routing', () => {
   });
 
   it.each([
-    ['/', 'public', 'Every Invitation'],
+    ['/', 'public', 'Let the story'],
     ['/templates', 'public', 'Explore Templates'],
     ['/templates/rose', 'public', 'Template Details'],
     ['/preview/rose', 'public', 'Invitation Preview'],
@@ -61,7 +62,7 @@ describe('Studio routing', () => {
     expect(gallery.querySelector('.card-grid')).toBeTruthy();
   });
 
-  it.each([['ruby-hour','Ruby Hour','dance'],['niqah','Niqah','lanterns'],['pastel-riviera','Pastel Riviera','riviera']])(
+  it.each([['midnight-vows','Midnight Vows','dance'],['birthday','Candlelight','cake'],['petals-on-pichola','Petals on Pichola','swans'],['eight-stars-at-dusk','Eight Stars at Dusk','jali'],['lemon-tide','Lemon Tide','coast']])(
     'links the %s film to its editor and offers video export in both views', async (id, name, scene) => {
     vi.stubGlobal('VideoEncoder', class {});
     try {
@@ -91,6 +92,127 @@ describe('Studio routing', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it('keeps the featured illustration, preview and editor together when browsing', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const hero = harness.routeNativeElement!.querySelector('app-hero-section')!;
+    for(const slug of ['petals-on-pichola','lemon-tide','eight-stars-at-dusk','petals-on-pichola']) {
+      expect(hero.querySelector('.front')?.getAttribute('href')).toBe('/preview/'+slug);
+      expect(hero.querySelector('.actions a')?.getAttribute('href')).toBe('/editor/'+slug);
+      expect(hero.querySelector('.front img')?.getAttribute('src')).toBe('assets/videos/'+slug+'.webp');
+      hero.querySelector<HTMLButtonElement>('[aria-label="Next illustration"]')!.click();
+      harness.detectChanges();
+    }
+  });
+
+  it.each([['swan-serenade','petals-on-pichola'],['moonlit-jali','eight-stars-at-dusk'],['ruby-hour','petals-on-pichola'],['pastel-riviera','lemon-tide'],['niqah','eight-stars-at-dusk']])(
+    'resolves the legacy %s link to the replacement sample',async (oldId,id)=>{
+      const harness=await RouterTestingHarness.create('/preview/'+oldId);
+      expect(harness.routeNativeElement!.querySelector('video')?.getAttribute('src')).toBe('assets/videos/'+id+'.mp4');
+    }
+  );
+
+  it('offers software and matching source downloads alongside all font notices', async () => {
+    const harness = await RouterTestingHarness.create('/terms');
+    const links = Array.from(harness.routeNativeElement!.querySelectorAll('main a[href]'), a=>a.getAttribute('href'));
+    expect(links).toContain('assets/notices/software.txt');
+    expect(links).toContain('assets/notices/mediabunny-source.tar.gz');
+    expect(links.filter(link=>link?.startsWith('assets/licenses/'))).toHaveLength(4);
+  });
+
+  it('shows permission warnings only to administrators and filters blocked media',async ()=>{
+    const api=vi.spyOn(globalThis,'fetch').mockImplementation(async url=>{
+      if(url==='/api/me') return Response.json({name:'Reviewer',admin:1});
+      if(url==='/api/admin/rights') return Response.json({
+        checkedAt:'2026-12-01T12:00:00Z',ready:false,dependencies:5,issues:[],reviews:[],
+        alerts:[{key:'assets/music',days:7,expires:'2026-12-08'}],
+        assets:[{file:'track.mp3',group:'music',status:'blocked',reason:'Expired'},
+          {file:'flower.svg',group:'icons',status:'unverified',reason:'Missing'}]
+      });
+      return Response.json([]);
+    });
+    try {
+      const harness=await RouterTestingHarness.create('/dashboard');
+      expect(harness.routeNativeElement!.querySelector('app-rights-panel')).toBeNull();
+      await harness.navigateByUrl('/admin');
+      await vi.waitFor(()=>{
+        harness.detectChanges();
+        expect(harness.routeNativeElement!.textContent).toContain('7 days left');
+      });
+      const panel=harness.routeNativeElement!.querySelector('app-rights-panel')!;
+      expect(panel.textContent).toContain('Commercial release blocked');
+      panel.querySelector<HTMLButtonElement>('button[data-state=blocked]')!.click();
+      harness.detectChanges();
+      expect(panel.textContent).toContain('track.mp3');
+      expect(panel.textContent).not.toContain('flower.svg');
+    } finally {api.mockRestore();}
+  });
+
+  it('requires fresh consent for publication and after changing a live invitation', async ()=>{
+    const row={id:'edit-test',card:sample(),published:0,replies:[]};
+    const api=vi.spyOn(globalThis,'fetch').mockImplementation(async (url)=>{
+      if (url==='/api/me') return Response.json({name:'Host',email:'host@example.test',admin:0});
+      return Response.json(url==='/api/events'?[row]:[]);
+    });
+    try {
+      const harness=await RouterTestingHarness.create('/dashboard');
+      await harness.fixture.whenStable();
+      harness.detectChanges();
+      const dashboard=harness.routeNativeElement!;
+      await vi.waitFor(()=>{
+        harness.detectChanges();
+        expect(dashboard.textContent).toContain('Publish guest link');
+      });
+      const publish=Array.from(dashboard.querySelectorAll('button')).find(button=>button.textContent.includes('Publish guest link'))!;
+      expect(publish.disabled).toBe(true);
+      dashboard.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();
+      harness.detectChanges();
+      expect(publish.disabled).toBe(false);
+
+      row.published=1;
+      await harness.navigateByUrl('/editor/royal-wedding?edit=edit-test');
+      await harness.fixture.whenStable();
+      harness.detectChanges();
+      const editor=harness.routeNativeElement!;
+      await vi.waitFor(()=>{
+        harness.detectChanges();
+        expect(editor.textContent).toContain('Update live invitation');
+      });
+      const save=Array.from(editor.querySelectorAll('button')).find(button=>button.textContent.includes('Update live invitation'))!;
+      const rights=editor.querySelector<HTMLInputElement>('[name=rights]')!;
+      expect(save.disabled).toBe(true);
+      rights.click();
+      harness.detectChanges();
+      expect(save.disabled).toBe(false);
+      const names=editor.querySelector<HTMLInputElement>('[name=names]')!;
+      names.value='Updated invitation';
+      names.dispatchEvent(new Event('input',{bubbles:true}));
+      harness.detectChanges();
+      await harness.fixture.whenStable();
+      expect(save.disabled).toBe(true);
+      expect(rights.checked).toBe(false);
+    } finally { api.mockRestore(); }
+  });
+
+  it('routes copyright reports to the studio and returns the case reference',async ()=>{
+    const harness=await RouterTestingHarness.create('/terms');
+    expect(harness.routeNativeElement!.querySelector('#copyright + p a')?.getAttribute('href')).toBe('/contact?complaint=yes');
+    await harness.navigateByUrl('/contact?complaint=yes');
+    const form=harness.routeNativeElement!.querySelector('main form')!;
+    const post=vi.spyOn(globalThis,'fetch').mockResolvedValue(Response.json({id:'case-123'}));
+    try {
+      for(const [field,value] of [['email','reporter@example.test'],['note','Original and disputed works']]) {
+        const input=form.querySelector<HTMLInputElement>('[name='+field+']')!;
+        input.value=value;
+        input.dispatchEvent(new Event('input'));
+      }
+      form.querySelector('button')!.click();
+      await harness.fixture.whenStable();
+      harness.detectChanges();
+      expect(JSON.parse(String(post.mock.calls[0][1]?.body)).subject).toBe('Copyright complaint');
+      expect(harness.routeNativeElement!.textContent).toContain('case-123');
+    } finally { post.mockRestore(); }
   });
 
   it('opens one FAQ answer at a time and allows collapsing it', async () => {
@@ -154,4 +276,11 @@ it('gives the loading indicator a configurable accessible name', () => {
   fixture.detectChanges();
   const spinner: HTMLElement = fixture.nativeElement.querySelector('[role="progressbar"]');
   expect(spinner.getAttribute('aria-label')).toBe('Loading invitations');
+});
+
+it('updates old default paper and scenes without losing personal details or custom paper', () => {
+  const card = {...sample('petals-on-pichola'),template:'ruby-hour',theme:'garden',scene:'dance',names:'Anu & Suraj'} as const;
+  expect(restoreCard(card)).toMatchObject({template:'petals-on-pichola',theme:'swans',scene:'swans',names:'Anu & Suraj'});
+  expect(restoreCard({...card,theme:'linen'}).theme).toBe('linen');
+  expect(restoreCard({...card,scene:'cake'}).scene).toBe('cake');
 });

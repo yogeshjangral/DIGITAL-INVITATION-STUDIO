@@ -21,9 +21,34 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
+                "glob": "*",
+                "input": "out-tsc/notices",
+                "output": "assets/notices"
+              },
+              {
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource/great-vibes",
+                "output": "assets/licenses/great-vibes"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource-variable/inter",
+                "output": "assets/licenses/inter"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource-variable/playfair-display",
+                "output": "assets/licenses/playfair-display"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource-variable/cormorant-garamond",
+                "output": "assets/licenses/cormorant-garamond"
               }
             ],
             "styles": [

@@ -1,12 +1,13 @@
 import { Component, OnInit, input, signal } from '@angular/core';
-import { Invitation } from '../../core/invitations';
+import { RouterLink } from '@angular/router';
+import { Invitation, restoreCard } from '../../core/invitations';
 import { message, request } from '../../core/studio';
 import { OpeningComponent } from '../../shared/experience/opening';
 import { DetailsComponent } from '../../shared/experience/details';
 
 @Component({
   selector:'app-guest',
-  imports:[OpeningComponent,DetailsComponent],
+  imports:[OpeningComponent,DetailsComponent,RouterLink],
   template:`
     <main tabindex="-1" id="main">
       @if (event(); as card) {
@@ -18,6 +19,7 @@ import { DetailsComponent } from '../../shared/experience/details';
           <app-event-details [card]="card" [guestId]="id()" />
         }
       } @else { <p>{{ status() }}</p> }
+      <p><a routerLink="/terms" fragment="copyright" class="studio-link">Report copyright concerns</a></p>
     </main>
   `,
   styles:`
@@ -33,7 +35,7 @@ export default class GuestComponent implements OnInit {
   protected readonly status = signal('Loading invitation…');
   protected readonly show = signal(true);
   async ngOnInit() {
-    try { this.event.set(await request<Invitation>('guest/'+encodeURIComponent(this.id()))); }
+    try { this.event.set(restoreCard(await request<Invitation>('guest/'+encodeURIComponent(this.id())))); }
     catch (err) { this.status.set(message(err)); }
   }
   protected replay() { this.show.set(true); window.scrollTo(0,0); }

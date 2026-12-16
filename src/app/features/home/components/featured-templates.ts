@@ -15,9 +15,9 @@ import { invitations } from '../../../core/invitations';
     <section class="studio-section" aria-labelledby="templates-heading">
       <app-page-container>
         <div data-reveal>
-          <p class="eyebrow">Featured templates</p>
-          <h2 appSectionHeading id="templates-heading">Designed for Your <em class="invitation-type">Special Moments</em></h2>
-          <p class="section-intro">Discover beautifully crafted invitations for every celebration.</p>
+          <p class="eyebrow">The stationery collection</p>
+          <h2 appSectionHeading id="templates-heading">A note <em class="invitation-type">on paper</em></h2>
+          <p class="section-intro">Choose a card to personalize, download or share with your guests.</p>
         </div>
         <div class="three-up">
           @for (item of designs; track item.id) {

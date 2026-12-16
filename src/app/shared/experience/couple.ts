@@ -164,7 +164,7 @@ function arm(root:T.Group, skin:T.Material, cloth:T.Material, pearl:T.Material, 
   };
 }
 
-export function waltz(root:T.Group, atlas:T.Texture) {
+export function waltz(root:T.Group) {
   const satin=finish(0xffe8e1,.4), pearl=finish(0xfffbef,.28), gold=finish(0xf6c569,.32);
   const jacket=finish(0x161422), lapel=finish(0x2e2434,.31), shoes=finish(0x100d15,.26);
   const blush=finish(0xc69077,.91), tan=finish(0xab7862,.92);
@@ -194,7 +194,7 @@ export function waltz(root:T.Group, atlas:T.Texture) {
   for(let i=0;i<3;i++) shape(groom,lapel,[.129,.174-i*.071,0],[.011,.012,.012]);
   batch(bride);
   batch(groom);
-  const lady=portrait(true,atlas,pearl,gold), man=portrait(false,atlas,pearl,gold);
+  const lady=portrait(true,blush,pearl,gold), man=portrait(false,tan,pearl,gold);
   bride.add(lady);
   groom.add(man);
   lady.position.set(.017,.548,0);

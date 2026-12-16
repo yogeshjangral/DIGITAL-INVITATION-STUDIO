@@ -50,7 +50,7 @@ import { IconComponent } from '../../../shared/ui/icon';
 export class PricingSectionComponent {
   protected readonly plans = [
     { name:'Digital card', price:'Free', link:'/templates', action:'Choose a design', features:['Illustrated stationery', 'Personal message', 'PNG download'] },
-    { name:'Invitation website', price:'Free', link:'/editor', action:'Create an invitation', features:['3D opening and guest page','Schedule, map and music','RSVP and plus-one tracking'] },
+    { name:'Invitation website', price:'Free', link:'/editor', action:'Create an invitation', features:['Animated opening and guest page','Schedule, map and music','RSVP and plus-one tracking'] },
     { name:'Custom', price:'By request', link:'/contact', action:'Send a brief', features:['Personal design brief', 'Studio conversation', 'Request tracking'] },
   ];
 }

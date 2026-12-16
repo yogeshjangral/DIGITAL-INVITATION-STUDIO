@@ -1,7 +1,7 @@
 import { VideoDownloadComponent } from '../../shared/experience/video-download';
 import { Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { artwork, isVideoTemplate, library, sample, videoSource } from '../../core/invitations';
+import { artwork, designId, isVideoTemplate, library, sample, videoSource } from '../../core/invitations';
 import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/ui/buttons';
 import { OpeningComponent } from '../../shared/experience/opening';
 import { DetailsComponent } from '../../shared/experience/details';
@@ -20,7 +20,7 @@ import { DetailsComponent } from '../../shared/experience/details';
           @if (!video()) {
             <img class="source" [src]="art(item.id)" [alt]="item.alt">
           } @else {
-            <div class="ornament" aria-hidden="true">✦</div>
+            <img class="ornament" src="assets/icons/studio.svg" alt="" width="38" height="38">
           }
           @if (video()) {
             <p>Make this film yours with your names, date, time and venue.</p>
@@ -67,7 +67,7 @@ import { DetailsComponent } from '../../shared/experience/details';
       justify-content:center; text-align:center; align-items:center; }
     .intro { align-self:end; }
     h1 { color:#68162b; }
-    .ornament { margin-block:1.25rem; color:var(--color-gold-ink); font-size:1.35rem; }
+    .ornament { margin:1.25rem auto; }
     .source { width:10rem; aspect-ratio:1; object-fit:contain; border-radius:1rem; margin:1rem auto; }
     p,.button { margin-block:.8rem; }
     .actions { align-self:start; }
@@ -88,7 +88,7 @@ import { DetailsComponent } from '../../shared/experience/details';
   `,
 })
 export default class InvitationPreviewComponent {
-  readonly id = input('royal-wedding');
+  readonly id = input('royal-wedding', {transform: designId});
   readonly title = input('Invitation Preview');
   protected readonly video = computed(()=>isVideoTemplate(this.id()));
   protected readonly source = videoSource;

@@ -3,7 +3,6 @@ import { PageContainerComponent } from '../../../shared/ui/page-container';
 import { SectionHeadingComponent } from '../../../shared/ui/section-heading';
 import { IconComponent } from '../../../shared/ui/icon';
 import { SecondaryButtonComponent } from '../../../shared/ui/buttons';
-import { gsap } from 'gsap';
 
 @Component({
   selector: 'app-invitation-showcase',
@@ -19,7 +18,7 @@ import { gsap } from 'gsap';
           <button appSecondaryButton type="button" (click)="play()" [disabled]="playing()"
                   aria-controls="envelope">
             <app-icon [name]="opened() ? 'replay' : 'mail'" />
-            {{ playing() ? 'Opening…' : staticOpen() ? 'Close invitation' : opened() ? 'Replay' : 'Open invitation' }}
+            {{ playing() ? 'Opening…' : opened() ? (animated() ? 'Replay' : 'Close invitation') : 'Open invitation' }}
           </button>
         </div>
         <div class="stage" #stage id="envelope" [class.still]="staticOpen()">
@@ -134,64 +133,65 @@ export class InvitationShowcaseComponent {
   protected readonly opened = signal(false);
   protected readonly staticOpen = signal(false);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
-  private timeline?: gsap.core.Timeline;
-  
+  protected readonly animated = signal(false);
+  private motion?: MediaQueryList;
+
   constructor() {
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
-      if (!window.matchMedia || !window.IntersectionObserver) return;
-      const media = gsap.matchMedia();
-      media.add('(prefers-reduced-motion: no-preference)', () => {
-        const stage = this.stage().nativeElement;
-        const select = gsap.utils.selector(stage);
-        const timeline = gsap.timeline({
-          paused: true,
-          defaults: { ease: 'power2.inOut' },
-          onStart: () => {
-              this.opened.set(false);
-              this.playing.set(true);
-            },
-          onComplete: () => {
-            this.opened.set(true);
-            this.playing.set(false);
-          },
-        });
-        timeline
-          .to(select('.seal'), { scale: 1.1, duration: 0.26 })
-          .to(select('.seal'), { opacity: 0, y: 10, duration: 0.3 })
-          .to(select('.envelope'), { yPercent: 24, duration: 1.05 }, '<')
-          .to(select('.flap'), { rotationX: 180, duration: 1.1 }, '<')
-          .set(select('.flap'), { zIndex: 1 }, '<0.55')
-          .to(select('.letter'), { yPercent: -101, duration: 1.15 }, 1.37)
-          .set(select('.letter'), { zIndex: 5 })
-          .to(select('.letter'), { yPercent: -56, scale: 1.065, duration: 0.9, ease: 'power3.out' });
-        this.staticOpen.set(false);
-        this.timeline = timeline;
-        if (this.opened()) timeline.progress(1);
-        const observer = new IntersectionObserver(entries => {
-          if (entries[0].isIntersecting) {
-            observer.disconnect();
-            if (!this.playing() && !this.opened()) timeline.play();
-          }
-        }, { threshold: 0.55 });
-        observer.observe(stage);
-        return () => {
+      if (!window.matchMedia || !window.IntersectionObserver || !Element.prototype.animate) return;
+      this.motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const stage = this.stage().nativeElement;
+      this.animated.set(!this.motion.matches);
+      const stop = () => {
+        this.animated.set(!this.motion?.matches);
+        stage.getAnimations({subtree:true}).forEach(a=>a.cancel());
+        this.playing.set(false);
+        this.staticOpen.set(this.opened());
+      };
+      const observer = new IntersectionObserver(entries=>{
+        if(entries[0].isIntersecting) {
           observer.disconnect();
-          this.timeline = undefined;
-          this.playing.set(false);
-          this.staticOpen.set(this.opened());
-        };
+          if (!this.opened() && !this.playing() && !this.motion?.matches) this.play();
+        }
+      },{threshold:.55});
+      observer.observe(stage);
+      this.motion.addEventListener('change',stop);
+      destroy.onDestroy(()=>{
+        observer.disconnect();
+        this.motion?.removeEventListener('change',stop);
+        stop();
       });
-      destroy.onDestroy(() => media.revert());
     });
   }
-  
-  protected play(): void {
-    if (this.timeline) {
-      this.timeline.restart();
-    } else {
-      this.staticOpen.update(value => !value);
+
+  protected play() {
+    if (!this.motion || this.motion.matches) {
+      this.staticOpen.update(open=>!open);
       this.opened.set(this.staticOpen());
+      return;
     }
+    if (this.playing()) return;
+    this.opened.set(false);
+    this.playing.set(true);
+    this.staticOpen.set(false);
+    const stage=this.stage().nativeElement;
+    const move=(part:string,frames:Keyframe[],duration:number,delay:number)=>
+      stage.querySelector(part)!.animate(frames,{duration,delay,fill:'both',easing:'ease-in-out'});
+    const seal=move('.seal',[{scale:1,opacity:1},{scale:1.1,opacity:1},{scale:1,opacity:0}],560,0);
+    const envelope=move('.envelope',[{transform:'none'},{transform:'translateY(24%)'}],1050,260);
+    const flap=move('.flap',[{transform:'rotateX(0)',zIndex:4},{transform:'rotateX(180deg)',zIndex:1}],1100,260);
+    const letter=move('.letter',[
+      {transform:'translateY(0)',zIndex:2},
+      {transform:'translateY(-101%)',offset:.55,zIndex:2},
+      {transform:'translateY(-101%)',offset:.56,zIndex:5},
+      {transform:'translateY(-56%)',zIndex:5}
+    ],2050,1370);
+    letter.onfinish=()=>{
+      this.opened.set(true);
+      this.staticOpen.set(true);
+      this.playing.set(false);
+      for(const animation of [seal,envelope,flap,letter]) animation.cancel();
+    };
   }
 }
