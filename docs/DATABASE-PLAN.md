@@ -1,6 +1,6 @@
 # Proposed data model
 
-Conceptual entities for design review. No schema, migration, table names or column choices are finalized.
+The [initial PostgreSQL schema](../server/postgres/001.sql) covers existing local API records and confirmed release snapshots. The [migration rehearsal](MILESTONE-03.md) uses temporary databases. The wider product model below remains conceptual.
 
 | Area | Records and relationships |
 | --- | --- |

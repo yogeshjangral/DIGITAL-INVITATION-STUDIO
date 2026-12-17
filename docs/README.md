@@ -1,5 +1,7 @@
 # Digital Invitation Studio — project handbook
 
+For the optional disposable PostgreSQL development service, use [milestone 03](MILESTONE-03.md). The original walkthrough below describes the persistent SQLite path.
+
 **Working with the other founder?** Use the [shared sync prompt](team/README.md) to check both branches and [open the storefront preview](review/storefront-review.html#a).
 
 **Start here if you own, develop or maintain the studio.** The first part explains the business and the work ahead. The second part walks through the existing code. For a quick update after time away, open [current progress](DEVELOPMENT-PROGRESS.md).

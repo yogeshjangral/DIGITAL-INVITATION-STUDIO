@@ -59,6 +59,10 @@ After selecting A the owner asked to continue and share project conversations be
 
 The founder asked to continue after the baseline audit. The [brand proof](MILESTONE-02.md) explores the selected storefront direction. The new emblem, type, illustration and components remain proposals. No approval to publish, start database migration or spend money.
 
+## December 18, 2026 - visual approval and milestone 03
+
+The owner approved the Royal Indian brand proof and requested continuation. This supersedes the pending visual decision above. The owner also explicitly approved the pg driver and checked dependencies for local development. The [backend rehearsal](MILESTONE-03.md) preserves the SQLite default. No permission for live data conversion, commercial release or additional spending. Only the owner handles GitHub updates.
+
 ## Authorization and amendments
 
 The owner authorized repository documentation and cross-agent handoff after the final workflow review. Application changes remain pending. No additional general workflow questionnaire is planned.

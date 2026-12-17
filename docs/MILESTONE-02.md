@@ -1,5 +1,7 @@
 # Royal Indian storefront · Brand review
 
+**Approved December 18, 2026.** The owner approved this visual direction and requested the next milestone. The approval covers the reviewed design. Commercial clearance remains separate.
+
 [Open the interactive proof](review/royal-system.html) with [its stylesheet](review/royal-system.css) in the same folder. Compare it with [Option A](review/storefront-review.html#a). No server is needed.
 
 ## Review with the founders

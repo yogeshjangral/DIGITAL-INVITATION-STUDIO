@@ -2,7 +2,11 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
-## 2026-12-18 — milestone 02 awaiting visual review
+## 2026-12-18 — milestone 03 ready for review
+
+The owner approved the [brand proof](MILESTONE-02.md) and requested continuation. [Milestone 03](MILESTONE-03.md) adds opt-in temporary PostgreSQL, API parity tests, backup import rehearsal and verified recovery. SQLite remains the persistent default. No live cutover, paid services or release. See [founder notes](team/2026-12-18-Raghav-03.md). The owner handles GitHub personally. Await approval for milestone 04, homepage and navigation.
+
+## 2026-12-18 — milestone 02 awaiting visual review (historical)
 
 The owner asked to continue after milestone 01. Open the [Royal Indian proof](review/royal-system.html) and [review record](MILESTONE-02.md). Local Codex reviewed the selected direction. Check the proposed emblem, palette, type and controls with the owner. Keep the proof private and wait for explicit milestone 03 approval. See the [founder update](team/2026-12-18-Raghav-02.md).
 

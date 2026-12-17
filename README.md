@@ -6,6 +6,8 @@ An Angular 21 invitation editor with illustrated and Three.js openings, personal
 
 ## Run locally
 
+The default command keeps SQLite. To try the current app with an empty, temporary PostgreSQL database, run `npm.cmd run start:postgres` and open [port 4201](http://127.0.0.1:4201/). Records disappear at shutdown. Read [requirements and recovery checks](docs/MILESTONE-03.md).
+
 Use Node 22.14 or compatible Node 22/24 with built-in SQLite. Install once with `npm.cmd ci` and start with `npm.cmd start`. Open [the local studio](http://127.0.0.1:4200/). Use the same hostname throughout your session.
 
 The start script launches Angular on port 4200 and the API on loopback port 4317. Angular proxies `/api/**` to the service. Running `ng serve` alone omits the API. A Node experimental SQLite warning is expected on Node 22.14.

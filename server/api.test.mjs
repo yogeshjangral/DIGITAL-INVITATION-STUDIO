@@ -5,13 +5,14 @@ import { createServer } from 'node:http';
 // Each test run owns a temporary database. No studio records are used.
 test('host drafts, guest replies, messages and newsletter', async t => {
   process.env.STUDIO_DATA = ':memory:';
+  if (process.env.STUDIO_TEST_CLUSTER !== 'temporary') process.env.STUDIO_DATABASE='sqlite';
   const { api } = await import('./api.mjs');
-  const { db } = await import('./database.mjs');
+  const { store:db } = await import('./store.mjs');
   const server = createServer(api);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(async () => {
     await new Promise(resolve => server.close(resolve));
-    db.close();
+    await db.close();
   });
 
   function client() {
@@ -23,7 +24,10 @@ test('host drafts, guest replies, messages and newsletter', async t => {
       });
       const result=await res.json();
       assert.equal(res.status,expected,path+' '+(result?.error || ''));
-      if (res.headers.has('set-cookie')) cookie=res.headers.get('set-cookie').split(';')[0];
+      if (res.headers.has('set-cookie')) {
+        cookie=res.headers.get('set-cookie').split(';')[0];
+        assert.equal(cookie.split('=')[0],process.env.STUDIO_DATABASE==='postgres'?'studio_pg':'studio');
+      }
       return result;
     };
   }
@@ -39,18 +43,22 @@ test('host drafts, guest replies, messages and newsletter', async t => {
   await host('events',{card,published:true},400);
   await host('events',{card,...consent,terms:'old'},400);
   await host('events',{card,...consent,rightsConfirmed:'true'},400);
-  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM publication_acceptances').get().count,0);
+  assert.equal((await db.get('SELECT COUNT(*) AS count FROM publication_acceptances')).count,0);
   const {id}=await host('events',{card});
+  await artist('events',{id,card,...consent},404);
   await guest('guest/'+id,undefined,404);
   await host('events',{id,card,...consent});
+  if(process.env.STUDIO_DATABASE==='postgres') {
+    await db.run('UPDATE events SET card=? WHERE id=?',JSON.stringify({...card,venue:'Private edit'}),id);
+  }
   assert.equal((await guest('guest/'+id)).venue,'Garden');
   await guest('guest/'+id,{name:'Guest',attending:true,plusOne:true,note:'Vegetarian'});
   await host('events',{id,card:{...card,venue:'Terrace'},...consent});
   await host('events',{id,card,published:true},400);
-  const audit = db.prepare('SELECT * FROM publication_acceptances WHERE event=? ORDER BY id').all(id);
+  const audit = await db.all('SELECT * FROM publication_acceptances WHERE event=? ORDER BY id',id);
   assert.equal(audit.length,2);
   assert.equal(audit[0].terms,consent.terms);
-  const archive = db.prepare('SELECT policy FROM publication_terms WHERE version=?').get(consent.terms);
+  const archive = await db.get('SELECT policy FROM publication_terms WHERE version=?',consent.terms);
   assert.deepEqual(JSON.parse(archive.policy),publication);
   assert.equal(audit[0].owner,(await host('me')).id);
   assert.ok(audit[0].accepted>0);
@@ -62,7 +70,7 @@ test('host drafts, guest replies, messages and newsletter', async t => {
   await guest('subscribe',{email:'bad'},400);
   await guest('subscribe',{email:'news@example.test'});
   const ticket=await host('contact',{subject:'New design',message:'Use roses.'});
-  db.prepare('UPDATE users SET admin=1 WHERE id=?').run(admin.id);
+  await db.run('UPDATE users SET admin=1 WHERE id=?',admin.id);
   await artist('inbox',{id:ticket.id,message:'Ready',status:'For review'});
   assert.equal((await host('inbox'))[0].messages[0].message,'Ready');
   assert.equal((await artist('subscriptions')).length,1);
@@ -78,7 +86,7 @@ test('host drafts, guest replies, messages and newsletter', async t => {
   await artist('moderation',{...disable,reason:' '},400);
   await artist('moderation',disable);
   await artist('moderation',disable,409);
-  assert.equal(db.prepare('SELECT admin FROM moderation WHERE event=?').get(id).admin,admin.id);
+  assert.equal((await db.get('SELECT admin FROM moderation WHERE event=?',id)).admin,admin.id);
   assert.equal((await host('events'))[0].blocked,1);
   await guest('guest/'+id,undefined,404);
   await guest('guest/'+id,{name:'Guest',attending:true},404);
@@ -91,7 +99,7 @@ test('host drafts, guest replies, messages and newsletter', async t => {
   await host('events',{id,card,published:false});
   await guest('guest/'+id,undefined,404);
   await host('events',{id,remove:true});
-  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM publication_acceptances WHERE event=?').get(id).count,3);
+  assert.equal((await db.get('SELECT COUNT(*) AS count FROM publication_acceptances WHERE event=?',id)).count,3);
   const complaint=await guest('contact',{subject:'Copyright complaint',email:'case@example.test',message:'Disputed illustration'});
   assert.ok((await artist('inbox')).some(row=>row.id===complaint.id));
   assert.ok(!(await host('inbox')).some(row=>row.id===complaint.id));
