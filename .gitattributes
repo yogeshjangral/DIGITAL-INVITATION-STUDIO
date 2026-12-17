@@ -4,3 +4,4 @@ src/assets/**/*.webp binary
 src/assets/**/*.mp4 binary
 src/assets/**/*.m4a binary
 docs/review/storefront-review.html text eol=lf
+docs/review/royal-system.* text eol=lf

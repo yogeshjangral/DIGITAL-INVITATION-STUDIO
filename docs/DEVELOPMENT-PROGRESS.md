@@ -2,7 +2,11 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
-## 2026-12-18 — milestone 01 ready for owner review
+## 2026-12-18 — milestone 02 awaiting visual review
+
+The owner asked to continue after milestone 01. Open the [Royal Indian proof](review/royal-system.html) and [review record](MILESTONE-02.md). Local Codex reviewed the selected direction. Check the proposed emblem, palette, type and controls with the owner. Keep the proof private and wait for explicit milestone 03 approval. See the [founder update](team/2026-12-18-Raghav-02.md).
+
+## 2026-12-18 — milestone 01 ready for owner review (historical)
 
 After choosing Option A the owner asked to continue. [Baseline audit and recovery](MILESTONE-01.md) covers backup, dependency review, restructuring boundaries and migration planning. The review build and 42 tests passed. No application files changed. Commercial rights review remains open. Await milestone 02 approval.
 

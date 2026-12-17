@@ -55,6 +55,10 @@ The owner selected [Option A, Royal Indian illustration](review/storefront-revie
 
 After selecting A the owner asked to continue and share project conversations between founders. Proceed with milestone 01 and [branch handoffs](team/README.md). The owner will push personally. Keep private chat files and SQLite backups out of Git. Subsequent milestones require review.
 
+## December 18, 2026 - milestone 02
+
+The founder asked to continue after the baseline audit. The [brand proof](MILESTONE-02.md) explores the selected storefront direction. The new emblem, type, illustration and components remain proposals. No approval to publish, start database migration or spend money.
+
 ## Authorization and amendments
 
 The owner authorized repository documentation and cross-agent handoff after the final workflow review. Application changes remain pending. No additional general workflow questionnaire is planned.

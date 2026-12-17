@@ -1,5 +1,7 @@
 # Design review brief
 
+Review the [milestone 02 brand system](MILESTONE-02.md) and its [interactive sample](review/royal-system.html) alongside the original Option A below.
+
 **Current storefront choice is Option A, Royal Indian illustration.** On 2026-12-17 the saved Design-review.md in Digital Invitation Studio - Design Review was read locally. The direct local connector reached that project and offered Local Codex. The proposed first brief uses a service storefront, a rich single page and a warm tone. The owner confirmed the comparison. The first generation stopped at a usage limit. The owner selected A on December 18 and may revise it later. Rights clearance remains open. See [progress](DEVELOPMENT-PROGRESS.md) for the latest attempt.
 
 ## First comparison from the saved brief

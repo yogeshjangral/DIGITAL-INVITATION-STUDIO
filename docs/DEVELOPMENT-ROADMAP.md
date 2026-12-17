@@ -1,6 +1,6 @@
 # Development roadmap
 
-The [milestone 01 audit](MILESTONE-01.md) is ready for review. See [current progress](DEVELOPMENT-PROGRESS.md) before starting. The owner approves each milestone before moving on. Build related frontend and backend behavior together.
+The [milestone 01 audit](MILESTONE-01.md) is complete. The [milestone 02 proof](MILESTONE-02.md) awaits owner review. See [current progress](DEVELOPMENT-PROGRESS.md) before starting. The owner approves each milestone before moving on. Build related frontend and backend behavior together.
 
 | ID | Milestone | Evidence for review |
 | --- | --- | --- |
