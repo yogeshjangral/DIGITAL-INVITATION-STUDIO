@@ -1,0 +1,26 @@
+.overview,.tools,.context,dl {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.overview {margin-top:1.5rem;background:#50172a;color:#fff9ef;border-radius:var(--radius-card);padding:clamp(1.2rem,3vw,2.3rem)}
+.overview h2 {color:inherit;margin:.5rem 0;font-size:clamp(2rem,4vw,3rem);line-height:1.12}
+.overview .eyebrow {color:#f6d99d}
+.overview>div {flex:1 1 19rem;min-width:0}
+dl {gap:clamp(.8rem,2vw,1.75rem);font-size:.88rem}
+dl div {display:flex;flex-direction:column-reverse}
+dd {font:600 2.2rem/1.2 var(--font-heading);color:#f6d99d}
+.tools {margin:1rem 0;align-items:baseline}
+.tools label {flex:1 1 10rem;min-width:0}
+.tools label:first-child {flex:2 1 16rem}
+.tools button {align-self:center;min-height:44px}
+.context {gap:.5rem}
+.state {padding:.35rem .75rem;border-radius:2rem;background:#f5ead7;color:#6a4023;font-size:.88rem}
+.state.live {background:#e3f0e6;color:#245337}
+.event h2 {line-height:1.2;margin:.5rem 0}
+.event app-venue {border-radius:5rem 5rem .7rem .7rem}
+.event p {margin:.4rem 0}
+.next {font-weight:550;color:#68182b}
+.summary {border-top:1px solid #e5d6c2;padding-top:.85rem}
+@media(max-width:42rem) {
+  .event app-venue {width:10rem}
+  .tools {display:block}
+  .overview dl {width:100%;border-top:1px solid #e3c58e70;padding-top:.75rem;font-size:.78rem;gap:.5rem}
+  .event>div {min-width:0}
+}

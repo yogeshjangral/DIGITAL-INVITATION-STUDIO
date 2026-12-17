@@ -1,0 +1,98 @@
+<section class="studio-page">
+  <a routerLink="/dashboard" class="studio-link">Back to my studio</a>
+  <h1>Publishing</h1>
+  <p role="status">{{ busy() ? 'Checking invitation...' : notice() }}</p>
+  @if (problem()) {
+    <p role="alert">{{ problem() }}</p>
+    <button class="studio-link" (click)="load()">Reload invitation</button>
+  }
+  @if (review(); as row) {
+    <div class="columns">
+      <div class="studio-form panel">
+        <p class="eyebrow">{{ row.published ? 'Live' : 'Private' }}</p>
+        <h2>{{ row.draft.names }}</h2>
+        @if (row.restricted) {
+          <a class="studio-link" [routerLink]="['/guests',id()]">Personal links only. Manage guest access</a>
+        } @else if (row.published) {
+          <a class="studio-link" [href]="guest()" target="_blank" rel="noopener">{{ guest() }}</a>
+        } @else {
+          <p>Guest address after publication<br>{{ guest() }}</p>
+        }
+        <p>Anyone with the live link can view the invitation. This local preview does not start paid hosting.</p>
+        @if (row.schedule; as plan) {
+          <div class="plan">
+            @if (plan.failed) {
+              <strong role="alert">Publication paused. Check the draft and confirm a new schedule.</strong>
+            } @else {
+              <strong>Scheduled for {{ display(plan.due,plan.zone) }} ({{ plan.zone }})</strong>
+            }
+            <p>The scheduled copy stays separate from later edits. Keep the local API running for on-time publication.</p>
+            <button class="studio-link" [disabled]="busy()" (click)="act('cancel')">Cancel schedule</button>
+          </div>
+        }
+        <label>Version to preview
+          <select [disabled]="busy()" [ngModel]="source()" (ngModelChange)="load($event)">
+            <option [ngValue]="'draft'">Private draft</option>
+            @if (row.schedule) { <option [ngValue]="'scheduled'">Scheduled copy</option> }
+            @for (entry of row.history; track entry.revision) {
+              <option [ngValue]="entry.revision">{{ $first && row.published ? 'Live' : 'Release' }} {{ row.history.length-$index }} &middot; {{ entry.confirmed | date:'medium' }}</option>
+            }
+          </select>
+        </label>
+        @if (source()!=='draft') {
+          <p role="status">{{ differences() ? 'Different from your draft: '+differences() : 'Matches your draft.' }}</p>
+        } @else {
+          <a [routerLink]="['/editor',row.draft.template]" [queryParams]="{edit:id()}" class="studio-link">Edit draft</a>
+        }
+        @if (source()==='draft' || source()==='scheduled') {
+          <label>Publish later (optional)
+            <input type="datetime-local" name="due" [(ngModel)]="date" (ngModelChange)="confirmed=false" [disabled]="busy()">
+          </label>
+          <label>Time zone
+            <select [(ngModel)]="zone" (ngModelChange)="confirmed=false" [disabled]="busy()">
+              <option [value]="localZone">{{ localZone }}</option>
+              @if (localZone!=='UTC') { <option value="UTC">UTC</option> }
+            </select>
+          </label>
+          @if (date) {
+            <p role="status">{{ due() ? display(due(),zone) : 'Choose a valid time in this zone.' }}</p>
+          }
+        } @else if (source()===row.history[0]?.revision && differences()) {
+          <button appSecondaryButton [disabled]="busy()" (click)="act('discard')">Discard private changes</button>
+        }
+        @if (!row.published || source()!==row.history[0]?.revision) {
+          @if (row.schedule) {
+            <p><strong>Confirming a new publication replaces the existing schedule.</strong></p>
+          }
+          <label><input name="rights" type="checkbox" [(ngModel)]="confirmed" [disabled]="busy()"> I have permission to share all content in this version and accept the <a class="studio-link" routerLink="/terms" target="_blank" rel="noopener">terms</a>.</label>
+          <div class="actions">
+            @if (source()==='draft' || source()==='scheduled') {
+              @if (date) {
+                <button appPrimaryButton [disabled]="busy() || !confirmed || !due()" (click)="act(source()==='draft'?'schedule':'reschedule')">{{ source()==='draft'?'Schedule draft':'Reschedule copy' }}</button>
+              } @else {
+                <button appPrimaryButton [disabled]="busy() || !confirmed" (click)="act(source()==='draft'?'publish':'early')">{{ source()==='draft'?'Publish draft now':'Publish scheduled copy now' }}</button>
+              }
+            } @else {
+              <button appPrimaryButton [disabled]="busy() || !confirmed" (click)="act('rollback')">Republish this version</button>
+            }
+          </div>
+        }
+      </div>
+      <aside class="preview">
+        <h2>Private preview</h2>
+        @for (card of preview() ? [preview()!] : []; track card) {
+          @if (card.site) {
+            <app-hosted [card]="card" context="preview" />
+          } @else {
+            <div class="screen">
+              @if (opening()) {
+                <app-opening [card]="card" [musicEnabled]="card.music" [guest]="true" (done)="opening.set(false)" />
+              } @else { <app-event-details [card]="card" context="preview" /> }
+            </div>
+            <button class="studio-link" (click)="opening.set(!opening())">{{ opening()?'Show details':'Preview opening' }}</button>
+          }
+        }
+      </aside>
+    </div>
+  }
+</section>

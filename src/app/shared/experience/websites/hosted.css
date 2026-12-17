@@ -1,0 +1,33 @@
+:host {display:block; font:16px/1.55 sans-serif; --font-heading:serif; --font-invitation:serif; --font-sans:sans-serif}
+article {container-type:inline-size; text-align:center; color:#753119; background:#fff2d7; overflow-wrap:anywhere;
+  --accent:#862f17; --paper:#fff2d7; --text:#743018; --seal:#9a3416; --shine:#ef9752}
+.night {--paper:#101c42; --text:#fff3d4; --accent:#ffda92; --seal:#214570; --shine:#6fb8ce; background:var(--paper); color:var(--text)}
+.lagoon {--paper:#062c36; --seal:#12565a; --shine:#65caba}
+.cover {display:flex; flex-direction:column}
+.title {padding:9cqw 4cqw 6cqw}
+h1 {font:italic 400 clamp(2.3rem,12cqw,5.6rem)/1.12 serif; margin:4cqw 0; letter-spacing:-.04em}
+.night h1 {font-style:normal; letter-spacing:.02em}
+.modern h1 {font-family:sans-serif}
+p {color:inherit; line-height:1.5}
+.kicker {font:bold clamp(.67rem,2.8cqw,.84rem)/1.5 sans-serif; letter-spacing:.18em; text-transform:uppercase}
+.date {font:clamp(1rem,4.4cqw,1.45rem)/1.4 serif}
+.date span {padding-inline:4px; color:var(--accent)}
+.artFirst app-venue {order:-1}
+.seal {margin:0 auto; padding:4cqw 12px 8cqw; display:grid; justify-items:center; gap:12px; font-weight:bold; color:var(--accent)}
+.seal span {display:grid; place-items:center; width:clamp(78px,21cqw,106px); aspect-ratio:1; padding:6px;
+  color:#fff1c2; font:italic clamp(1.05rem,5cqw,1.65rem)/1 serif; border-radius:51% 47% 53% 46%;
+  outline:1px solid #ffd697; outline-offset:-8px; background:radial-gradient(ellipse at 40% 36%,var(--seal) 50%,#0003 62%,var(--shine) 65%,var(--seal) 71%),var(--seal);
+  box-shadow:inset 2px 3px 4px #fff6,0 4px 6px #38160645}
+.seal:active span {transform:scale(.94)}
+.paper {position:relative; background:var(--paper); scroll-margin-top:min(42cqw,30svh)}
+.paper:focus {outline:none}
+.tools {display:flex; justify-content:center; flex-wrap:wrap; gap:12px}
+.tools button {min-height:44px; text-decoration:underline; text-underline-offset:4px; color:var(--accent); font-size:.9rem}
+button:focus-visible {outline:3px solid currentColor;outline-offset:-3px}
+.night .cover {position:sticky; top:-34cqw}
+.night.artFirst .cover {top:0}
+.night .paper {border-top:1px solid #ffda9255; box-shadow:0 -16px 25px #071b331c}
+@media (prefers-reduced-motion:no-preference) {
+  .paper {animation:reveal .45s ease-out}
+  @keyframes reveal {from{opacity:.1;transform:translateY(15px)}}
+}

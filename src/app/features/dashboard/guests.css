@@ -1,0 +1,24 @@
+.studio-page{max-width:56rem;color:#41272c}
+h1{margin:.5rem 0}
+p{line-height:1.55}
+.feedback,.actions,.filters,dl{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem}
+.feedback{position:sticky;top:0;z-index:1;background:#fffaf0;padding:.6rem;margin-bottom:1rem}
+.feedback button{margin-left:auto}
+[role=alert]{color:#842135}
+fieldset{min-width:0;margin:0;border:0;padding:0}
+dl{margin:1rem 0;border-block:1px solid #d6bc89;padding:1rem 0}
+dl div{flex:1 0 7rem}
+dt{font-size:.9rem}
+dd{font:600 2rem var(--font-heading);color:#68182b}
+.panel{padding:1rem 1.3rem;margin-bottom:.8rem}
+summary{color:#68182b}
+.filters label{flex:1 1 12rem;min-width:0}
+.actions{margin:.8rem 0}
+button{min-height:42px}
+button:disabled{opacity:.55}
+img{max-width:min(100%,18rem);margin-block:1rem}
+ol{max-height:14rem;overflow:auto;padding:1rem 2rem;list-style:decimal}
+.person{border-bottom:1px solid #d6bc89;padding:.5rem 0}
+.person summary{overflow-wrap:anywhere}
+input[type=file]{width:100%;margin-block:.6rem}
+@media(max-width:32rem){.panel{padding:.75rem}.filters{display:block}dl div{flex-basis:6rem}}
