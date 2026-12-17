@@ -16,9 +16,17 @@ Create an order after the 50% advance. Link private WhatsApp consultation, brief
 
 ## Customer dashboard
 
+See the [16 sections and nine additions](PLANNING-INVENTORIES.md#customer-scope). The later per-invitation media policy supersedes the standalone library.
+
 Group orders and invitations by celebration. Show status, next action, publishing controls, editor, preview, link sharing, remaining hosting and editing time, renewal, purchases and eligible credits. Include guests, RSVPs, analytics, referrals, support, Exclusive milestones, account security and privacy. Limit exports by entitlement and exclude proprietary code and reusable assets.
 
 For a repeat order, prefill the customer's own contact information. Offer selective reuse of venue, family names, messages and schedules. Require confirmation for guest lists and rights for retained eligible media. Never transfer old responses, payment data or private artwork without appropriate permission. Every new purchase remains independent.
+
+## Sharing and access
+
+Support manual WhatsApp and native sharing, personalized messages, eligible QR codes, bulk link export and sharing progress. Email requires provider approval. Automated WhatsApp delivery, scheduled distribution and messaging reminders remain deferred. Scheduled website publication is a separate feature.
+
+Use random default addresses, search engine exclusion directives, customer-controlled social previews, private media controls, temporary locks and support for compromised links. Enforce PIN attempt limits where protection is enabled. Search exclusion alone cannot protect private content.
 
 ## Guest journey
 

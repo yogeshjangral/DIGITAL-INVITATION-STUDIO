@@ -1,6 +1,6 @@
 # Design review brief
 
-**Visual review pending.** On 2026-12-17 the saved Design-review.md in Digital Invitation Studio - Design Review was read locally. The direct local connector reached that project and offered Local Codex. The proposed first brief uses a service storefront, a rich single page and a warm tone. The owner has yet to confirm the brief. No mockups, visual approvals or license clearances were established.
+**Current storefront choice is Option A, Royal Indian illustration.** On 2026-12-17 the saved Design-review.md in Digital Invitation Studio - Design Review was read locally. The direct local connector reached that project and offered Local Codex. The proposed first brief uses a service storefront, a rich single page and a warm tone. The owner confirmed the comparison. The first generation stopped at a usage limit. The owner selected A on December 18 and may revise it later. Rights clearance remains open. See [progress](DEVELOPMENT-PROGRESS.md) for the latest attempt.
 
 ## First comparison from the saved brief
 
@@ -31,12 +31,22 @@ Review the storefront first. For each example, compare mobile and desktop, then 
 
 | Direction from saved brief | Preview | Owner decision | Notes |
 | --- | --- | --- | --- |
-| Royal Indian illustration | Pending | Open | |
-| Modern editorial minimalism | Pending | Open | |
-| Cinematic 3D | Pending | Open | |
-| Interactive storytelling | Pending | Open | |
+| Royal Indian illustration | [A](review/storefront-review.html#a) | Keep for now | Selected December 18, 2026 |
+| Modern editorial minimalism | [B](review/storefront-review.html#b) | Open | |
+| Cinematic 3D | [C](review/storefront-review.html#c) | Open | |
+| Interactive storytelling | [D](review/storefront-review.html#d) | Open | |
 
 Record keep, revise or defer for each reviewed screen. Link the reviewed version and record the owner's reasoning before advancing. Leave typography, pricing and individual product artwork open until separately reviewed.
+
+## Private comparison
+
+Open [storefront-review.html](review/storefront-review.html) locally. Switch A–D in the header or open the file with #a, #b, #c or #d. Use the two shopper tasks above. Checkout and guest responses are simulations. This is a concept review with shared shopping controls. Final catalog, bilingual QA, pricing, full lifecycle screens and production readiness remain open.
+
+December 18, 2026 · Local Codex created the standalone HTML, text, inline SVG, styling and interactions from the studio brief in Digital Invitation Studio - Design Review. The source SHA-256 is `A459D2C5DDC8DF3F25E20641379B4C4CF8163F0A2407499BA9A544844F266BFF`. Codex corrected the reduced-motion rule in the private copy to retain SVG positioning. Review copy SHA-256 is `2DDF944468356240F7CBDBD47D89D1D4B12A08583238DF4FC64ED0EC4426CB0E`.
+
+Checked all four opening screens in headless Chrome at 1366 and 375 CSS pixels with reduced motion. Verified birthday selection, guest preview with a long name, comparison and entry to simulated checkout. No external resources loaded in the layout check. Real devices and full keyboard testing remain pending.
+
+Private evaluation only. The HTML bundles its artwork and uses local fonts. The repository rights scan covers the existing register and does not clear this prototype. Verify authorship, names, similarity, typography, commercial adaptation, embedding and redistribution before reuse. No customer materials or production samples were added.
 
 ## Previously discussed direction
 
@@ -44,7 +54,7 @@ Royal Indian influences, modern minimalism and cinematic storytelling with a pro
 
 ## Scope for review
 
-- Storefront navigation with mega menu and dynamic footer, planned 15-section homepage, search, discovery, recently viewed, offers, authentic examples, verified reviews, statistics and support. Confirm exact section inventory before implementation.
+- Storefront navigation with mega menu and dynamic footer, planned 15-section homepage, search, discovery, recently viewed, offers, authentic examples, verified reviews, statistics and support. Review the [15 provisional sections and five additions](PLANNING-INVENTORIES.md#storefront) before implementation.
 - Product demo, feature comparison, personalization limits, direct checkout and states for unavailable options.
 - Customer workspace, admin tools and mobile guest experience. Include empty, loading, validation, failure, expired and private states.
 - Review motion controls, keyboard interaction, reduced motion, text readability, touch targets, small phones, lower-performance devices and English/Hindi content.

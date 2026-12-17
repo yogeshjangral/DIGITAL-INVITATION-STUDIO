@@ -1,6 +1,10 @@
 # Digital Invitation Studio — project handbook
 
+**Working with the other founder?** Use the [shared sync prompt](team/README.md) to check both branches and [open the storefront preview](review/storefront-review.html#a).
+
 **Start here if you own, develop or maintain the studio.** The first part explains the business and the work ahead. The second part walks through the existing code. For a quick update after time away, open [current progress](DEVELOPMENT-PROGRESS.md).
+
+See the [recovered homepage, dashboard and add-on inventories](PLANNING-INVENTORIES.md) for exact feature names and later changes.
 
 ## The project in one page
 

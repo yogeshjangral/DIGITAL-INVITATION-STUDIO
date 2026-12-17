@@ -43,6 +43,18 @@ Source — owner planning conversation, consolidated 2026-12-17. These are produ
 9. Preserve modular expansion options without implementing deferred features.
 10. Consolidate, check open items, conduct design review and obtain explicit implementation approval.
 
+## December 17–18, 2026 · Recovery and review
+
+The owner authorized recovery, documentation updates and the four private storefront previews in the follow-up conversation. The [recovered lists](PLANNING-INVENTORIES.md) resolve missing names from phases 1, 3, 11 and 12. Preserve later decisions on adjustable extensions, lifetime eligibility from Premium, per-invitation media, automatic publication and removal of voting. The earlier prices were examples. Visual acceptance, application development, spending and release still require separate decisions.
+
+## December 18, 2026 - storefront direction
+
+The owner selected [Option A, Royal Indian illustration](review/storefront-review.html#a), for now. Keep the burgundy, ivory and gold storefront as the working direction. B, C and D remain available for comparison. This choice applies to the storefront only. Implementation and commercial clearance remain pending.
+
+## December 18, 2026 - founder collaboration
+
+After selecting A the owner asked to continue and share project conversations between founders. Proceed with milestone 01 and [branch handoffs](team/README.md). The owner will push personally. Keep private chat files and SQLite backups out of Git. Subsequent milestones require review.
+
 ## Authorization and amendments
 
 The owner authorized repository documentation and cross-agent handoff after the final workflow review. Application changes remain pending. No additional general workflow questionnaire is planned.

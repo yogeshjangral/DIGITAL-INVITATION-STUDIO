@@ -2,7 +2,21 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
-## 2026-12-17 — documentation checkpoint
+## 2026-12-18 — milestone 01 ready for owner review
+
+After choosing Option A the owner asked to continue. [Baseline audit and recovery](MILESTONE-01.md) covers backup, dependency review, restructuring boundaries and migration planning. The review build and 42 tests passed. No application files changed. Commercial rights review remains open. Await milestone 02 approval.
+
+Use the [founder handoff](team/README.md) for shared conversations and previews. The owner handles pushing the local checkpoint. Work remains local until pushed. Keep transcripts and backups private.
+
+## 2026-12-18 — restored inventories and storefront review (historical)
+
+On Raghav after db941ac, the owner authorized chat reconciliation, handbook updates and four private previews. [Recovered inventories](PLANNING-INVENTORIES.md) cover 15 homepage sections plus five additions, 16 customer sections plus nine features, 54 admin modules and 101 historical option IDs. See [decisions](DECISION-LOG.md) and [review tasks](DESIGN-GUIDELINES.md). The prior Local Codex attempt exhausted its usage allowance before producing HTML. No application milestone, payment or release is authorized.
+
+**Owner selected [Option A](review/storefront-review.html#a) for now** · Open the [offline A–D comparison](review/storefront-review.html) in a browser. See [review evidence](DESIGN-GUIDELINES.md#private-comparison) for scope, source and rights. The original design workspace produced the HTML after the planning response. A parallel retry in a separate workspace was canceled without a deliverable. Use the corrected handbook copy.
+
+Verified all 200 ID and name pairs against the planning tables and checked local links. Changes cover AGENTS.md, the handbook, inventories, package, customer and admin workflows, design, security, architecture, open decisions and progress. No production files changed. Rights status flags all 41 registered assets. Keep the Royal Indian storefront direction unless the owner requests a change. Await separate approval before milestone 01.
+
+## 2026-12-17 — documentation checkpoint (historical)
 
 - **Authorized scope** — project documentation and agent handoff. No application changes authorized. No development milestone started. No deployment, live payments or purchases authorized.
 - **Planning** — 15 phases covered, financial integration deferred, 15 follow-up decisions approved. See [decision history](DECISION-LOG.md). Documentation is a consolidated record of available decisions. Missing feature names or prices are not approved defaults.
