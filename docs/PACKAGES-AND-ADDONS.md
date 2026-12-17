@@ -22,7 +22,7 @@ Show included, optional and unavailable items clearly. Apply tier, template and 
 
 ## Historical add-on references
 
-Preserve the owner's references until the original item descriptions are recovered. Do not guess labels or sell unidentified entries.
+See [all 101 original labels and working rules](PLANNING-INVENTORIES.md#add-on-decisions). A5 and A6 merge into A4. A7 is available as a paid upgrade from Premium upward. Original sample prices and fixed durations are excluded.
 
 - Selected A group — combine A1 and A2, retain A3, A4 as variable months, A8 and A9.
 - Included with Premium — B1–B12, C1, C3, C5–C7, C11, D1–D2, E2, E4, F1, G2 and G3.

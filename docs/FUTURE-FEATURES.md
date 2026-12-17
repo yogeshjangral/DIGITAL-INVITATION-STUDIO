@@ -3,7 +3,7 @@
 ## Decide before the affected milestone
 
 - Confirm branding, typography, section inventory, master versions, individual template features and licensed dependencies during design review.
-- Recover exact historical add-on labels and detailed customer and admin module inventories before configuring products or marking dashboards complete. The earlier scope mentioned 16 primary and 9 additional dashboard functions and 54 admin modules.
+- Check the [recovered inventories](PLANNING-INVENTORIES.md) against each product before configuration. Decide which candidate extras to offer and confirm the final dashboard layout.
 - Set preparation and draft recovery durations, scheduling limits, pause behavior, publishing recovery, retention of old versions, original edit period, hosting lengths and allowed extension months. No 180-day default was approved.
 - Clarify scheduling boundaries in [publishing](PUBLISHING-AND-RENEWALS.md). Confirm precise lifetime hosting commitments and sustainable retention costs before selling them.
 - Finalize launch inventory, provider selection, prices, credits, taxes, policy wording, refunds, storage, support and operating budgets before real orders. Payment implementation waits until approved milestone 21.

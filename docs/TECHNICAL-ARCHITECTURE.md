@@ -16,6 +16,8 @@ The target is a modular repository with Angular and TypeScript, Tailwind, a Node
 - Interaction — evaluate Three.js and GSAP subject to rights and performance review. Provide fallback experiences. Evaluate server-sent events or WebSockets with periodic refresh for status updates.
 - Integrations — simulated checkout and notification delivery during development. No gateway code before the approved pre-launch phase. Manual WhatsApp support first. Real delivery, monitoring vendors and paid resources need approval.
 
+Independent workers should recover scheduled jobs after restarts. Prioritize time-sensitive publication over routine cleanup. Plan permission-checked live updates for RSVP, support, orders, publication and partner tasks, with reconnection and missed-update recovery. Refresh analytics and infrastructure metrics periodically.
+
 ## Environments and collaboration
 
 Local development, shared staging and isolated production. Planned path is feature branch → develop → staging checks and partner review → protected main → approved release with rollback. Verify actual branch protections first. Use test fixtures outside production. Keep the data recovery plan independent of Git.

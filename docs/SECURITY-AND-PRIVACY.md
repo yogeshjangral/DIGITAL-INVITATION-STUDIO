@@ -15,7 +15,7 @@ Check ownership and entitlement on every operation. Isolate customers, orders, d
 | Exclusive originals | Follow the private agreement |
 | Published optimized files | Keep dependencies needed for live display and private restoration, subject to deletion |
 | Unpublished uploads and old versions | Configurable recovery and cleanup. Protect confirmed scheduled content |
-| Guest lists and responses | Minimize retention, restrict access and require explicit confirmation for guest list reuse |
+| Guest lists and responses | Allow a limited export period, remove unnecessary personal details, anonymize retained counts and require explicit confirmation for guest list reuse |
 | Transaction and audit records | Minimize and follow applicable obligations, with review before launch |
 
 No standalone media library. If an original has been removed, ask for reupload when needed. Preserve shared files still referenced by eligible versions. Never repurpose customer content as studio stock.

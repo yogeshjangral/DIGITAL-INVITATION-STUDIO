@@ -1,0 +1,378 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Digital Invitation Studio · Private review</title>
+<!-- Artwork, patterns, icons and copy authored for this concept by Local Codex from the owner's brief. Inline geometry only, no imported assets or font files. Structural primitives supplied with project. Private review, commercial clearance not assessed. -->
+<style>/* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
+   Put this @layer first; product CSS outside the layer wins ordinary layout rules.
+   Native hidden and closed-dialog states take precedence over component display rules. */
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+
+  /* containers */
+  .od-stack   { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row     { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill    { flex: 1 1 0; min-width: 0; }
+  .od-fixed   { flex: none; }
+  .od-grid    { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+
+  /* stacked information: each piece is its own line — never sibling inline spans */
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-tile { display: grid; grid-template-rows: auto 1fr; }
+  :where(.od-tile) > :where(*) { display: block; }
+
+  /* media keeps its intrinsic ratio by default; never a distorted or cropped
+     cover by accident. height:auto lets the ratio win over an <img height="…">
+     attribute. Cropping to a uniform box is an explicit opt-in: set --od-ratio
+     AND add .od-media-cover together (per the core rule, only where a crop is
+     deliberate — tile thumbs, decorative fills — never on full-frame content). */
+  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
+  .od-media-cover { object-fit: cover; }
+
+  /* functional inline SVG icons opt into bounded geometry; content SVGs keep their own */
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+
+  /* data text only — authored copy is rewritten to its budget instead */
+  .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .od-clamp-2 { -webkit-line-clamp: 2; }
+  .od-clamp-3 { -webkit-line-clamp: 3; }
+  .od-lines-2 { min-height: calc(2 * 1.4em); }   /* block-level reservation for a shared baseline */
+  .od-nowrap  { white-space: nowrap; }           /* 数字+单位 · 价格+起 · 日期+星期 */
+  .od-keep    { word-break: keep-all; overflow-wrap: anywhere; } /* CJK labels break at spaces / <wbr> first */
+
+  /* screen skeleton (optional): bars take their own space, the middle scrolls — no padding guessed for chrome */
+  .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+  .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+
+  /* horizontal rail: the next item peeks at the edge; trailing room survives overflow */
+  .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+             padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
+  .od-rail::-webkit-scrollbar { display: none; }
+  :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
+  :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
+
+  .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
+  .od-touch  { min-width: 44px; min-height: 44px; }
+}
+:root [hidden]:where(:not([hidden="until-found" i])) { display: none; }
+/* /OD-LAYOUT-PRIMITIVES v1 */
+
+
+*{box-sizing:border-box}
+:root{--paper:#faf7f0;--ink:#361928;--brand:#68182b;--gold:#efcd8d;--deep:#510f21;--light:#fff8e9;--accent:#f0e4ca;--pad:max(6vw,(100vw - 1400px)/2);--display:serif;--speed:240ms;--gap:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 sans-serif}
+body.b{--paper:#fafbf5;--ink:#123d32;--brand:#124836;--deep:#0f392e;--accent:#dee9d8;--gold:#caddac}
+body.c{--paper:#090f20;--ink:#fff4dc;--brand:#edcd8a;--deep:#050817;--accent:#151f36;--gold:#efcf8c}
+body.d{--paper:#fff5e4;--ink:#40203d;--brand:#83254c;--accent:#f7d4cc;--deep:#58214a;--gold:#ffe0a0}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}
+button{background:none;border:none;padding:8px;min-height:44px;letter-spacing:.02em;font-size:14px;font-weight:550}
+button:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;box-shadow:0 0 0 4px #b88c54}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3,.serif{font:400 clamp(36px,4vw,64px)/1.08 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(52px,5.65vw,96px);line-height:1.01}
+h3,.serif{font-size:clamp(25px,2vw,36px)}
+em{color:var(--gold)}
+p{max-width:60ch}
+small,.tag{display:block;font:600 12px/1.5 sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.row,header,nav,footer,.spread,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread,header,footer{justify-content:space-between}
+header,footer{padding:16px var(--pad)}
+header{gap:16px;padding-block:20px}
+.logo{font:600 21px/.98 serif;text-align:left;padding:0;display:flex;align-items:center;gap:12px;letter-spacing:-.02em}
+.logo small{font:500 10px/1.6 sans-serif;letter-spacing:.32em;margin-top:4px}
+.mark{width:48px;height:48px}
+nav{gap:clamp(8px,1.6vw,32px)}
+.switch,.tabs{display:inline-flex;border:1px solid color-mix(in srgb,currentColor 34%,transparent);padding:4px;gap:4px}
+.switch button{min-width:36px;min-height:36px;padding:4px}
+.tabs button{padding:8px 20px}
+.btn,.switch [aria-pressed=true],.tabs [aria-pressed=true]{background:var(--brand);color:var(--paper);border:1px solid transparent}
+.btn,.outline{padding:14px 24px;display:inline-flex;align-items:center;justify-content:center;gap:16px;transition:transform var(--speed) ease-out}
+.outline{border:1px solid}
+.btn:hover,.outline:hover{transform:translateY(-2px)}
+.od-icon{flex:none;--od-icon-size:1.32em}
+section{padding:80px var(--pad)}
+.hero,.dark{background:var(--deep);color:var(--light)}
+.hero{display:grid;grid-template-columns:45fr 55fr;align-items:center;min-height:clamp(540px,43vw,740px);padding:0 0 0 var(--pad);overflow:clip}
+.hero>*,.grid>*,.split>*,.cards>*{min-width:0}
+.hero article{padding:56px 0}
+.stack{display:grid;align-content:center;gap:var(--gap)}
+.hero p{max-width:41ch;font-size:clamp(16px,1.25vw,20px)}
+.hero small,.dark small{color:var(--gold)}
+.hero small:before,.dark small:before{content:"";display:inline-block;width:44px;height:1px;background:currentColor;vertical-align:middle;margin-right:16px}
+.hero .btn,.dark .btn{background:var(--gold);color:#351622}
+.art{display:block;width:100%;height:auto}
+.hero figure{margin:0;align-self:end}
+.a .hero{background:radial-gradient(ellipse at 68% 58%,#912e38,transparent 55%),linear-gradient(115deg,#510f21,#70182a 68%,#461023);border-bottom:4px double #c6a15b}
+.a .hero figure{align-self:stretch;display:grid;align-items:end}
+.a .hero .art{height:100%;max-height:800px}
+.b .hero{color:var(--ink);background:var(--paper);padding:40px var(--pad) 72px;border-block:1px solid;grid-template-columns:49fr 51fr;gap:6vw}
+.b .hero figure{order:-1;align-self:center;background:#dae4ce;box-shadow:12px 12px 0 #eef1e6}
+.b .hero small,.b em,.d .hero small,.d em{color:var(--brand)}
+.b .hero .btn,.d .hero .btn{background:var(--brand);color:var(--paper)}
+.b h1{font-size:clamp(48px,5.4vw,92px);letter-spacing:-.03em}
+.c .hero{grid-template-columns:1fr;text-align:center;padding:56px var(--pad);background:radial-gradient(ellipse at bottom,#263658,#050817 68%)}
+.c .hero article,.c .hero figure{justify-items:center;margin:auto;padding:0}
+.c .hero h1{font-size:clamp(44px,5vw,84px)}
+.c .hero p{max-width:60ch}
+.c .hero figure{width:min(100%,640px);perspective:900px}
+.c .hero .art{transition:transform var(--speed);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.d .hero{padding:40px var(--pad);background:var(--accent);color:var(--ink);gap:4vw}
+.d .hero figure{align-self:center}
+.d .btn,.d .outline,.d .tabs,.d .tabs button{border-radius:40px}
+.d h1{font-weight:600}
+.grid,.cards,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.split{grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.b .cards,.d .cards{grid-template-columns:1fr 1fr}
+.d .cards article:nth-child(even){padding-top:40px}
+.card{display:grid;gap:12px;align-content:start}
+.card .row{gap:8px}
+.card .row button{padding:8px 4px}
+.card .spread button{width:44px;border:1px solid;border-radius:50%}
+[aria-pressed=true] .od-icon{fill:currentColor}
+.cover{padding:0;width:100%;display:block;overflow:clip}
+.cover .art{transition:transform var(--speed)}
+.cover:hover .art{transform:scale(1.035)}
+section> .spread,section>h2,.filters{margin-bottom:32px}
+section>small,.spread small{margin-bottom:12px;color:var(--brand)}
+.filters{border-block:1px solid #99866966;padding:12px 0}
+.filters button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+input,select,textarea{background:var(--paper);color:var(--ink);padding:12px;border:1px solid #978979;width:100%}
+select{width:auto}
+label{display:grid;gap:8px;font-size:14px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#7e2944}
+.invite{text-align:center;background:var(--cardbg);color:var(--fg);padding:24px;outline:1px solid currentColor;outline-offset:-12px;overflow-wrap:anywhere;display:grid;gap:12px;justify-items:center}
+.invite .art{max-width:360px}
+.invite small{color:inherit}
+.invite small:before{display:none}
+.invite h2{font-size:clamp(32px,3.6vw,64px);max-width:100%}
+.stage{perspective:1100px}
+.depth{transform:rotateY(-10deg) rotateX(5deg);box-shadow:8px 4px #ba996a,16px 12px #524134,24px 20px 40px #0006;transition:transform 360ms}
+.stage:hover .depth,.stage:focus-within .depth{transform:none}
+.tint{background:var(--accent)}
+.grid article{border-top:1px solid;padding:24px 0;display:flex;flex-direction:column;gap:20px;align-items:start}
+.grid article button{margin-top:auto}
+.grid ul{padding-left:20px;margin:0}
+li+li{margin-top:8px}
+.exclusive{background:#123d32}
+details{border-top:1px solid #98896988;padding:20px 0}
+summary{font:24px/1.3 serif}
+details p{margin-top:16px}
+footer{background:#201f21;color:#fff8ed;padding-block:40px}
+dialog{width:min(780px,94vw);max-height:90dvh;padding:clamp(20px,4vw,48px);background:var(--paper);color:var(--ink);border:0;overflow-wrap:anywhere}
+dialog::backdrop{background:#090812aa}
+dialog .spread{margin-bottom:20px}
+dialog h2{font-size:36px}
+dialog .grid{gap:16px}
+dialog .stack{gap:16px}
+#notice{position:fixed;bottom:20px;left:5%;background:#192923;color:white;padding:12px 20px;max-width:90vw;z-index:5}
+#notice:empty{display:none}
+@media(max-width:1100px){header nav{order:3;width:100%;justify-content:center}.cards{grid-template-columns:1fr 1fr}.hero{min-height:auto}.hero .actions{gap:8px}.btn,.outline{padding:12px 16px}}
+@media(max-width:800px){:root{--pad:5vw;--gap:20px}section{padding-block:52px}.hero,.b .hero,.d .hero,.grid,.split{grid-template-columns:100%}.hero,.b .hero,.d .hero{padding:0}.hero article,.b .hero article,.d .hero article{padding:40px var(--pad) 0}.hero figure,.b .hero figure{order:1;width:min(100%,540px);margin:auto}.b .hero,.d .hero{padding-bottom:28px}.b .hero figure{width:86%}.c .hero{padding:40px var(--pad)}.grid,.cards{gap:24px}.split{gap:36px}.depth{transform:none;box-shadow:4px 4px #ba996a}.switch button{min-height:44px;min-width:44px}.switch{gap:8px}.logo{font-size:18px}header{gap:8px;padding-block:12px}nav{justify-content:space-between!important;gap:8px}nav button{padding:4px}.mark{width:36px}.tools{display:contents}.switch{order:2;margin:auto}header nav{order:1}header .saved{margin-left:auto}}
+@media(max-width:560px){.cards,.b .cards,.d .cards{grid-template-columns:100%}.d .cards article:nth-child(even){padding:0}nav button{font-size:13px}.hero h1{font-size:clamp(44px,12vw,62px)}.tabs button{padding:8px 12px}.stack{grid-template-columns:minmax(0,1fr)}.card{gap:8px}.filters{gap:8px}.actions{gap:8px}.invite{padding:20px}.switch{border:0;padding:0}.switch button{border:1px solid #a58b6766}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.c .hero .art,.cover:hover .art,.btn:hover,.outline:hover,.depth{transform:none!important}}
+.od-icon{fill:none}.hero figure{min-width:0}.a .hero .art{align-self:end}.dark .tabs [aria-pressed=true]{background:var(--gold);color:#321824}.invite>div{max-width:100%}</style>
+<body><main id="site"></main><dialog id="sheet" aria-labelledby="title"></dialog><div role=status id=notice></div>
+<script>
+const $=s=>document.querySelector(s),site=$('#site'),sheet=$('#sheet'),rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const gold='#edca85',wine='#64162a',cream='#fff1d0',night='#111a32'
+function svg(content,view='0 0 760 600',cls='art'){return `<svg class="${cls}" viewBox="${view}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${content}</svg>`}
+function icon(k){return svg(`<path fill="${k==='heart'?'inherit':'none'}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="${({heart:'M12 21 3 12C-3 4 7 0 12 7C17 0 27 4 21 12Z',arrow:'M2 12H22M15 5L22 12 15 19',up:'M12 22V2M5 9L12 2 19 9',close:'M5 5L19 19M19 5L5 19'})[k]}"/>`,'0 0 24 24','od-icon')}
+const g=(x,y,s,v,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${v}</g>`
+function flower(c,f='none',n=12){return `<g stroke="${c}" stroke-width="1.4" fill="${f}">${rep(n,i=>`<path transform="rotate(${360*i/n})" d="M0 0 Q-18 -21 0 -42 Q18 -21 0 0 M0 -10V-31"/>`)}<circle r="9" fill="${c}"/></g>`}
+const arch='M-23 0V-39Q-30 -48 -20 -52Q-24 -64 -13 -64Q-12 -71 0 -78Q12 -71 13 -64Q24 -64 20 -52Q30 -48 23 -39V0Z'
+function palace(){
+const bay=`<path d="${arch}" fill="#60152b" stroke="${gold}" stroke-width="2"/><path d="${arch}" transform="scale(.84 .9)" fill="#922f37" stroke="${gold}"/><path d="M0 -62V-38m-6 7 6-9 6 9-6 11Z" fill="${cream}" stroke="${gold}"/>`
+const tower=`<g stroke="#a86545" stroke-width="1.2" fill="${cream}"><path d="M-63 0V-97H63V0M-72 -100H72L61 -87H-61Z"/><path d="M-56 -101C-81 -157 -16 -159 0 -193C16 -159 81 -157 56 -101Z" fill="${gold}"/>${rep(9,i=>`<path fill="none" d="M0 -190Q${(i-4)*16} -146 ${(i-4)*12} -102"/>`)}<path d="M0 -220V-180M-10 -190H10" stroke="${gold}" stroke-width="3"/><circle cy="-201" r="5" fill="${gold}"/>${g(0,0,1,bay)}${[-43,43].map(x=>g(x,0,.57,bay)).join('')}<path d="M-72 0H72V9H-72Z"/>${rep(14,i=>`<circle cx="${-65+i*10}" cy="-94" r="2.5"/>`)}</g>`
+const tree=`<path d="M0 0V-160M0 -12Q-43 -21 0 -170Q43 -21 0 -12Z" fill="#30142a" stroke="#d9a466" stroke-width="1.6"/>${rep(13,i=>`<path d="M-${16-i*.95} ${-34-i*9}l${16-i*.95} 12 ${16-i*.95} -12" fill="none" stroke="#bd8254"/>`)}`
+return svg(`<circle cx="385" cy="263" r="201" fill="#e9a958"/><circle cx="385" cy="263" r="191" fill="#f7d797"/>${rep(3,i=>`<circle cx="385" cy="263" r="${210+i*9}" fill="none" stroke="${gold}" stroke-dasharray="${i===1?'2 5':'none'}"/>`)}
+${rep(54,i=>g(385,263,1,'<path d="M0 -182V-150" stroke="#dba357"/>',i*360/54))}
+${rep(36,i=>g((i*167)%756,(i*79)%270,.16+i%3*.09,'<path fill="#ffe1a4" d="M0 -16Q1 0 12 0Q1 0 0 16Q-1 0 -12 0Q-1 0 0 -16"/>'))}
+${rep(5,i=>g(174+i*31,154-Math.sin(i)*21,.65,'<path d="M-18 -5Q-7 -7 0 3Q8 -8 19 -7Q9 -3 0 10Z" fill="#68182b"/>'))}
+<path d="M0 386Q60 289 128 317T300 309T590 296Q686 254 760 311V484H0" fill="#a4473d" stroke="${gold}"/>
+${[90,675].map(x=>g(x,440,1.05,tree)).join('')}
+<path fill="#e2a766" stroke="#ffeaba" d="M104 470V360H221V288H542V360H662V470Z"/>
+${rep(9,i=>g(141+i*61,456,1,bay))}
+${[145,625].map(x=>g(x,360,.72,tower)).join('')}
+${[245,525].map(x=>g(x,351,.99,tower)).join('')}
+${g(385,349,1.43,tower)}
+${g(385,463,1.34,bay)}
+${rep(5,i=>`<path d="M${100-i*10} ${461+i*6}h${570+i*20}" stroke="${i%2?wine:gold}" stroke-width="5"/>`)}
+${[51,197,573,714].map((x,i)=>g(x,483,i===0||i===3?1.42:.78,tree)).join('')}
+<path d="M0 490H760V600H0" fill="#40132a"/>
+${rep(90,i=>`<path d="M${60+i*97%610} ${496+i*17%100}h${10+i%6*6}" stroke="${gold}" opacity=".55"/>`)}
+${rep(2,j=>`<g transform="translate(${j*760} 600) scale(${j?-1:1} 1)">${rep(14,i=>g(i*18,-15-(13-i)**1.65,.65+i%3*.2,flower(gold,i%2?wine:'#ab4a43',8),i*14))}</g>`)}`)}
+function garden(){
+let sprig=`<path d="M0 0Q-38 -172 0 -356" fill="none" stroke="#224f39" stroke-width="4"/>${rep(12,i=>g(-18*Math.sin(i*.26),-24-i*27,1-i*.035,`<path d="M0 0Q-45 -54 0 -123Q46 -55 0 0" fill="${['#1d533d','#54805d','#769569'][i%3]}" stroke="#26543e"/><path d="M0 0V-120${rep(10,k=>'M0 '+(-12-k*8)+'l'+(k%2?14:-14)+' -22')}" stroke="#c6d6a3" fill="none"/>`,(i%2?1:-1)*(65-i*3)))}`
+return svg(`<path fill="#e6ebdc" d="M0 0H760V600H0Z"/><path fill="#fcfcf4" d="M64 0H696V600H64Z"/><ellipse cx="380" cy="300" rx="214" ry="270" stroke="#839774" fill="none"/>${g(345,600,1.34,sprig,-22)}${g(353,600,1.52,sprig,28)}${g(370,604,1.2,sprig,3)}${[[259,230],[480,344],[423,139]].map(([x,y],i)=>g(x,y,2-i*.28,flower('#b99b62','#fffcf1',9))).join('')}`)}
+function cosmos(){return svg(`${rep(150,i=>`<circle cx="${i*83%760}" cy="${i*i*17%520}" r="${.7+i%3*.6}" fill="${gold}"/>`)}
+${rep(8,i=>`<ellipse cx="380" cy="270" rx="${340-i*11}" ry="${78+i*7}" transform="rotate(${-20+i*5} 380 270)" stroke="${gold}" opacity=".55" fill="none"/>`)}
+${rep(10,i=>g(380,478-i*4,5-i*.26,`<path d="${arch}" fill="${i%2?'#1e2b48':'#0d152d'}" stroke="${gold}" stroke-width=".42"/>`))}
+${g(380,324,1.35,flower(gold,'#8f662a',16))}${rep(14,i=>`<ellipse cx="380" cy="${484+i*5}" rx="${100+i*13}" ry="${3+i*.42}" stroke="${gold}" opacity=".55" fill="none"/>`)}`,'0 0 760 560')}
+let chapter=0
+function book(){return svg(`<circle cx="380" cy="300" r="276" fill="#fff4d6"/>
+${rep(18,i=>g(i*127%710+24,i*73%460+40,.37,flower(i%2?'#a02d4c':'#387667','#ffc25c',6)))}
+<path d="M60 323Q220 277 380 341Q540 277 700 323L752 519Q520 492 380 563Q240 492 8 519Z" fill="#722343" stroke="#421838" stroke-width="8"/>
+${rep(5,i=>g(0,-i*5,1,'<path d="M70 323Q220 277 380 341Q540 277 690 323L732 500Q520 472 380 550Q240 472 28 500Z" fill="#fff6df" stroke="#c88c6a" stroke-width="2"/><path d="M380 341V550" stroke="#8a543c"/>'))}
+${rep(4,i=>g(0,i*17,1,'<path d="M110 370Q210 350 320 389M440 389Q550 350 650 370" stroke="#d69673" stroke-width="4" fill="none"/>'))}
+${chapter===0?g(380,212,1,'<path d="M-154 -78H154V109H-154Z" fill="#fcb75c" stroke="#673042" stroke-width="5"/><path d="M-154 -78L0 48 154 -78M-154 109L-30 18M154 109L30 18" fill="#ffda89" stroke="#673042" stroke-width="5"/>'+g(0,28,1,flower('#852446','#f78a86',8))):chapter===1?g(380,202,3.2,flower('#7a283e','#ff9c80',9)):rep(5,i=>g(229+i*76,150+i%2*54,1,`<path d="M0 0Q-48 100 0 ${178-i%2*54}" stroke="#572643" fill="none"/><ellipse rx="46" ry="65" fill="${['#bf445c','#ed9344','#357366'][i%3]}"/>${g(0,0,.6,flower(cream))}`))}`)}
+const art=[palace,garden,cosmos,book],ids='abcd',styles=['Palace','Botanical','Celestial','Storybook'],designs=['The Rose Court','Olive & Bloom','Afterglow','Paper Wishes'],bg=[wine,'#e6ebdc',night,'#f9d5c8'],fg=[cream,'#143d32',gold,'#5a2241']
+let v=Math.max(0,ids.indexOf(location.hash.slice(1).toLowerCase().charAt(0))),occ=0,choice=v,filter='All',savedOnly=false,style='All',fav=new Set,compare=new Set,origin,timer
+const events=[{name:'Asha and Dev',date:'12 December',place:'Garden Hall',kind:'Wedding'},{name:'Mira',date:'8 June',place:'Lake Pavilion',kind:'Birthday'}],names=events.map(e=>e.name)
+const current=()=>events[occ],personal=()=>esc(names[occ].trim()||current().name),label=()=>personal()+(occ?'’s birthday':''),tier=i=>i>1?'Premium':'Standard'
+const button=(action,txt,cls='',pressed)=>`<button type="button" data-act="${action}" class="${cls}" ${pressed===undefined?'':'aria-pressed="'+pressed+'"'}>${txt}</button>`
+const logo=()=>button('top',svg(g(50,50,1.1,flower('currentColor','none',10)),'0 0 100 100','mark')+'<span>Digital Invitation<small>Studio</small></span>','logo')
+const tabs=()=>`<div class="tabs" role=group aria-label="Occasion">${events.map((e,i)=>button('occasion'+i,e.kind,'',occ===i)).join('')}</div>`
+const hero=()=>`<section class="hero"><article class="stack"><small>${v===3?['Chapter 01 · The invitation','Chapter 02 · Your details','Chapter 03 · Celebrate'][chapter]:'Digital invitation websites'}</small>
+<h1>${v===3&&chapter?['','Make it <em>yours.</em>','Bring everyone <em>together.</em>'][chapter]:'Your celebration,'+(v===2?' ':'<br>')+'<em>beautifully</em> invited.'}</h1>
+<p>${v===3&&chapter?chapter===1?'Try the invitation with your names and see it through your guests’ eyes.':'Share one invitation link for the venue, celebration details and replies.':'From weddings to birthdays, welcome your guests with an interactive invitation website made for your occasion.'}</p>
+<div class="actions">${button('discover','Explore designs '+icon('arrow'),'btn')}${button('demo','Live demo','outline')}</div>
+${v===3?'<div class="row">'+button('prev','← Previous')+ '<span>'+(chapter+1)+' / 3</span>'+button('next','Next chapter →')+'</div>':''}
+</article><figure>${art[v]()}</figure></section>`
+function build(){
+document.body.className=ids[v]
+site.innerHTML=`<header>${logo()}<nav aria-label="Storefront">${button('discover','Designs')+button('how','How it works')+button('packages','Packages')+button('custom','Bespoke')+button('faq','FAQ')}</nav><div class="tools row">${button('favorites',icon('heart')+' Saved <span id="count"></span>','saved row')}<div role=group aria-label="Review direction" class="switch">${rep(4,i=>button('view'+i,ids[i].toUpperCase(),'',i===v))}</div></div></header>
+${hero()}
+<section id="discover"><div class="spread"><div><small>01 &nbsp; / &nbsp; The collection</small><h2>Find your invitation</h2></div>${tabs()}</div>
+<div class="filters row"><select aria-label="Package filter" id="packageFilter">${['All','Standard','Premium'].map(t=>`<option value="${t}" ${t===filter?'selected':''}>${t==='All'?'All packages':t}</option>`).join('')}</select>
+<select aria-label="Style filter" id="styleFilter">${['All',...styles].map(t=>`<option value="${t}" ${t===style?'selected':''}>${t==='All'?'All styles':t}</option>`).join('')}</select>${button('only','Saved only','',savedOnly)}${button('compare','Compare (<span id="total"></span>/3)','outline')}</div>
+<div id="collection" class="cards"></div></section>
+<section class="dark split" id="demo"><div class="stack"><small>02 &nbsp; / &nbsp; Live demo</small><h2 id="design"></h2><p>See how your invitation opens for guests. Try your names here, then explore the event details.</p><div>${tabs()}</div>
+<label>${occ?'Birthday name':'Couple’s names'}<input id="names" value="${esc(names[occ])}"></label>
+<div id="options"></div><div class="actions">${button('open','Open invitation '+icon('arrow'),'btn')+button('buy','Buy now','outline')+button('reset','Reset name')}</div></div><div id="preview" class="stage"></div></section>
+<section class="tint" id="how"><small>03 &nbsp; / &nbsp; How it works</small><h2>From first look to first reply</h2><div class="grid">${[['Choose a design','Explore the collection, save favourites and open a guest demo.'],['Make it personal','Choose a package. After purchase, add your details, photos and RSVP questions.'],['Share your link','Preview your website, publish when ready and send the link to your guests.']].map(([h,p],i)=>`<article><small>Step 0${i+1}</small><h3>${h}</h3><p>${p}</p></article>`).join('')}</div></section>
+<section id="packages"><small>04 &nbsp; / &nbsp; Packages</small><h2>How much would you like to shape?</h2><div class="grid">
+<article><h3>Standard</h3><p>Keep the design just as you see it in the demo.</p><ul><li>Personalised seal and illustrated venue cover</li><li>Details, gallery, map, countdown and RSVP</li><li>Optional music upgrade · No 3D</li></ul>${button('standard','See Standard','outline')}</article>
+<article><h3>Premium</h3><p>Start with a design and tailor the experience.</p><ul><li>Standard features plus colour, type and layout controls</li><li>3D opening and background, music and storytelling</li><li>Bilingual content, guest imports, event replies and interactive album</li></ul>${button('premium','See Premium','outline')}</article>
+<article><h3>Exclusive</h3><p>Begin with a private consultation.</p><ul><li>Original art direction and revisions</li><li>Personal handover and ongoing support</li><li>50% advance, balance on completion</li></ul>${button('custom','Explore bespoke','outline')}</article></div></section>
+<section id="custom" class="exclusive dark split"><div class="stack"><small>05 &nbsp; / &nbsp; Exclusive</small><h2>Something entirely yours</h2><p>Tell us what makes the occasion yours. A private WhatsApp consultation shapes the artwork and guest experience, from the first sketch to the final handover.</p><div>${button('consult','Plan a consultation '+icon('arrow'),'btn')}</div></div>
+${svg(rep(12,i=>g(300,190,1,g(0,-102,1.6,flower(gold,'none',7)),i*30))+g(300,190,1.4,flower(cream)),'0 0 600 380')}</section>
+<section class="split" id="faq"><div><small>06 &nbsp; / &nbsp; FAQ</small><h2>Before you invite</h2></div><div>${[['What will my guests receive?','A link to an invitation website where they can read the event details, find the venue and reply.'],['Can I try my names before paying?','Yes. Use the live demo for names. Full editing and uploads open after purchase.'],['Which package includes 3D?','Premium includes configurable 3D. Standard keeps the demo layout without 3D. Discuss custom motion during an Exclusive consultation.'],['When does hosting start?','Hosting starts at full publication. Durations and prices are undecided. Lifetime hosting is a paid option for Premium and Exclusive.'],['What are the payment terms?','Standard and Premium are paid upfront with no change-of-mind refunds, subject to consumer rights. Exclusive offers a full dissatisfaction refund before publication.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
+<footer>${logo()}<span>Private concept · No orders or payments</span>${button('top','Back to top '+icon('up'),'row')}</footer>`
+cards();demo()
+}
+
+function card(i,compact=false){
+return `<article class="card">${button('demo'+i,'<span class="tag">Preview '+designs[i]+'</span>'+art[i](),'cover" style="background:'+bg[i]+';color:'+fg[i]+';padding-top:12px')}
+<div class="spread"><div><small>${tier(i)} · ${current().kind}</small><h3>${designs[i]}</h3></div>${compact?'':button('save'+i,icon('heart')+'<span hidden>Save</span>','save',fav.has(i))}</div>
+${compact?'<p>'+styles[i]+' · '+(i<2?'Fixed layout, optional music, no 3D':'Custom layout, music and 3D included')+'</p>':''}
+<div class="row">${button('demo'+i,'Live demo')+button('try'+i,'Try your names')+button('pick'+i,compare.has(i)?'✓ Remove':'＋ Compare','',compare.has(i))+button('order'+i,'Buy now')}</div></article>`
+}
+function cards(){
+$('#count').textContent=fav.size;$('#total').textContent=compare.size
+$('#collection').innerHTML=[0,1,2,3].filter(i=>(!savedOnly||fav.has(i))&&(filter==='All'||filter===tier(i))&&(style==='All'||style===styles[i])).map(i=>card(i)).join('')||'<div><p>No designs match. Show all designs to explore or save a favourite.</p>'+button('all','Show all','outline')+'</div>'
+document.querySelectorAll('.save').forEach(el=>el.setAttribute('aria-label','Save '+designs[+el.dataset.act.slice(-1)]))
+}
+let depth=true,palette='Original',type='Serif',reply=''
+function invite(full=false){
+let e=current(),premium=choice>1,custom=premium&&palette!=='Original',initials=(names[occ].trim()||e.name).split(/\s+/).filter(x=>x.toLowerCase()!=='and').slice(0,2).map(x=>Array.from(x)[0]).join('').toUpperCase()
+return `<article class="invite ${premium&&depth&&!full?'depth':''}" style="--cardbg:${custom?palette==='Emerald'?'#143e32':wine:bg[choice]};--fg:${custom?cream:fg[choice]};--display:${premium&&type==='Sans'?'sans-serif':'serif'}">
+${art[choice]()}<small>${esc(initials)} &nbsp; · &nbsp; ${occ?'Join us for':'The wedding of'}</small><h2>${label()}</h2><p>${e.date} &nbsp; · &nbsp; ${e.place}</p>
+${full?'':button('open','View invitation','outline')}</article>`
+}
+function menu(id,title,values,value){return `<label>${title}<select id="${id}">${values.map(t=>`<option ${t===value?'selected':''}>${t}</option>`).join('')}</select></label>`}
+function demo(){
+$('#design').textContent=designs[choice]+' · '+tier(choice)
+$('#options').innerHTML=choice<2?'Standard follows this design without 3D.':`<div class="row">${menu('tone','Colour',['Original','Emerald','Rose'],palette)}${menu('type','Type',['Serif','Sans'],type)}<label class="row"><input type=checkbox id=depth ${depth?'checked':''}>3D preview</label></div>`
+$('#preview').innerHTML=invite()
+}
+function say(t){clearTimeout(timer);$('#notice').textContent=t;timer=setTimeout(()=>$('#notice').textContent='',3000)}
+function focusAct(a){let el=Array.from(document.querySelectorAll('[data-act]')).find(x=>x.dataset.act===a);(el||$('#packageFilter')).focus({preventScroll:true})}
+function go(id){let el=id==='top'?$('header'):$('#'+id);el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start'})}
+function modal(title,content){
+if(!sheet.open)origin=document.activeElement
+sheet.innerHTML=`<div class="spread"><h2 id="title" tabindex="-1">${title}</h2>${button('close','Close '+icon('close'),'row')}</div><div class="stack">${content}</div>`
+if(!sheet.open)sheet.showModal()
+$('#title').focus();sheet.scrollTop=0
+}
+function close(){sheet.close();if(origin?.isConnected)origin.focus({preventScroll:true});else focusAct('compare')}
+sheet.oncancel=e=>{e.preventDefault();close()}
+function comparison(){modal('Compare designs',compare.size?'<div class="grid">'+[...compare].map(i=>card(i,true)).join('')+'</div><p>All include event details, maps and RSVP. Select up to three designs.</p>':'<p>Choose Compare under up to three designs.</p>'+button('discover','Explore designs','btn'))}
+function guest(){
+modal('Guest preview',invite(true)+`<h3>Will you join us?</h3><div class="row">${button('yes','I’ll be there','outline',reply==='yes')+button('no','Can’t attend','outline',reply==='no')}</div><p role=status id="reply">${reply?'Demo reply selected. Nothing sent.':'Try an RSVP. Nothing will be sent.'}</p>${button('buy','Buy now','btn')}`)
+}
+document.addEventListener('input',e=>{if(e.target.id==='names'){names[occ]=e.target.value;$('#preview').innerHTML=invite();reply=''}})
+document.addEventListener('change',e=>{
+let el=e.target
+switch(el.id){
+case 'packageFilter':filter=el.value;cards();break
+case 'styleFilter':style=el.value;cards();break
+case 'depth':depth=el.checked;break
+case 'tone':palette=el.value;break
+case 'type':type=el.value;break
+default:return
+}
+$('#preview').innerHTML=invite()
+})
+function switchView(i){
+if(sheet.open)close()
+if(choice===v)choice=i
+v=i;build();window.scrollTo(0,0);focusAct('view'+i)
+}
+window.onhashchange=()=>{let j=ids.indexOf(location.hash.slice(1));if(j>=0&&j!==v)switchView(j)}
+document.addEventListener('pointermove',e=>{
+if(v!==2||e.pointerType==='touch')return
+const art=$('.hero .art'),r=art.getBoundingClientRect()
+art.style.setProperty('--ry',Math.max(-20,Math.min(20,(e.clientX-r.left-r.width/2)/18))+'deg')
+art.style.setProperty('--rx',Math.max(-12,Math.min(12,(r.top+r.height/2-e.clientY)/22))+'deg')
+})
+document.addEventListener('click',e=>{
+let el=e.target.closest('[data-act]');if(!el)return
+let a=el.dataset.act,i=+a.slice(-1),key=a.replace(/\d$/,'')
+if(sheet.open&&['discover','demo','try','order','buy'].includes(key))close()
+switch(key){
+case 'view':switchView(i);try{location.hash=ids[i]}catch{}break
+case 'prev':case 'next':chapter=(chapter+(a==='next'?1:2))%3;$('.hero').outerHTML=hero();focusAct(a);break
+case 'occasion':{
+let dest=el.closest('section').id;occ=i;reply='';build();go(dest);$('#'+dest+' [data-act="'+a+'"]').focus({preventScroll:true});break}
+case 'save':fav.has(i)?fav.delete(i):fav.add(i);cards();focusAct(a);say(fav.has(i)?'Saved to favourites':'Removed from favourites');break
+case 'favorites':case 'only':case 'all':case 'premium':case 'standard':
+savedOnly=a==='favorites'||a==='only'&&!savedOnly;filter=a==='premium'?'Premium':a==='standard'?'Standard':'All';style='All';build();go('discover');focusAct('only');break
+case 'pick':
+if(compare.has(i))compare.delete(i);else if(compare.size===3){say('Three designs selected. Remove one to add another.');return}else compare.add(i)
+cards();if(sheet.open)comparison();else{focusAct(a);say(compare.size+' of 3 selected')}break
+case 'compare':comparison();break
+case 'try':case 'demo':if(Number.isInteger(i))choice=i;demo();go('demo');if(key==='try')$('#names').select();break
+case 'reset':names[occ]=current().name;$('#names').value=names[occ];demo();break
+case 'open':guest();break
+case 'yes':case 'no':reply=a;sheet.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',b===el));$('#reply').textContent=(a==='yes'?'Attending':'Unable to attend')+' · Demo only, nothing sent.';break
+case 'close':close();break
+case 'buy':case 'order':if(key==='order'){choice=i;demo()}checkout();break
+case 'review':review();break
+case 'back':checkout(true);break
+case 'finish':modal('Simulation complete','<p>'+label()+' · '+designs[choice]+'</p><p>No payment, account or order was created. In the service, the next step would be editing your website.</p>'+button('close','Return to studio','btn'));break
+case 'consult':modal('Private consultation','<p>Exclusive · '+label()+' · '+current().date+'</p><label>What should we design together?<textarea id="brief" rows="4" placeholder="Art direction, family traditions or a story…"></textarea></label><p>Offline rehearsal only. No message will be sent.</p>'+button('draft','Preview request','btn'));break
+case 'draft':modal('WhatsApp request preview','<p>I’d like to discuss an Exclusive website for '+label()+' at '+current().place+' on '+current().date+'. '+esc($('#brief').value)+'</p><p>Private simulation · Nothing was sent.</p>'+button('close','Done','btn'));break
+default:go(a)
+}
+})
+
+let extras=[],route='Verified guest',optIn=false
+function summary(){
+return `<div><small>${tier(choice)} · ${designs[choice]}</small><h3>${label()}</h3><p>${current().date} · ${current().place}</p></div>
+<p>${choice<2?'Demo layout, personalised seal, event details, gallery, maps, countdown and RSVP. No 3D.':'Customisable layout, gallery, RSVP, album, music and storytelling. '+palette+' colour · '+type+' type · 3D '+(depth?'on':'off')+'.'}</p>`
+}
+function checkout(back=false){
+if(!back){extras=[];route='Verified guest';optIn=false}
+let choices=choice<2?['Music','Countdown teaser']:['Lifetime hosting']
+modal('Direct checkout',summary()+`<fieldset><legend>Optional paid upgrades</legend>${choices.map(t=>`<label class="row"><input class="extra" type="checkbox" value="${t}" ${extras.includes(t)?'checked':''}>${t}</label>`).join('')}</fieldset>
+${menu('route','Simulated checkout as',['Verified guest','Signed-in customer'],route)}
+<label class="row"><input type="checkbox" id="marketing" ${optIn?'checked':''}>Receive studio news (optional)</label>
+<p>Private demo · No personal or payment information required.</p>${button('review','Review selection','btn')}`)
+}
+function review(){
+extras=Array.from(sheet.querySelectorAll('.extra:checked'),el=>el.value)
+route=$('#route').value;optIn=$('#marketing').checked
+modal('Review your invitation',summary()+`<p>Upgrades · ${extras.join(', ')||'None'}<br>${route} · Studio news ${optIn?'on':'off'}</p>
+<p>Package price, fees and total · To be confirmed<br>Hosting · ${extras.includes('Lifetime hosting')?'Lifetime upgrade':'Duration to be confirmed'}, starting at full publication</p>
+<p>Full payment upfront. No change-of-mind refunds, subject to consumer rights. After verified payment, your account is created or linked. Edit and publish from your dashboard, then share the link.</p>
+<p>This simulation takes no payment and sends no data.</p><div class="row">${button('back','Edit options','outline')+button('finish','Simulate checkout','btn')}</div>`)
+}
+build()
+</script></body></html>

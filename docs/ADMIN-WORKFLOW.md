@@ -14,7 +14,7 @@ Two equal studio partners use individual accounts and mandatory TOTP. No shared 
 | Guest management | RSVP support, permissions, moderation and abuse handling |
 | Operations | Health, storage, backups, incidents, spending thresholds, privacy requests, analytics and monthly reports |
 
-These groups summarize the planned 54-module admin scope. Recover or confirm the detailed module list before treating it as a build checklist.
+These groups summarize the planned 54-module admin scope. See the [54 modules by group](PLANNING-INVENTORIES.md#studio-scope) for staged planning.
 
 ## Review queues
 
