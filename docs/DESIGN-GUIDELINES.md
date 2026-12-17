@@ -42,7 +42,9 @@ Record keep, revise or defer for each reviewed screen. Link the reviewed version
 
 Open [storefront-review.html](review/storefront-review.html) locally. Switch A–D in the header or open the file with #a, #b, #c or #d. Use the two shopper tasks above. Checkout and guest responses are simulations. This is a concept review with shared shopping controls. Final catalog, bilingual QA, pricing, full lifecycle screens and production readiness remain open.
 
-December 18, 2026 · Local Codex created the standalone HTML, text, inline SVG, styling and interactions from the studio brief in Digital Invitation Studio - Design Review. The source SHA-256 is `A459D2C5DDC8DF3F25E20641379B4C4CF8163F0A2407499BA9A544844F266BFF`. Codex corrected the reduced-motion rule in the private copy to retain SVG positioning. Review copy SHA-256 is `2DDF944468356240F7CBDBD47D89D1D4B12A08583238DF4FC64ED0EC4426CB0E`.
+December 18, 2026 · Local Codex created the standalone HTML, text, inline SVG, styling and interactions from the studio brief in Digital Invitation Studio - Design Review. The source SHA-256 is `A459D2C5DDC8DF3F25E20641379B4C4CF8163F0A2407499BA9A544844F266BFF`. Codex corrected the reduced-motion rule in the private copy to retain SVG positioning. Before Git normalized mixed line endings, the review copy SHA-256 was `2DDF944468356240F7CBDBD47D89D1D4B12A08583238DF4FC64ED0EC4426CB0E`.
+
+The verified LF checkout SHA-256 is `E2BE41C0AFF4291DE6DEFACF6E1874D7ABA351F157C8D5BF0AA6A445AD642111`. Only line endings changed.
 
 Checked all four opening screens in headless Chrome at 1366 and 375 CSS pixels with reduced motion. Verified birthday selection, guest preview with a long name, comparison and entry to simulated checkout. No external resources loaded in the layout check. Real devices and full keyboard testing remain pending.
 
