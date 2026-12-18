@@ -2,6 +2,10 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
+## 2026-12-18 - Interrupted save recovery
+
+[Save tests](team/2026-12-18-yogesh-save-recovery.md). Check 14 recovered both drafts. A lost response after a successful save incorrectly reports that changes were not saved.
+
 ## 2026-12-18 - Interrupted preview navigation
 
 [Loading tests](team/2026-12-18-yogesh-loading.md). Check 13 passed slow catalogue loading and guest retry. A dropped preview script silently leaves the buyer on the catalogue. A second click opens the preview.

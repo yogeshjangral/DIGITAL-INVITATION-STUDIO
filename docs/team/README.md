@@ -1,5 +1,7 @@
 # Founder handoff
 
+[Draft recovery](2026-12-18-yogesh-save-recovery.md). Check 14 recovered both drafts. A lost response after a successful save incorrectly reports that changes were not saved.
+
 [Interrupted loading](2026-12-18-yogesh-loading.md). Check 13 passed slow catalogue loading and guest retry. A dropped preview script silently leaves the buyer on the catalogue. A second click opens the preview.
 
 [Comparison results](2026-12-18-yogesh-comparison.md). Chrome passed check 07 at desktop and phone widths. [Two-buyer checkout](2026-12-18-yogesh-checkout.md). Check 08 passed in Chrome. [Guest checks](2026-12-18-yogesh-guest-check.md). Check 09 passed in Chrome. [Order notifications](2026-12-18-yogesh-notifications.md). Check 10 passed in Chrome. [Multi-account referrals](2026-12-18-yogesh-referrals.md). Check 11 passed for Standard and Premium in Chrome. [Browser checks](2026-12-18-yogesh-browser-widths.md). Check 12 passed in Chrome and Edge at four widths. Other browser engines, real devices and partner acceptance remain open. Registration and login testing remain skipped.
