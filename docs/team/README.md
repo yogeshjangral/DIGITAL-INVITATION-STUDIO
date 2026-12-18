@@ -1,6 +1,6 @@
 # Founder handoff
 
-[Yogesh's catalogue check](./2026-12-18-yogesh-catalogue-06.md) records 06a and the open report on 06b.
+[Yogesh's retest](./2026-12-18-yogesh-catalogue-retest.md) passed 06b and the Wedding filter. Continue 06c with Birthday and All. See the [original report](./2026-12-18-yogesh-catalogue-06.md) for the first run.
 
 [Yogesh's testing handoff](2026-12-18-Raghav-beta-handoff.md) resumes at catalogue search and filters.
 

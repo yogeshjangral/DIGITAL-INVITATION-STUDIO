@@ -2,7 +2,11 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
-## 2026-12-18 - Yogesh started catalogue check 06
+## 2026-12-18 - Yogesh confirmed the empty search and Wedding filter
+
+[The 06b retest passed](team/2026-12-18-yogesh-catalogue-retest.md). Continue 06c with Birthday and All. Separate Chrome checks passed for the catalogue, comparison and two simulated buyers on both tiers. Manual acceptance remains open.
+
+## 2026-12-18 - Initial catalogue report (superseded by retest)
 
 Yogesh confirmed the single Marigold Veranda result. He reported an unexpected result for `xyz123`. Chrome returned zero designs in three local views. [Check 06b](team/2026-12-18-yogesh-catalogue-06.md) remains open pending the exact symptom and manual retest.
 
