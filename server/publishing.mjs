@@ -1,4 +1,5 @@
 import { correction, requestCorrection } from './operations.mjs';
+import { notifyOwner } from './notifications.mjs';
 import { createHash } from 'node:crypto';
 import publication from '../src/app/core/publication.json' with { type: 'json' };
 import { store, rowLock, snapshots } from './store.mjs';
@@ -43,7 +44,7 @@ export async function publicationAction(id,owner,data,validate) {
   return store.transaction(async tx=>{
     const event=await tx.get('SELECT * FROM events WHERE id=? AND owner=?'+rowLock,id,owner);
     check(event,'Invitation not found.',404);
-    const queued=await tx.get('SELECT * FROM publication_queue WHERE event=?',id);
+    const queued=await tx.get('SELECT q.*,r.attempts,r.retry_at FROM publication_queue q LEFT JOIN publication_retries r ON q.event=r.event WHERE q.event=?',id);
     const {action,revision}=data;
     const version=revision===undefined ? null :
       await tx.get('SELECT card FROM releases WHERE event=? AND revision=?',id,revision);
@@ -55,7 +56,7 @@ export async function publicationAction(id,owner,data,validate) {
       const review=sensitive?{fields:sensitive.changes.map(row=>row.field),status:sensitive.current?.status??'required'}:null;
       return {updated:event.updated,review,restricted,published:!!event.published,draft:JSON.parse(event.card),history,
         selected:version ? JSON.parse(version.card) : null,
-        schedule:queued ? {due:queued.due,zone:queued.zone,failed:!!queued.failed,card:JSON.parse(queued.card)} : null};
+        schedule:queued ? {attempts:queued.attempts,retryAt:queued.retry_at,due:queued.due,zone:queued.zone,failed:!!queued.failed,card:JSON.parse(queued.card)} : null};
     }
     check(data.updated===event.updated,'This invitation changed. Reload before continuing.',409);
     if (action==='requestCorrection'||action==='withdraw') return requestCorrection(tx,event,owner,data);
@@ -63,6 +64,7 @@ export async function publicationAction(id,owner,data,validate) {
     if (action==='cancel') {
       check(queued,'No scheduled release.',409);
       await tx.run('DELETE FROM publication_queue WHERE event=?',id);
+      await notifyOwner(tx,owner,'cancelled',id);
     } else if (action==='discard') {
       const latest=await tx.get('SELECT card FROM releases WHERE event=? ORDER BY revision DESC LIMIT 1',id);
       check(latest,'No published version to restore.',409);
@@ -83,6 +85,8 @@ export async function publicationAction(id,owner,data,validate) {
           VALUES(?,?,?,?,?,?,?,0) ON CONFLICT(event) DO UPDATE SET card=excluded.card,digest=excluded.digest,
           due=excluded.due,zone=excluded.zone,terms=excluded.terms,accepted=excluded.accepted,failed=0`,
           id,card,hash(card),due,zone,publication.version,now);
+        await tx.run('DELETE FROM publication_retries WHERE event=?',id);
+        await notifyOwner(tx,owner,'scheduled',id);
       } else {
         await release(tx,id,owner,card,now);
         await tx.run('UPDATE events SET published=1 WHERE id=?',id);
@@ -95,26 +99,46 @@ export async function publicationAction(id,owner,data,validate) {
 
 export async function activateDue(validate,id) {
   const now=Date.now();
-  const rows=await store.all('SELECT event FROM publication_queue WHERE failed=0 AND due<=?'+
-    (id?' AND event=?':' ORDER BY due LIMIT 50'),now,...(id?[id]:[]));
+  const ready=` FROM publication_queue q LEFT JOIN publication_retries r ON r.event=q.event
+    WHERE q.failed=0 AND q.due<=? AND (r.retry_at IS NULL OR r.retry_at<=?)`;
+  const rows=await store.all('SELECT q.event'+ready+
+    (id?' AND q.event=?':' ORDER BY q.due LIMIT 50'),now,now,...(id?[id]:[]));
   for (const {event} of rows) {
-    await store.transaction(async tx=>{
-      const row=await tx.get('SELECT owner,updated FROM events WHERE id=?'+rowLock,event);
-      const job=await tx.get('SELECT * FROM publication_queue WHERE event=? AND failed=0 AND due<=?',event,now);
-      if (!row || !job) return;
-      const updated=Math.max(now,row.updated+1);
-      try {
-        check(job.terms===publication.version && hash(job.card)===job.digest,'Reconfirm this release.');
-        validate(JSON.parse(job.card));
-        await mayPublish(tx,event,job.card);
-      } catch (error) {
-        if (!error.status && !(error instanceof SyntaxError)) throw error;
-        await tx.run('UPDATE publication_queue SET failed=1 WHERE event=?',event);
-        await tx.run('UPDATE events SET updated=? WHERE id=?',updated,event);
-        return;
-      }
-      await release(tx,event,row.owner,job.card,now,job.accepted);
-      await tx.run('UPDATE events SET published=1,updated=? WHERE id=?',updated,event);
-    });
+    try {
+      await store.transaction(async tx=>{
+        const row=await tx.get('SELECT owner,updated FROM events WHERE id=?'+rowLock,event);
+        const job=await tx.get('SELECT q.*,r.attempts'+ready+' AND q.event=?',now,now,event);
+        if (!row || !job) return;
+        const updated=Math.max(now,row.updated+1);
+        // Keep the event lock while rolling back partial release writes on either database.
+        await tx.run('SAVEPOINT activation');
+        try {
+          check(job.terms===publication.version && hash(job.card)===job.digest,'Reconfirm this release.');
+          validate(JSON.parse(job.card));
+          await mayPublish(tx,event,job.card);
+          await release(tx,event,row.owner,job.card,now,job.accepted);
+          await tx.run('UPDATE events SET published=1,updated=? WHERE id=?',updated,event);
+          await notifyOwner(tx,row.owner,'published',event);
+        } catch (error) {
+          await tx.run('ROLLBACK TO SAVEPOINT activation');
+          if ((error.status>=400 && error.status<500) || error instanceof SyntaxError) {
+            await tx.run('UPDATE publication_queue SET failed=1 WHERE event=?',event);
+            await tx.run('DELETE FROM publication_retries WHERE event=?',event);
+            await tx.run('UPDATE events SET updated=? WHERE id=?',updated,event);
+            await notifyOwner(tx,row.owner,'failed',event);
+          } else {
+            const attempts=(job.attempts??0)+1;
+            const delay=Math.min(300000,5000*2**Math.min(attempts-1,6));
+            await tx.run(`INSERT INTO publication_retries(event,attempts,retry_at) VALUES(?,?,?)
+              ON CONFLICT(event) DO UPDATE SET attempts=excluded.attempts,retry_at=excluded.retry_at`,
+              event,attempts,Date.now()+delay);
+            if (attempts===1) await notifyOwner(tx,row.owner,'delayed',event);
+          }
+        }
+        await tx.run('RELEASE SAVEPOINT activation');
+      });
+    } catch {
+      console.warn('A scheduled release could not be processed. The queue will be checked again.');
+    }
   }
 }

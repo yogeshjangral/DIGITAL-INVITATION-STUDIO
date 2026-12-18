@@ -10,17 +10,18 @@ import { OpeningComponent } from '../../shared/experience/opening';
 import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/ui/buttons';
 
 interface Review {
+  review?:{fields:string[];status:'required'|'requested'|'pending'|'approved'}|null;
   updated:number;
   published:boolean;
   restricted:boolean;
   draft:Invitation;
   selected:Invitation|null;
   history:{revision:number;confirmed:number}[];
-  schedule:{card:Invitation;due:number;zone:string;failed:boolean}|null;
+  schedule:{attempts?:number;retryAt?:number;card:Invitation;due:number;zone:string;failed:boolean}|null;
 }
 
 type Source = 'draft'|'scheduled'|number;
-type Action = 'cancel'|'discard'|'publish'|'schedule'|'reschedule'|'early'|'rollback';
+type Action = 'requestCorrection'|'withdraw'|'cancel'|'discard'|'publish'|'schedule'|'reschedule'|'early'|'rollback';
 
 export function instant(value:string,zone:string) {
   if (!value) return NaN;
@@ -74,6 +75,8 @@ export default class PublishingComponent {
   protected zone=this.localZone;
   protected date='';
   protected confirmed=false;
+  protected permission=false;
+  protected correctionReason='';
   private sequence=0;
 
   ngOnChanges() {
@@ -93,6 +96,8 @@ export default class PublishingComponent {
     this.busy.set(true);
     this.problem.set('');
     this.confirmed=false;
+    this.permission=false;
+    this.correctionReason='';
     this.date='';
     this.opening.set(false);
     try {
@@ -112,10 +117,11 @@ export default class PublishingComponent {
     } finally { if (seq===this.sequence) this.busy.set(false); }
   }
 
-  protected async act(action:Action) {
+  protected async act(action:Action,reason?:string) {
     const row=this.review(), source=this.source();
     if (!row || this.busy()) return;
     const prompts:Partial<Record<Action,string>>={
+      withdraw:'Withdraw this correction request?',
       discard:'Replace your draft with the most recent release? This discards private changes and keeps any schedule.',
       cancel:'Cancel this schedule? The current guest view will stay unchanged.',
       rollback:'Publish this version again at the same link? Your draft and replies will stay intact.',
@@ -128,10 +134,12 @@ export default class PublishingComponent {
     this.notice.set('');
     try {
       await request('publication',{id:this.id(),updated:row.updated,action,
+        ...(action==='requestCorrection'?{permission:this.permission,reason}:{}),
         revision:action==='rollback'?source:undefined,rightsConfirmed:this.confirmed,
         terms:termsVersion,due:this.due(),zone:this.zone});
       if (seq!==this.sequence) return;
-      this.notice.set(action==='cancel'?'Schedule cancelled.':action==='discard'?'Draft restored.':
+      this.notice.set(action==='requestCorrection'?'Correction submitted.':action==='withdraw'?'Request withdrawn.':
+        action==='cancel'?'Schedule cancelled.':action==='discard'?'Draft restored.':
         action==='schedule'||action==='reschedule'?'Publication scheduled.':'Guest link updated.');
       await this.load();
     } catch(err) {

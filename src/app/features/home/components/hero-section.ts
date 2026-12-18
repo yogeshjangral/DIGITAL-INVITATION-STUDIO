@@ -14,10 +14,10 @@ import { illustratedTemplates, artwork } from '../../../core/invitations';
       <app-page-container>
         <div class="copy">
           <p class="eyebrow">The illustrated collection</p>
-          <h1 id="hero-title"><span>Let the story</span> <span>begin <em>with you.</em></span></h1>
+          <h2 id="hero-title">An invitation <em>in motion</em></h2>
           <p class="intro">Choose a moving illustration, add the details of your day and collect guest replies with one invitation link.</p>
           <div class="actions">
-            <a appPrimaryButton [routerLink]="['/editor', current().id]">Make this yours <app-icon name="arrow" /></a>
+            <a appPrimaryButton [routerLink]="['/editor', current().id]">Try the editor <app-icon name="arrow" /></a>
             <a routerLink="/templates" class="browse">All templates</a>
           </div>
         </div>
@@ -27,13 +27,13 @@ import { illustratedTemplates, artwork } from '../../../core/invitations';
             @for (film of films; track film.id; let i = $index) {
               @if (index() === i) {
                 <a class="print front" [routerLink]="['/preview', film.id]" [attr.aria-label]="'Play ' + film.name">
-                  <img [src]="art(film.id)" [alt]="film.alt" width="720" height="1280" fetchpriority="high">
+                  <img [src]="art(film.id)" [alt]="film.alt" width="720" height="1280" loading="lazy">
                   <span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2L16 9L4 16Z" fill="currentColor"/></svg> Play film</span>
                 </a>
               } @else {
                 <button type="button" class="print" [class.left]="(index()+2)%3 === i"
                   [class.right]="(index()+1)%3 === i" (click)="index.set(i)" [attr.aria-label]="'Show ' + film.name">
-                  <img [src]="art(film.id)" alt="" width="720" height="1280">
+                  <img [src]="art(film.id)" alt="" loading="lazy" width="720" height="1280">
                 </button>
               }
             }

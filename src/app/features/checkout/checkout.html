@@ -14,14 +14,14 @@
       <h1>Review your invitation</h1>
       <form class="panel studio-form" (ngSubmit)="confirm()" ngNativeValidate>
         <header>
-          <app-venue [premium]="item.tier==='Premium'" />
+          <app-venue [design]="item.id" [premium]="item.tier==='Premium'" />
           <div>
             <p class="eyebrow">{{ item.category }} &middot; {{ item.tier }}</p>
             <h2>{{ item.name }}</h2>
             <a routerLink="/templates" [queryParams]="{format:'website'}" class="studio-link">Change design</a>
           </div>
         </header>
-        <p>{{ packages[item.tier] }}</p>
+        <p>{{ includedFor(item.id,item.tier) }}</p>
         <fieldset [disabled]="busy()">
           <legend>Hosting options</legend>
           <p>{{ terms.hosting }}</p>

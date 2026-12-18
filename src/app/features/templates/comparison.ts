@@ -16,7 +16,7 @@ import type { Design } from './market';
     <div class="summary">
       @for (d of displayed(); track d.id) {
         <article>
-          @if(d.tier) { <app-venue [premium]="d.tier==='Premium'" /> }
+          @if(d.tier) { <app-venue [design]="d.id" [premium]="d.tier==='Premium'" /> }
           @else { <img [src]="art(d.id)" [alt]="d.alt"> }
           <h3>{{d.name}}</h3>
           <p>{{d.category}} · {{d.tier || 'Legacy '+d.format+' sample'}}</p>
@@ -24,7 +24,7 @@ import type { Design } from './market';
             <dt>Look</dt><dd>{{d.style}} · {{d.color}}</dd>
             @if (d.tier) {
               <dt>Personalization</dt><dd>{{d.tier==='Premium'?'Two palettes, two layouts, six photos':'Fixed layout, three photos'}}</dd>
-              <dt>Opening</dt><dd>{{d.tier==='Premium'?'Seal and folding 3D boat':'Personalized seal'}}</dd>
+              <dt>Opening</dt><dd>{{d.tier==='Premium'?(d.id==='moonlit-regatta'?'Seal and folding 3D boat':'Seal and turning 3D ornament'):'Personalized seal'}}</dd>
               <dt>Music</dt><dd>{{d.tier==='Premium'?'Your own cleared MP3':'None included'}}</dd>
               <dt>Language</dt><dd>{{d.tier==='Premium'?'English with optional Hindi message':'English'}}</dd>
               <dt>RSVP</dt><dd>{{d.tier==='Premium'?'Includes one custom question':'Standard reply'}}</dd>

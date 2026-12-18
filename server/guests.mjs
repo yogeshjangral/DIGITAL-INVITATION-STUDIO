@@ -33,6 +33,7 @@ export async function guestAccess(tx,id,token,card,data,field) {
   if (!data) {
     const gallery=photos ? await tx.all(`SELECT p.image FROM guest_photos p JOIN replies r ON r.id=p.reply
       WHERE r.event=? AND p.approved IS NOT NULL ORDER BY p.approved DESC`,id) : [];
+    await tx.run('UPDATE invitation_views SET total=total+1 WHERE event=? AND enabled=1',id);
     return {...card,guestInfo:{deadline:rules.deadline,closed,photos,gallery:gallery.map(row=>row.image)}};
   }
   check(card.rsvp && !closed,'RSVP collection has closed.',409);

@@ -23,6 +23,8 @@
           <div class="plan">
             @if (plan.failed) {
               <strong role="alert">Publication paused. Check the draft and confirm a new schedule.</strong>
+            } @else if (plan.retryAt) {
+              <strong role="status">Release delayed after {{ plan.attempts }} attempts. Next check from {{ display(plan.retryAt,plan.zone) }} ({{ plan.zone }}).</strong>
             } @else {
               <strong>Scheduled for {{ display(plan.due,plan.zone) }} ({{ plan.zone }})</strong>
             }
@@ -44,7 +46,7 @@
         } @else {
           <a [routerLink]="['/editor',row.draft.template]" [queryParams]="{edit:id()}" class="studio-link">Edit draft</a>
         }
-        @if (source()==='draft' || source()==='scheduled') {
+        @if ((source()==='draft' && (!row.review || row.review.status==='approved')) || source()==='scheduled') {
           <label>Publish later (optional)
             <input type="datetime-local" name="due" [(ngModel)]="date" (ngModelChange)="confirmed=false" [disabled]="busy()">
           </label>
@@ -60,7 +62,18 @@
         } @else if (source()===row.history[0]?.revision && differences()) {
           <button appSecondaryButton [disabled]="busy()" (click)="act('discard')">Discard private changes</button>
         }
-        @if (!row.published || source()!==row.history[0]?.revision) {
+        @if (source()==='draft' && row.review && row.review.status!=='approved') {
+          <h3>Correction review</h3>
+          <p>Changes to {{ row.review.fields.join(', ') }} need two administrators to approve this draft before you publish.</p>
+          @if (row.review.status==='required') {
+            <label>Reason for correction<input [(ngModel)]="correctionReason" maxlength="500" [disabled]="busy()"></label>
+            <label><input type="checkbox" [(ngModel)]="permission" [disabled]="busy()"> I allow the studio to compare these details with the previous release.</label>
+            <button appPrimaryButton [disabled]="busy() || !permission || !correctionReason.trim()" (click)="act('requestCorrection',correctionReason)">Request review</button>
+          } @else {
+            <p>{{ row.review.status==='pending'?'Awaiting second approval':'Awaiting first review' }}</p>
+            <button appSecondaryButton [disabled]="busy()" (click)="act('withdraw')">Withdraw request</button>
+          }
+        } @else if (!row.published || source()!==row.history[0]?.revision) {
           @if (row.schedule) {
             <p><strong>Confirming a new publication replaces the existing schedule.</strong></p>
           }

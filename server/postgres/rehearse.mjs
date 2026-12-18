@@ -27,9 +27,12 @@ async function fixture(root) {
   const card=JSON.stringify({names:'Test & Sample',venue:'उत्सव',template:'royal-wedding'});
   db.exec(`
     INSERT INTO users VALUES ('a','a@example.test','A','salt','hash',0),('b','b@example.test','B','salt','hash',1);
+    INSERT INTO favorites VALUES ('a','moonlit-regatta');
+    INSERT INTO simulated_checkouts VALUES ('b','test','{}','success','test-order','draft',10);
     INSERT INTO sessions VALUES ('expired','a',100);
     INSERT INTO publication_terms VALUES ('v1','{}');
     INSERT INTO inbox VALUES ('t','a','a@example.test','Test','Help','Received',10);
+    INSERT INTO order_activity VALUES ('test-order',1,'extend',2,NULL,11);
     INSERT INTO messages VALUES ('t','A','First',11),('t','A','Second',12);
     INSERT INTO subscriptions VALUES ('a@example.test',1);
   `);
@@ -37,9 +40,25 @@ async function fixture(root) {
     db.prepare('INSERT INTO events VALUES(?,?,?,?,?)').run(id,owner,card,live,1800000000123);
     if(live) db.prepare("INSERT INTO publication_acceptances(event,owner,terms,card_sha256,accepted) VALUES(?,?,'v1',?,10)").run(id,owner,digest(card));
   }
+  db.prepare('INSERT INTO releases(event,card,confirmed) VALUES(?,?,?)').run('visible',card,10);
+  db.prepare("INSERT INTO publication_queue VALUES(?,?,?,?,?,?,?,0)").run('draft',card,digest(card),2000000000000,'UTC','v1',10);
+  db.prepare('INSERT INTO live_cards VALUES(?,?)').run('visible',card);
+  db.prepare('UPDATE events SET card=? WHERE id=?').run(JSON.stringify({names:'Private draft'}),'visible');
   db.exec(`
+    INSERT INTO referral_codes VALUES ('a','1234567890ABCDEF');
+    INSERT INTO referrals VALUES ('b','a',8,10,'test-order');
+    INSERT INTO invitation_views VALUES ('visible',1,3);
+    INSERT INTO publication_retries VALUES ('draft',1,2000000005000);
+    INSERT INTO notifications VALUES ('notice','a','delayed','draft',12,0);
     INSERT INTO moderation VALUES (14,'blocked','b',1,'Review',12);
+    INSERT INTO review_cases VALUES ('case','blocked','lift','14','pending','b',NULL,'Check',15);
+    INSERT INTO inbox VALUES ('brief','a','a@example.test','Exclusive quote / Demo','Test','For review',15);
+    INSERT INTO exclusive_steps VALUES ('brief',1,'b','quote','Private scope',NULL,15);
+    INSERT INTO studio_audit VALUES ('audit','b','blocked','case','lift','pending','Check',15);
     INSERT INTO replies VALUES ('r','visible','Guest',1,1,'',14);
+    INSERT INTO guest_rules VALUES ('visible',2000000000000,0,1,11);
+    INSERT INTO guest_list VALUES ('r','visible','Guest','fixture-token');
+    INSERT INTO guest_photos VALUES ('r','fixture-image',14,NULL);
   `);
   db.close();
   return join(process.env.STUDIO_DATA,'studio.sqlite');
@@ -73,17 +92,20 @@ async function migration(c) {
     await client.query('ALTER TABLE studio.replies DROP CONSTRAINT simulate_failure');
     const counts=await importCopy(client,file);
     assert.equal(counts.visible,1);
+    assert.equal(c.sql("SELECT design FROM studio.favorites WHERE owner='a'",'fixture'),'moonlit-regatta');
     assert.equal(counts.invalidatedSessions,1);
     await assert.rejects(importCopy(client,file),/Target must be empty/);
     const query="SELECT id FROM studio.guest_cards";
     assert.equal(c.sql(query,'fixture'),'visible');
+    assert.equal(c.sql("SELECT card::json->>'names' FROM studio.guest_cards",'fixture'),'Test & Sample');
+    assert.equal(c.sql("SELECT card::json->>'names' FROM studio.events WHERE id='visible'",'fixture'),'Private draft');
     assert.equal(c.sql('SELECT count(*) FROM studio.sessions','fixture'),'0');
     assert.equal(c.sql("SELECT nextval('studio.moderation_id_seq')",'fixture'),'15');
     const dump=join(c.root,'fixture.dump');
     c.command('pg_dump',['-Fc','-f',dump,'fixture']);
     c.sql('CREATE DATABASE restored');
     c.command('pg_restore',['--exit-on-error','-d','restored',dump]);
-    for(const table of ['users','events','publication_terms','publication_acceptances','moderation','replies','inbox','messages','subscriptions','sessions','releases','guest_cards']) {
+    for(const table of ['users','favorites','simulated_checkouts','events','publication_terms','publication_acceptances','moderation','replies','guest_rules','guest_list','guest_photos','inbox','order_activity','review_cases','exclusive_steps','studio_audit','messages','subscriptions','sessions','releases','referral_codes','referrals','invitation_views','publication_queue','publication_retries','notifications','guest_cards']) {
       const rows='SELECT row_to_json(t)::text FROM studio.'+table+' t ORDER BY 1';
       assert.equal(digest(c.sql(rows,'restored')),digest(c.sql(rows,'fixture')),table);
     }
@@ -117,8 +139,19 @@ await temporaryCluster(async c=>{
       GRANT SELECT ON ALL TABLES IN SCHEMA studio TO studio_app;
       GRANT INSERT ON studio.users,studio.sessions,studio.events,studio.publication_terms,
         studio.publication_acceptances,studio.moderation,studio.replies,studio.inbox,
-        studio.messages,studio.subscriptions,studio.releases TO studio_app;
+        studio.review_cases,studio.exclusive_steps,studio.studio_audit,studio.order_activity,studio.messages,studio.subscriptions,studio.simulated_checkouts,studio.releases TO studio_app;
+      GRANT UPDATE(status,proposer,reviewer) ON studio.review_cases TO studio_app;
+      GRANT UPDATE(salt,hash) ON studio.users TO studio_app;
       GRANT UPDATE ON studio.events,studio.inbox TO studio_app;
+      GRANT INSERT,UPDATE,DELETE ON studio.guest_rules,studio.guest_list,studio.guest_photos TO studio_app;
+      GRANT UPDATE,DELETE ON studio.replies TO studio_app;
+      GRANT INSERT ON studio.referral_codes,studio.referrals,studio.invitation_views TO studio_app;
+      GRANT UPDATE(confirmed,order_id) ON studio.referrals TO studio_app;
+      GRANT UPDATE(enabled,total) ON studio.invitation_views TO studio_app;
+      GRANT INSERT ON studio.notifications TO studio_app;
+      GRANT UPDATE(seen) ON studio.notifications TO studio_app;
+      GRANT INSERT,UPDATE,DELETE ON studio.publication_retries,studio.publication_queue TO studio_app;
+      GRANT INSERT,DELETE ON studio.favorites TO studio_app;
       GRANT DELETE ON studio.sessions,studio.events TO studio_app;
       GRANT USAGE ON ALL SEQUENCES IN SCHEMA studio TO studio_app;
     `);

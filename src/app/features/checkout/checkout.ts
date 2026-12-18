@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { library } from '../../core/invitations';
 import { requestedMaster, currentMaster } from '../../core/template-engine';
-import { checkoutTerms, packages, Outcome, Receipt } from '../../core/checkout';
+import { checkoutTerms, includedFor, Outcome, Receipt } from '../../core/checkout';
 import { Studio, request, message } from '../../core/studio';
 import { VenueComponent } from '../../shared/experience/websites/cover';
 import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/ui/buttons';
@@ -20,7 +20,7 @@ export default class CheckoutComponent {
   readonly extra=input<string>();
   protected readonly studio=inject(Studio);
   protected readonly terms=checkoutTerms;
-  protected readonly packages=packages;
+  protected readonly includedFor=includedFor;
   protected readonly design=computed(()=>{
     const master=requestedMaster(this.id(),this.version());
     if (!master?.tier || master!==currentMaster(this.id()) || master.id!==this.id()) return;

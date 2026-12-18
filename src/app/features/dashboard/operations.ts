@@ -7,14 +7,15 @@ import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/u
 
 interface Reference {order_id:string;created:number}
 interface ReviewCase {
+  note?:string;
   id:string;event:string;kind:'correction'|'lift';status:'requested'|'pending';
   reason:string;created:number;partner:string|null;canReview:boolean;endorsement:string|null;
   changes:{field:string;before:string;after:string}[];
 }
 interface Overview {
-  stats:{orders:number;live:number;restricted:number;failed:number;scheduled:number;tickets:number;partners:number};
+  stats:{pending_referrals:number;confirmed_referrals:number;orders:number;live:number;restricted:number;failed:number;scheduled:number;tickets:number;partners:number};
   recent:Reference[];
-  attention:{id:string;failed:number;restricted:string|null}[];
+  attention:{id:string;failed:number;retry_at:number|null;restricted:string|null}[];
   queue:ReviewCase[];
   history:{id:string;actor:string;target:string;action:string;name:string;result:string;reason:string;created:number;request_id:string|null}[];
 }
@@ -28,7 +29,8 @@ interface Summary {
 // Accept an invitation URL without passing a personal access token to order lookup.
 export function reference(value:string) {
   const path=value.trim().split(/[?#]/)[0];
-  return path.match(/\/i\/([\w-]+)(?:\/|$)/)?.[1]??path;
+  const id=path.match(/\/i\/([\w-]+)(?:\/|$)/)?.[1]??path;
+  return /^[\w-]+$/.test(id)?id:'';
 }
 
 @Component({
@@ -39,7 +41,6 @@ export function reference(value:string) {
 })
 export class OperationsComponent implements OnInit {
   readonly ticket=output<string>();
-  readonly refreshed=output<void>();
   protected readonly tabs=['Overview','Orders','Approvals','Audit'] as const;
   protected readonly tab=signal<typeof this.tabs[number]>('Overview');
   protected readonly data=signal<Overview|null>(null);
@@ -60,7 +61,8 @@ export class OperationsComponent implements OnInit {
 
   private async read() {
     const data=await request<Overview>('admin/operations');
-    if (data.stats) this.data.set(data);
+    if (!data.stats) throw Error('Operations unavailable.');
+    this.data.set(data);
   }
 
   private async run(work:()=>Promise<void>) {
@@ -76,9 +78,9 @@ export class OperationsComponent implements OnInit {
   protected refresh() {
     return this.run(async()=>{
       this.summary.set(null);
+      this.data.set(null);
       this.reason='';
       await this.read();
-      this.refreshed.emit();
     });
   }
 
@@ -88,6 +90,7 @@ export class OperationsComponent implements OnInit {
       this.query=reference(value);
       this.reason='';
       this.summary.set(null);
+      if (!this.query) throw Error('Enter an order ID, invitation ID or guest link.');
       this.summary.set(await request<Summary>('admin/lookup',{reference:this.query}));
       await this.read();
     });
@@ -101,6 +104,7 @@ export class OperationsComponent implements OnInit {
       await request('moderation',{id:item.id,blocked:!item.blocked,reason:this.reason});
       this.reason='';
       this.summary.set(null);
+      this.data.set(null);
       this.notice.set(item.blocked?'Partner approval requested.':'Guest access disabled. Any schedule was cancelled.');
       this.tab.set(item.blocked?'Approvals':'Overview');
       await this.read();
@@ -116,6 +120,7 @@ export class OperationsComponent implements OnInit {
     if (!window.confirm(prompt)) return;
     return this.run(async()=>{
       const result=await request<{status:string}>('admin/decision',{id:item.id,decision,reason});
+      this.data.set(null);
       this.notice.set(result.status==='pending'?'Waiting for the other administrator.':'Request '+result.status+'.');
       this.summary.set(null);
       await this.read();

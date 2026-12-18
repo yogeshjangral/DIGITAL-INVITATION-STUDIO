@@ -1,3 +1,5 @@
+import { type Website, websiteDraft, websiteOptions, currentMaster, designId, resolveMaster, resolveStyle, unavailable } from './template-engine';
+export { designId } from './template-engine';
 import publication from './publication.json';
 
 export const invitations = [
@@ -13,6 +15,8 @@ export const occasions = [
   { id: 'anniversary', name: 'Anniversary', description: 'Another year together' },
   { id: 'reception', name: 'Reception', description: 'Dinner and dancing' },
   { id: 'baby-shower', name: 'Baby Shower', description: 'A little one on the way' },
+  { id: 'religious', name: 'Religious', description: 'Gather in prayer' },
+  { id: 'corporate', name: 'Corporate', description: 'Bring your team together' },
   { id: 'other', name: 'Other Celebrations', description: 'Every reason to gather' },
 ] as const;
 
@@ -36,7 +40,22 @@ export function videoSource(id: string) {
   return 'assets/videos/' + id + '.mp4';
 }
 
+export const websites = [
+  { id: 'marigold-veranda', name: 'Marigold Veranda', category: 'Wedding', alt: 'A courtyard framed by bright garlands' },
+  { id: 'moonlit-regatta', name: 'Moonlit Regatta', category: 'Birthday', alt: 'A folded sailboat on a lake under the moon' },
+  { id: 'amber-stepwell', name: 'Amber Stepwell', category: 'Wedding', alt: 'Golden arches above a stepped pool at dusk' },
+  { id: 'kite-picnic', name: 'Kite Picnic', category: 'Birthday', alt: 'Patchwork diamond kites over a hilltop picnic' },
+  { id: 'citrus-arcade', name: 'Citrus Arcade', category: 'Engagement', alt: 'Orange branches around two linked rings in a sunlit arch' },
+  { id: 'jazz-atrium', name: 'Jazz Atrium', category: 'Reception', alt: 'A brass fan above a grand piano and a tiled dance floor' },
+  { id: 'orbit-of-roses', name: 'Orbit of Roses', category: 'Anniversary', alt: 'A pair of orbiting gold bands surrounded by crimson roses' },
+  { id: 'cloud-cradle', name: 'Cloud Cradle', category: 'Baby Shower', alt: 'A crescent cradle suspended above soft banks of clouds' },
+  { id: 'evening-lamps', name: 'Evening Lamps', category: 'Religious', alt: 'Three glowing oil lamps framed by a lotus pattern' },
+  { id: 'summit-lines', name: 'Summit Lines', category: 'Corporate', alt: 'An angular city skyline rising behind a glass conference hall' },
+  { id: 'harvest-table', name: 'Harvest Table', category: 'Other Celebrations', alt: 'A long supper table with pears, candles and leafy boughs' },
+] as const;
+
 export const library = [
+  ...websites,
   ...invitations,
   ...videoTemplates,
   { id: 'anniversary', name: 'Golden Toast', category: 'Anniversary', alt: 'Champagne flutes' },
@@ -52,7 +71,10 @@ export function artwork(id: string) {
 }
 
 export interface Invitation {
+  guestInfo?: {deadline:number|null; closed:boolean; photos:boolean; gallery:string[]; key?:string};
   template: string;
+  templateVersion: number;
+  site?: Website;
   names: string;
   occasion: string;
   theme: 'palace' | 'linen' | 'garden' | 'coast' | 'swans' | 'jali';
@@ -72,58 +94,35 @@ export interface Invitation {
   plusOne: boolean;
 }
 
-// Keep bookmarks and stored events usable without rewriting the local database.
-export function designId(id: string) {
-  switch (id) {
-    case 'swan-serenade':
-    case 'ruby-hour': return 'petals-on-pichola';
-    case 'pastel-riviera': return 'lemon-tide';
-    case 'moonlit-jali':
-    case 'niqah': return 'eight-stars-at-dusk';
-    default: return id;
-  }
+export function restoreCard(card: Omit<Invitation,'templateVersion'> & {templateVersion?:number}): Invitation {
+  const style = resolveStyle(card);
+  const site = websiteOptions(style.template,style.templateVersion,card.site,card.music,card.photo);
+  return {...card,...style,...(site ? {site} : {})};
 }
 
-export function restoreCard(card: Invitation): Invitation {
-  const scene: string = card.scene, theme: string = card.theme;
-  const lake = card.template==='ruby-hour', nikah = card.template==='niqah';
-  return {
-    ...card, template: designId(card.template),
-    scene: scene==='riviera' ? 'coast' : scene==='lanterns' ? 'jali' :
-      lake && scene==='dance' ? 'swans' : card.scene,
-    theme: theme==='riviera' ? 'coast' : lake && theme==='garden' ? 'swans' :
-      nikah && theme==='palace' ? 'jali' : card.theme,
-  };
-}
-
-export function sample(id = 'royal-wedding'): Invitation {
+export function sample(id = 'royal-wedding', version?:number): Invitation {
   id = designId(id);
-  const design = library.find(item => item.id === id) ?? library[0];
-  const names: Record<string, string> = {
-    'lemon-tide': 'Elena & Luca', 'eight-stars-at-dusk': 'Amina & Yusuf', 'midnight-vows': 'Mira & Dev', 'petals-on-pichola': 'Ishani & Arjun', 'royal-wedding': 'Ananya & Vihaan', 'modern-minimal': 'Alex & Sara', 'luxury-floral': 'Nina & Kabir',
-    birthday: 'Maya turns 21', anniversary: 'Aarav & Meera', 'baby-shower': 'A little one', other: 'Summer soirée',
-    greeting: 'Happy New Year!',
-  };
+  const design = library.find(item => item.id === id);
+  const definition = version === undefined ? currentMaster(id) : resolveMaster(id, version);
+  if (!design || !definition) throw Error(unavailable);
+  if (definition.tier) return websiteDraft(definition);
   const coast = design.id === 'lemon-tide';
   const niqah = design.id === 'eight-stars-at-dusk';
-  const landscape = coast ? 'coast' : niqah ? 'jali' : design.id==='petals-on-pichola' ? 'swans' : null;
   const greeting = id === 'greeting';
-  const dance = ['Wedding','Engagement','Reception','Anniversary'].includes(design.category);
   return {
-    template: design.id, names: names[design.id], occasion: niqah ? 'Nikah' : design.category,
-    theme: landscape ?? (design.id === 'royal-wedding' ? 'palace' : ['modern-minimal','midnight-vows'].includes(design.id) ? 'linen' : 'garden'),
-    scene: landscape ?? (dance ? 'dance' : 'cake'), date: coast ? '2027-06-12' : greeting ? '2028-01-01' : '2027-12-12', time:'18:00',
+    template: design.id, templateVersion:definition.version, names:definition.names, occasion: niqah ? 'Nikah' : design.category,
+    theme: definition.theme, scene: definition.scene, date: coast ? '2027-06-12' : greeting ? '2028-01-01' : '2027-12-12', time:'18:00',
     venue: coast ? 'Villa Bellavista' : greeting ? 'With love' : 'Lake Pichola', address: coast ? 'Portofino, Italy' : greeting ? '' : 'Udaipur, Rajasthan',
     message: greeting ? 'Wishing you a year filled with joy.' : 'Come celebrate with us. We would love to share this evening with you.',
     dress: greeting ? '' : 'Festive attire', schedule: niqah ? '6 pm · Nikah\n8 pm · Walima dinner' : greeting ? '' : '6 pm · Welcome\n7 pm · Dinner\n8 pm · Dancing',
-    faq: '', wishlist: '', photo: '', music: isVideoTemplate(design.id), rsvp: !greeting, plusOne: !greeting,
+    faq: '', wishlist: '', photo: '', music: definition.music, rsvp: !greeting, plusOne: !greeting,
   };
 }
 
 export interface Reply { name: string; attending: number; plusOne: number; note: string; }
 export const termsVersion = publication.version;
-export interface SavedEvent { blocked?: number; id: string; card: Invitation; published: number; replies: Reply[]; }
-export interface Account { name: string; email: string; admin: number; }
+export interface SavedEvent { views?:{enabled:number;total:number}; awaiting?:number; restricted?:number; schedule?:{due:number;zone:string;failed:number}; updated: number; hasDraft?: boolean; unavailable?: boolean; blocked?: number; id: string; card: Invitation; published: number; replies: Reply[]; }
+export interface Account { id?:string; name: string; email: string; admin: number; }
 export interface Ticket {
   id: string; email: string; subject: string; message: string; status: string;
   messages: { author: string; message: string }[];

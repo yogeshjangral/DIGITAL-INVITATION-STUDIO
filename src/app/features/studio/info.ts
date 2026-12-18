@@ -29,10 +29,10 @@ import { PrimaryButtonComponent } from '../../shared/ui/buttons';
                   <h3>Copyright complaint</h3>
                   <p>Include the invitation link or template, a description of the original work and disputed use, your authority to report it, your name and a good-faith statement. Please omit identity documents.</p>
                 } @else {
-                  <label>Subject<input type="text" name="subject" maxlength="100" required [(ngModel)]="subject"></label>
+                  <label>Subject<input type="text" name="subject" [maxlength]="custom()?80:100" required [(ngModel)]="subject"></label>
                 }
                 @if (custom()) {
-                  <p>Describe the mood, colours and traditions you want. Please avoid requests to recreate another designer's invitation.</p>
+                  <p>@if (!studio.user()) { Sign in before sending to review a private quote and simulate an Exclusive order. } Describe the mood, colours and traditions you want. Please avoid requests to recreate another designer's invitation.</p>
                 }
                 <label>{{ custom() ? 'Event, date, traditions, colours and design ideas' : 'Message' }}
                   <textarea name="note" maxlength="3000" required [(ngModel)]="note"></textarea>
@@ -117,7 +117,7 @@ export default class InfoComponent {
     try {
       const complaint = this.complaint()==='yes';
       const ticket = await request<{id:string}>('contact',{
-        email:this.email,subject:complaint?'Copyright complaint':this.subject,message:this.note,
+        email:this.email,exclusive:!!this.custom() && !complaint,subject:complaint?'Copyright complaint':this.subject,message:this.note,
       });
       this.sent.set(true);
       this.feedback.set(complaint ? 'Complaint received. Case reference '+ticket.id : 'Your request is in the studio inbox.');

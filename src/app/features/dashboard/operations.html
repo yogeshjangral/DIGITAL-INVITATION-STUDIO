@@ -1,0 +1,109 @@
+<section aria-label="Studio operations">
+  <header>
+    <div class="studio-actions">
+      <h2>Studio operations</h2>
+      <button class="studio-link" [disabled]="busy()" (click)="refresh()">Refresh</button>
+    </div>
+    @if (data(); as d) {
+      <dl>
+        <div><dt>Orders</dt><dd>{{ d.stats.orders }}</dd></div>
+        <div><dt>Live</dt><dd>{{ d.stats.live }}</dd></div>
+        <div><dt>Scheduled</dt><dd>{{ d.stats.scheduled }}</dd></div>
+        <div><dt>Failed</dt><dd>{{ d.stats.failed }}</dd></div>
+        <div><dt>Restricted</dt><dd>{{ d.stats.restricted }}</dd></div>
+        <div><dt>Open tickets</dt><dd>{{ d.stats.tickets }}</dd></div>
+      </dl>
+    }
+  </header>
+  <p role="status">{{ busy() ? 'Checking records…' : notice() }}</p>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  @if (data(); as d) {
+    <div class="studio-actions">
+      @for (name of tabs; track name) {
+        <button appSecondaryButton [attr.aria-pressed]="tab()===name" (click)="tab.set(name)" [disabled]="busy()">
+          {{ name }} @if (name==='Approvals') { ({{ d.queue.length }}) }
+        </button>
+      }
+    </div>
+    @switch (tab()) {
+      @case ('Overview') {
+        <h3>Needs attention</h3>
+        @if (d.stats.partners<2) { <p>Independent approval requires a second administrator.</p> }
+        @for (row of d.attention; track row.id) {
+          <p>{{ row.restricted?'Restricted':row.retry_at?'Retry pending':'Release failed' }} · <button class="studio-link" [disabled]="busy()" (click)="lookup(row.id)">{{ row.id }}</button></p>
+        } @empty { <p>No restrictions, retries or failed releases.</p> }
+        <h3>Referral simulations</h3>
+        <p>{{ d.stats.pending_referrals }} pending &middot; {{ d.stats.confirmed_referrals }} confirmed. No credit issued.</p>
+        <h3>Recent simulated orders</h3>
+        @for (row of d.recent; track row.order_id) {
+          <p>{{ row.created | date:'mediumDate' }} · <button class="studio-link" [disabled]="busy()" (click)="lookup(row.order_id)">{{ row.order_id }}</button></p>
+        } @empty { <p>No orders yet.</p> }
+      }
+      @case ('Orders') {
+        <form class="studio-form" (ngSubmit)="lookup(query)">
+          <label>Order ID, invitation ID or guest link<input name="lookup" [(ngModel)]="query" maxlength="500" [disabled]="busy()"></label>
+          <button appPrimaryButton [disabled]="busy() || !query.trim()">Look up</button>
+        </form>
+        @if (summary(); as item) {
+          <article class="panel studio-form">
+            <h3>{{ item.orderId || 'Invitation' }}</h3>
+            <p>{{ item.id }} · {{ item.removed?'Removed':item.blocked?'Restricted':item.published?'Live':'Private' }}</p>
+            @if (item.orderId) {
+              <p>{{ item.template }} · {{ item.tier }} · {{ item.lifetime?'Lifetime':item.months+' months' }} (simulation)</p>
+            }
+            <p>{{ item.releases.total }} releases @if (item.releases.latest) { · Latest {{ item.releases.latest | date:'medium' }} }</p>
+            @if (item.pending) { <p>Private edits are waiting for publication.</p> }
+            @if (item.schedule; as plan) {
+              <p>{{ plan.failed?'Release failed. Ask the owner to review and reschedule.':'Scheduled' }} {{ plan.due | date:'medium':'UTC' }} UTC</p>
+            }
+            @for (change of item.activity; track $index) {
+              <p>{{ change.created | date:'mediumDate' }} · {{ labels[change.kind] }}
+                @if (change.ticket) { <button class="studio-link" (click)="ticket.emit(change.ticket)">Open ticket · {{ change.status }}</button> }
+              </p>
+            }
+            @for (other of item.related; track other.order_id) {
+              @if (other.order_id!==item.orderId) { <button class="studio-link" [disabled]="busy()" (click)="lookup(other.order_id)">Related order {{ other.order_id }}</button> }
+            }
+            @if (!item.removed) {
+              <label>Case reference and reason<input maxlength="500" [(ngModel)]="reason" [disabled]="busy()"></label>
+              <button appSecondaryButton [disabled]="busy() || !reason.trim()" (click)="moderate(item)">{{ item.blocked?'Request removal of restriction':'Disable invitation' }}</button>
+            }
+          </article>
+        }
+      }
+      @case ('Approvals') {
+        @for (job of d.queue; track job.id) {
+          <article class="panel studio-form">
+            <h3>{{ job.kind==='lift'?'Lift restriction':'Draft correction' }}</h3>
+            <p>{{ job.event }} · {{ job.created | date:'medium' }}</p>
+            <p>{{ job.reason }}</p>
+            @for (change of job.changes; track change.field) {
+              <p><strong>{{ change.field }}</strong> · {{ change.before }} → {{ change.after }}</p>
+            }
+            @if (job.partner) { <p>Submitted by {{ job.partner }} · {{ job.endorsement }}</p> }
+            @if (job.canReview) {
+              <label>Decision reason<input [(ngModel)]="job.note" maxlength="500" [disabled]="busy()"></label>
+              <div class="studio-actions">
+                <button appPrimaryButton [disabled]="busy() || !job.note?.trim()" (click)="decide(job,job.status==='requested'?'endorse':'approve',job.note || '')">{{ job.status==='requested'?'Endorse':'Approve' }}</button>
+                <button appSecondaryButton [disabled]="busy() || !job.note?.trim()" (click)="decide(job,'reject',job.note || '')">Reject</button>
+              </div>
+            } @else { <p>Waiting for an independent administrator.</p> }
+          </article>
+        } @empty { <p>No requests awaiting review.</p> }
+      }
+      @case ('Audit') {
+        <label class="studio-form">Search the latest 100 actions<input [(ngModel)]="filter" type="search"></label>
+        @for (row of d.history; track row.id) {
+          @if (matches([row.name,row.action,row.result,row.target,row.reason,row.request_id].join(' '))) {
+            <article class="panel">
+              <strong>{{ row.action }} · {{ row.result }}</strong>
+              <p>{{ row.name }} · {{ row.created | date:'medium' }}</p>
+              <p>{{ row.target }} {{ row.request_id }}</p>
+              <p>{{ row.reason }}</p>
+            </article>
+          }
+        } @empty { <p>No activity recorded.</p> }
+      }
+    }
+  }
+</section>

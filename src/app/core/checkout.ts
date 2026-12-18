@@ -10,6 +10,14 @@ export const packages = {
   Premium:'Personalized seal, animated boat, layout and color choices, six photos, directions, custom RSVP, Hindi message, music upload and teaser.'
 };
 
+// Keep the original v1 package descriptions stable for replayed checkout attempts.
+export function includedFor(id:string,tier:keyof typeof packages) {
+  if (id==='marigold-veranda' || id==='moonlit-regatta') return packages[tier];
+  return tier==='Premium'
+    ? 'Personalized seal, turning 3D ornament, layout and color choices, six photos, directions, custom RSVP, Hindi message, music upload and teaser.'
+    : 'Personalized seal, fixed illustration and layout, three photos, directions and RSVP.';
+}
+
 export type Outcome = 'success'|'declined'|'cancelled';
 export interface Receipt {
   outcome: Outcome;

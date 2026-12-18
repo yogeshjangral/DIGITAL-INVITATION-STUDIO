@@ -121,6 +121,8 @@ export async function decide(actor,data) {
 
 export async function operations(actor) {
   const stats=await store.get(`SELECT
+    (SELECT count(*) FROM referrals WHERE confirmed IS NULL) AS pending_referrals,
+    (SELECT count(*) FROM referrals WHERE confirmed IS NOT NULL) AS confirmed_referrals,
     (SELECT count(*) FROM simulated_checkouts WHERE outcome='success') AS orders,
     (SELECT count(*) FROM guest_cards) AS live,
     (SELECT count(*) FROM blocked_events b JOIN events e ON e.id=b.event) AS restricted,
@@ -142,9 +144,9 @@ export async function operations(actor) {
   }
   const history=await store.all(`SELECT a.*,CASE WHEN u.admin=1 THEN u.name ELSE 'Customer' END AS name
     FROM studio_audit a LEFT JOIN users u ON u.id=a.actor ORDER BY a.created DESC,a.id DESC LIMIT 100`);
-  const attention=await store.all(`SELECT e.id, q.due, q.failed, b.event AS restricted FROM events e
-    LEFT JOIN publication_queue q ON e.id=q.event LEFT JOIN blocked_events b ON e.id=b.event
-    WHERE b.event IS NOT NULL OR q.failed=1 ORDER BY e.updated DESC LIMIT 50`);
+  const attention=await store.all(`SELECT e.id, q.due, q.failed, r.retry_at, b.event AS restricted FROM events e
+    LEFT JOIN publication_queue q ON e.id=q.event LEFT JOIN publication_retries r ON r.event=e.id LEFT JOIN blocked_events b ON e.id=b.event
+    WHERE b.event IS NOT NULL OR q.failed=1 OR r.event IS NOT NULL ORDER BY e.updated DESC LIMIT 50`);
   const recent=await store.all("SELECT order_id,created FROM simulated_checkouts WHERE outcome='success' ORDER BY created DESC LIMIT 20");
   return {stats,queue,history,attention,recent};
 }

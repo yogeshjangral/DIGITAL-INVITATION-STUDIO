@@ -1,51 +1,41 @@
-import { Studio } from '../../../core/studio';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  signal, inject,
-  viewChild,
-} from '@angular/core';
-import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
-import { navigation } from '../../../core/navigation';
-import { BrandLogoComponent } from '../../ui/brand-logo';
-import { PrimaryButtonComponent } from '../../ui/buttons';
-import { PageContainerComponent } from '../../ui/page-container';
+import {ChangeDetectionStrategy,Component,ElementRef,inject,signal,viewChild} from '@angular/core';
+import {RouterLink,RouterLinkActive} from '@angular/router';
+import {Studio} from '../../../core/studio';
+import {occasions} from '../../../core/invitations';
+import {SunGateComponent} from '../../ui/sun-gate';
 
 @Component({
-  selector: 'app-site-header',
-  imports: [
-    RouterLink, RouterLinkActive, BrandLogoComponent,
-    PrimaryButtonComponent, PageContainerComponent,
-  ],
-  templateUrl: './site-header.html',
-  styleUrl: './site-header.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  selector:'app-site-header',
+  imports:[RouterLink,RouterLinkActive,SunGateComponent],
+  templateUrl:'./site-header.html',
+  styleUrl:'./site-header.css',
+  changeDetection:ChangeDetectionStrategy.OnPush,
+  host:{'(document:click)':'outside($event)'}
 })
 export class SiteHeaderComponent {
-  protected readonly studio = inject(Studio);
-  protected readonly links = navigation;
-  protected readonly pageMatch: IsActiveMatchOptions = {
-    paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'exact',
-  };
-  protected readonly sectionMatch: IsActiveMatchOptions = { ...this.pageMatch, paths: 'subset' };
-  protected readonly menuOpen = signal(false);
-  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
+  protected readonly studio=inject(Studio);
+  protected readonly occasions=occasions;
+  protected readonly menu=signal(false);
+  protected readonly explore=signal(false);
+  private readonly host=inject(ElementRef<HTMLElement>);
+  private readonly toggle=viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
+  private readonly disclosure=viewChild.required<ElementRef<HTMLButtonElement>>('disclosure');
 
-  protected onFocusOut(event: FocusEvent): void {
-    if (event.relatedTarget instanceof Node && event.currentTarget instanceof HTMLElement
-        && !event.currentTarget.contains(event.relatedTarget)) {
-      this.closeMenu();
+  protected outside(event:Event) {
+    const target=event instanceof FocusEvent ? event.relatedTarget : event.target;
+    if(target instanceof Node && !this.host.nativeElement.contains(target)) this.close();
+  }
+  protected close() {
+    this.menu.set(false);
+    this.explore.set(false);
+  }
+  protected escape() {
+    if(this.explore()) {
+      this.explore.set(false);
+      this.disclosure().nativeElement.focus();
+    } else if(this.menu()) {
+      this.close();
+      this.toggle().nativeElement.focus();
     }
-  }
-
-  protected toggleMenu(): void {
-    this.menuOpen.update(open => !open);
-  }
-
-  protected closeMenu(restoreFocus = false): void {
-    if (!this.menuOpen()) return;
-    this.menuOpen.set(false);
-    if (restoreFocus) this.menuButton().nativeElement.focus();
   }
 }

@@ -24,3 +24,7 @@ dd {font:600 2.2rem/1.2 var(--font-heading);color:#f6d99d}
   .overview dl {width:100%;border-top:1px solid #e3c58e70;padding-top:.75rem;font-size:.78rem;gap:.5rem}
   .event>div {min-width:0}
 }
+.insights {background:#fbf5ea;padding:1rem;margin:.75rem 0;border-radius:var(--radius-card)}
+.insights dl {justify-content:start;margin:.75rem 0}
+.insights dd {color:#50172a;font-size:1.7rem}
+.insights p {font-size:.9rem;margin:.5rem 0}

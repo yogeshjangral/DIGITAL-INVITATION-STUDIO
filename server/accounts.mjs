@@ -1,10 +1,11 @@
+import { notifyOwner } from './notifications.mjs';
 import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { store, rowLock, snapshots } from './store.mjs';
 import { cancelCodes, check, consume, factor, issue, verifyFactor } from './local-auth.mjs';
 
 const hash = promisify(scrypt);
-const cookieName = snapshots ? 'studio_pg' : 'studio';
+const cookieName = snapshots ? 'studio_pg' : process.env.STUDIO_BETA === '1' ? 'studio_beta' : 'studio';
 const pattern = new RegExp('(?:^|; *)'+cookieName+'=([a-f0-9]{64})(?:;|$)');
 const digest = value => createHash('sha256').update(value).digest('hex');
 const duration = 604800000;
@@ -56,6 +57,7 @@ export async function authenticate(path, address, data, token, res) {
       await tx.run('UPDATE users SET salt=?,hash=? WHERE id=?',salt,password.toString('hex'),account.id);
       await tx.run('DELETE FROM sessions WHERE owner=?',account.id);
       cancelCodes(address);
+      await notifyOwner(tx,account.id,'reset');
       return { reset:true };
     }
     await tx.run('DELETE FROM sessions WHERE token=? OR expires<=?',token ?? '',Date.now());

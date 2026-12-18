@@ -8,6 +8,13 @@ import { SiteFooterComponent } from '../../shared/components/site-footer/site-fo
   selector: 'app-public-layout',
   imports: [RouterOutlet, SiteHeaderComponent, SiteFooterComponent],
   host: { class: 'layout' },
+  styles: `
+    :host {
+      --paper:#faf7f0; --ink:#361928; --wine:#68182b; --deep:#510f21;
+      --gold:#efcd8d; --light:#fff8e9; --sand:#f0e4ca; --line:#d6c5b2;
+      --gutter:clamp(18px,6vw,100px);
+    }
+  `,
   template: `
     <app-site-header #header />
     <main id="main" tabindex="-1"><router-outlet /></main>

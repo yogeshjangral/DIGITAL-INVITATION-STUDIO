@@ -1,6 +1,8 @@
+import { confirmReferral } from './referrals.mjs';
+import { notifyOwner } from './notifications.mjs';
 import { randomUUID } from 'node:crypto';
 import { currentMaster, websiteDraft } from '../src/app/core/template-engine.ts';
-import { checkoutTerms, packages, orderActions } from '../src/app/core/checkout.ts';
+import { checkoutTerms, includedFor, orderActions } from '../src/app/core/checkout.ts';
 
 function check(ok,message,status=400) {
   if (!ok) throw Object.assign(new Error(message),{status});
@@ -88,8 +90,9 @@ export async function simulate(store,owner,data,validate) {
   check(terms===checkoutTerms.version && accepted===true && refund===true,'Review both checkout acknowledgments.');
   check(['success','declined','cancelled'].includes(outcome),'Choose a simulated result.');
   const snapshot=JSON.stringify({template,version,tier:design.tier,months,lifetime,
-    included:packages[design.tier],terms:checkoutTerms,accepted,refund,total:null,discount:null});
-  return store.transaction(async ({get,run})=>{
+    included:includedFor(template,design.tier),terms:checkoutTerms,accepted,refund,total:null,discount:null});
+  return store.transaction(async tx=>{
+    const {get,run}=tx;
     const success=outcome==='success';
     const orderId=success ? randomUUID() : null;
     const eventId=success ? randomUUID() : null;
@@ -103,6 +106,8 @@ export async function simulate(store,owner,data,validate) {
       return {outcome,orderId:prior.order_id,eventId:prior.event_id};
     }
     if (success) {
+      await confirmReferral(tx,owner,orderId,now);
+      await notifyOwner(tx,owner,'order',orderId);
       const card=JSON.stringify(validate(websiteDraft(design)));
       await run('INSERT INTO events(id,owner,card,published,updated) VALUES(?,?,?,0,?)',eventId,owner,card,now);
     }

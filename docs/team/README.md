@@ -1,5 +1,41 @@
 # Founder handoff
 
+[Yogesh's testing handoff](2026-12-18-Raghav-beta-handoff.md) resumes at catalogue search and filters.
+
+[Milestone 20](2026-12-18-Raghav-20.md) records the internal beta rehearsal and pending partner checks.
+
+[Milestone 19](2026-12-18-Raghav-19.md) records local release checks, fixes and the commercial hold.
+
+[Milestone 18](2026-12-18-Raghav-18.md) adds nine original illustrated website prototypes for private review.
+
+[Milestone 17](2026-12-18-Raghav-17.md) adds optional analytics and a two-account referral simulation.
+
+[Milestone 16](2026-12-18-Raghav-16.md) covers resilient publication, private notifications and expired sessions.
+
+[Milestone 15](2026-12-18-Raghav-15.md) adds the private Exclusive simulation to customer and admin messages.
+
+[Milestone 14](2026-12-18-Raghav-14.md) covers recovery, admin operations, independent review and audit history.
+
+[Milestone 13](2026-12-18-Raghav-13.md) adds an order panel to each purchased website in the [local dashboard](http://localhost:4200/dashboard). Follow the [review steps](../CUSTOMER-WORKFLOW.md#local-customer-dashboard) with two simulated orders.
+
+[Milestone 12](2026-12-18-Raghav-12.md) adds guest access, deadlines, attendance and moderation. Open the [dashboard](http://localhost:4200/dashboard) and follow the [local review](../CUSTOMER-WORKFLOW.md#local-guest-review). Use fictional names and cleared test media only.
+
+[Milestone 11](2026-12-18-Raghav-11.md) adds publishing controls to saved invitations. Open the [dashboard](http://localhost:4200/dashboard) with a fictional local account. Review the [local schedule behavior](../PUBLISHING-AND-RENEWALS.md#local-publishing-review).
+
+[Milestone 10](2026-12-18-Raghav-10.md) adds simulated checkout to both [hosted website demos](http://localhost:4200/templates?format=website). Use the updated local API and a fictional account. Review simulated orders in the dashboard.
+
+For [milestone 09](2026-12-18-Raghav-09.md), reopen a saved invitation in two tabs from the [dashboard](http://localhost:4200/dashboard). Check the updated API is running before testing private saves.
+
+For [milestone 08](2026-12-18-Raghav-08.md), open the [marketplace](http://localhost:4200/templates) and compare the two websites. The account favorites endpoint requires the updated local API.
+
+For [milestone 07](2026-12-18-Raghav-07.md), compare the [local website demos](http://localhost:4200/templates?format=website) and review the proposed package limits.
+
+For [milestone 06](2026-12-18-Raghav-06.md), open the [version-one demo](http://localhost:4200/preview/royal-wedding?version=1) and read [snapshot compatibility](../DATABASE-PLAN.md#local-snapshot-compatibility) before running an older checkout.
+
+For [milestone 05](2026-12-18-Raghav-05.md), use [local code instructions](../../README.md#local-accounts) and fictional details on [the account preview](http://localhost:4200/login).
+
+For the latest local homepage, run `npm.cmd start` in the checkout containing [milestone 04](2026-12-18-Raghav-04.md) and open [the Angular preview](http://localhost:4200/). The [approved brand proof](../review/royal-system.html) works offline.
+
 Start with [current progress](../DEVELOPMENT-PROGRESS.md), the [decision log](../DECISION-LOG.md) and the [offline storefront](../review/storefront-review.html#a). The selected direction is A. Read [the first handoff](2026-12-18-Raghav-01.md) for the earlier discussions.
 
 ## Prompt for either founder

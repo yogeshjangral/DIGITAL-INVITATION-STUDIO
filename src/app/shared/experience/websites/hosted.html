@@ -1,17 +1,17 @@
 @let item = card();
 @let settings = item.site!;
-<article #stage [class.night]="premium" [class.lagoon]="settings.palette==='lagoon'"
+<article [class.night]="premium" [class.lagoon]="settings.palette==='lagoon'"
   [class.modern]="settings.type==='sans-serif'" [class.artFirst]="settings.layout==='art-first'">
   <div class="cover">
     <div class="title">
-      <p class="kicker">{{ premium ? 'A birthday by the lake' : 'Together with our families' }}</p>
+      <p class="kicker">{{ kicker }}</p>
       <h1>{{ item.names || 'Your name' }}</h1>
       <p class="date">{{ item.date | date:'d MMMM yyyy' }} <span>✦</span> {{ item.venue }}</p>
     </div>
-    <app-venue [premium]="premium" [green]="settings.palette==='lagoon'" [motion]="moving()" [opened]="open()" />
+    <app-venue [design]="item.template" [premium]="premium" [green]="settings.palette==='lagoon'" [motion]="moving()" [opened]="open()" />
   </div>
   @if (!open()) {
-    <button type="button" class="seal" (click)="reveal()" aria-label="Open invitation">
+    <button #seal type="button" class="seal" (click)="reveal()" aria-label="Open invitation">
       <span>{{ initials() }}</span>Open invitation
     </button>
   } @else {

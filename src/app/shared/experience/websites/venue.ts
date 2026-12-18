@@ -1,3 +1,5 @@
+import { paintCollection } from './collection-art';
+import { collectionFor } from '../../../core/template-engine';
 // Original vector geometry for the two website covers. All coordinates use a 720 × 480 artboard.
 type Pen = CanvasRenderingContext2D;
 function shape(c:Pen, d:string, fill:string, stroke='', width=1) {
@@ -136,9 +138,10 @@ function lake(c:Pen,green:boolean) {
     oval(c,x,y+10,6,'#ffbf6670',2);
   }
 }
-export function paintVenue(c:Pen,premium:boolean,green=false) {
+export function paintVenue(c:Pen,premium:boolean,green=false,design='') {
   c.save();
   c.beginPath();c.rect(0,0,720,480);c.clip();
-  if(premium) lake(c,green); else veranda(c);
+  if(collectionFor(design)) paintCollection(c,design,green);
+  else if(premium) lake(c,green); else veranda(c);
   c.restore();
 }

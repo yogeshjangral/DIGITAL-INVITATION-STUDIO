@@ -74,7 +74,7 @@
       <div class="websites">
         @for (design of sites(); track design.id) {
           <article><a [routerLink]="['/preview',design.id]">
-            <app-venue [premium]="design.tier==='Premium'" />
+            <app-venue [thumbnail]="true" [design]="design.id" [premium]="design.tier==='Premium'" />
             <p>{{ design.tier }} · {{ design.category }}</p>
             <h3>{{ design.name }}</h3>
             <span class="studio-link">Open live demo →</span>
@@ -99,7 +99,7 @@
         @for (design of videos(); track design.id) {
           <article>
             <a class="poster" [routerLink]="['/preview',design.id]" [attr.aria-label]="'Preview video · '+design.name">
-              <img [src]="art(design.id)" [alt]="design.alt" width="360" height="640">
+              <img loading="lazy" decoding="async" [src]="art(design.id)" [alt]="design.alt" width="360" height="640">
               <video [appVideoIntro]="animate()" [src]="'assets/videos/'+design.id+'-intro.mp4'"
                      muted playsinline loop preload="none" aria-hidden="true" disablepictureinpicture></video>
               <span class="length">0:{{ duration }}</span>
@@ -132,7 +132,7 @@
         @for (design of cards(); track design.id) {
           <article class="panel">
             <a [routerLink]="['/templates',design.id]">
-              <img [src]="art(design.id)" [class.illustration]="art(design.id).includes('/art-')" [alt]="design.alt">
+              <img loading="lazy" decoding="async" [src]="art(design.id)" [class.illustration]="art(design.id).includes('/art-')" [alt]="design.alt">
               <h3>{{ design.name }}</h3>
             </a>
             <p>{{ design.category }}</p>

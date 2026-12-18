@@ -1,22 +1,36 @@
+import { Market } from '../templates/market';
+import { HostedComponent } from '../../shared/experience/websites/hosted';
+import { tierFor } from '../../core/template-engine';
 import { VideoDownloadComponent } from '../../shared/experience/video-download';
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { artwork, designId, isVideoTemplate, library, sample, videoSource } from '../../core/invitations';
 import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/ui/buttons';
 import { OpeningComponent } from '../../shared/experience/opening';
 import { DetailsComponent } from '../../shared/experience/details';
+import { requestedMaster } from '../../core/template-engine';
 
 @Component({
   selector:'app-invitation-preview',
-  imports:[VideoDownloadComponent,RouterLink,PrimaryButtonComponent,SecondaryButtonComponent,OpeningComponent,DetailsComponent],
+  imports:[HostedComponent,VideoDownloadComponent,RouterLink,PrimaryButtonComponent,SecondaryButtonComponent,OpeningComponent,DetailsComponent],
   template: `
     <section class="studio-page preview">
       @if (design(); as item) {
         <div class="intro">
-          <p class="eyebrow">{{ item.category }} · {{ video() ? 'Video invitation' : title() }}</p>
+          <p class="eyebrow">{{ item.category }} · {{ tier(id()) || (video() ? 'Video invitation' : title()) }}</p>
           <h1>{{ item.name }}</h1>
         </div>
         <div class="actions">
+          @if (card().site) {
+            <p>Personalized seal, illustrated cover, photo gallery, directions and RSVP.</p>
+            @if (tier(id())==='Standard') {
+              <p>Fixed design with a simple seal opening. No music or 3D. A teaser is an optional extra.</p>
+            } @else {
+              <p>Includes a {{ item.id==='moonlit-regatta'?'folding 3D boat':'turning 3D ornament' }}, two palettes, a Hindi message, custom RSVP question and teaser. Add your own cleared MP3.</p>
+            }
+            <a appPrimaryButton [routerLink]="['/checkout',item.id]" [queryParams]="{version:card().templateVersion}">Simulate checkout</a>
+            <a appSecondaryButton [routerLink]="['/editor',item.id]" [queryParams]="{version:version()}">Try {{ tier(id()) }}</a>
+          } @else {
           @if (!video()) {
             <img class="source" [src]="art(item.id)" [alt]="item.alt">
           } @else {
@@ -25,24 +39,31 @@ import { DetailsComponent } from '../../shared/experience/details';
           @if (video()) {
             <p>Make this film yours with your names, date, time and venue.</p>
             <div class="options">
-              <a appPrimaryButton [routerLink]="['/editor',item.id]">Edit video details</a>
+              <a appPrimaryButton [routerLink]="['/editor',item.id]" [queryParams]="{version:version()}">Edit video details</a>
               <a appSecondaryButton [href]="source(item.id)" [download]="item.id+'.mp4'">Download video</a>
             </div>
             <p class="meta">Sample MP4 · 18 seconds · Portrait · Music included</p>
           } @else {
             <p>Watch the sample or make it yours with your names, date and venue.</p>
-            <a appPrimaryButton [routerLink]="['/editor',item.id]">Customize {{ item.name }}</a>
+            <a appPrimaryButton [routerLink]="['/editor',item.id]" [queryParams]="{version:version()}">Customize {{ item.name }}</a>
             <app-video-download [card]="card()" />
           }
-          <a class="studio-link" routerLink="/templates">Browse all templates</a>
+          }
+          <button class="studio-link" [disabled]="market.busy()" [attr.aria-pressed]="market.favorites().includes(item.id)" (click)="market.favorite(item.id)">{{market.favorites().includes(item.id)?'Remove from favorites':'Save to favorites'}}</button>
+          <p role="status">{{market.notice()}}</p>
+          <a class="studio-link" routerLink="/templates" [queryParams]="market.returnParams">Back to collection</a>
         </div>
       } @else {
-        <div><h1>{{ title() }}</h1><p>We couldn’t find this design.</p>
+        <div><h1>{{ title() }}</h1><p role="status">This design or version is unavailable.</p>
+          <a class="studio-link" routerLink="/contact">Contact the studio</a>
           <a class="studio-link" routerLink="/templates">Browse all templates</a>
         </div>
       }
-      @if (design()) {
+      @for (item of design() ? [card()] : []; track item) {
         <div class="viewer">
+          @if (item.site) {
+            <app-hosted [card]="item" context="demo" />
+          } @else {
           <div class="screen">
             @if (show()) {
               @if (video() && !failed()) {
@@ -53,11 +74,12 @@ import { DetailsComponent } from '../../shared/experience/details';
                   ♫ {{ muted() ? 'Sound on' : 'Mute' }}
                 </button>
               } @else {
-                <app-opening [card]="card()" [musicEnabled]="card().music" [guest]="true" (done)="show.set(false)" [autoplay]="true" />
+                <app-opening [card]="card()" [musicEnabled]="card().music" [guest]="true" (done)="show.set(false)" [autoplay]="autoplay" />
               }
-            } @else { <app-event-details [card]="card()" /> }
+            } @else { <app-event-details [card]="card()" context="demo" /> }
           </div>
           <button appSecondaryButton (click)="show.set(!show()); muted.set(true)">{{ show() ? 'View invitation' : video() ? 'Replay video' : 'Replay opening' }}</button>
+          }
         </div>
       }
     </section>
@@ -78,6 +100,11 @@ import { DetailsComponent } from '../../shared/experience/details';
     .screen:has(video) { overflow:hidden; position:relative; }
     .sound { position:absolute; right:4%; top:2%; color:white; font-size:.8rem; background:#220918a6;
       padding:.46rem .85rem; border-radius:2rem; border:1px solid #ffe2b082; }
+    .preview:has(app-hosted) { grid-template-columns:minmax(0,22rem) minmax(0,30rem);gap:0 4vw;align-items:start }
+    .preview:has(app-hosted) .viewer { width:100%;align-self:start;border-radius:1rem;box-shadow:0 12px 45px #340b1626 }
+    .preview:has(app-hosted) .actions a {display:flex;width:fit-content;margin:12px auto 0}
+    .preview:has(app-hosted) app-hosted {display:block;overflow:auto;max-height:82svh;border-radius:1rem}
+    @media(max-width:48rem){.preview:has(app-hosted){grid-template-columns:100%}.preview:has(app-hosted) .viewer {grid-area:2/1;max-width:30rem}}
     .viewer { grid-column:2; grid-row:1 / 3; }
     @media(max-width:48rem){
       .preview { grid-template-columns:min(100%,20rem); padding-top:1rem; }
@@ -88,7 +115,10 @@ import { DetailsComponent } from '../../shared/experience/details';
   `,
 })
 export default class InvitationPreviewComponent {
+  protected readonly market=inject(Market);
+  protected readonly tier=tierFor;
   readonly id = input('royal-wedding', {transform: designId});
+  readonly version = input<string>();
   readonly title = input('Invitation Preview');
   protected readonly video = computed(()=>isVideoTemplate(this.id()));
   protected readonly source = videoSource;
@@ -104,7 +134,14 @@ export default class InvitationPreviewComponent {
   protected readonly failed = signal(false);
   protected readonly autoplay = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   protected readonly art = artwork;
-  protected readonly show = signal(true);
-  protected readonly design = computed(()=>library.find(item=>item.id===this.id()));
-  protected readonly card = computed(()=>sample(this.id()));
+  protected readonly show = signal(this.autoplay);
+  ngOnChanges() {
+    if(this.design()) this.market.visit(this.id());
+    this.show.set(this.autoplay);
+    this.failed.set(false);
+    this.muted.set(true);
+  }
+  private readonly master = computed(()=>requestedMaster(this.id(),this.version()));
+  protected readonly design = computed(()=>library.find(item=>item.id===this.master()?.id));
+  protected readonly card = computed(()=>sample(this.id(),this.master()?.version));
 }

@@ -5,12 +5,28 @@ import { readFileSync } from 'node:fs';
 const schema=readFileSync(new URL('001.sql',import.meta.url),'utf8');
 const fields={
   users:'id email name salt hash admin',
+  favorites:'owner design',
+  simulated_checkouts:'owner attempt snapshot outcome order_id event_id created',
   events:'id owner card published updated',
+  referral_codes:'owner code',
+  referrals:'invited referrer created confirmed order_id',
+  invitation_views:'event enabled total',
   publication_terms:'version policy',
   publication_acceptances:'id event owner terms card_sha256 accepted',
+  releases:'event revision card confirmed',
+  publication_queue:'event card digest due zone terms accepted failed',
+  publication_retries:'event attempts retry_at',
+  notifications:'id owner kind target created seen',
   moderation:'id event admin blocked reason created',
   replies:'id event name attending plusOne note created',
+  guest_rules:'event deadline restricted photos updated',
+  guest_list:'id event name token',
+  guest_photos:'reply image accepted approved',
   inbox:'id owner email subject message status updated',
+  order_activity:'order_id revision kind months ticket created',
+  review_cases:'id event kind stamp status proposer reviewer reason created',
+  exclusive_steps:'ticket revision actor action note order_id created',
+  studio_audit:'id actor target request_id action result reason created',
   messages:'ticket author message created',
   subscriptions:'email created'
 };
@@ -39,11 +55,11 @@ export async function importCopy(client,file) {
     if(source.prepare('PRAGMA integrity_check').get().integrity_check!=='ok' ||
        source.prepare('PRAGMA foreign_key_check').get()) throw Error('Invalid SQLite backup');
     const unknown=source.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all()
-      .filter(({name})=>name!=='sessions'&&!Object.hasOwn(fields,name));
+      .filter(({name})=>name!=='sessions'&&name!=='live_cards'&&!Object.hasOwn(fields,name));
     if(unknown.length) throw Error('Unmapped SQLite tables');
     await client.query('BEGIN');
     await client.query('SET LOCAL search_path=studio,pg_catalog');
-    const tables=[...Object.keys(fields),'sessions','releases'];
+    const tables=[...Object.keys(fields),'sessions'];
     await client.query('LOCK TABLE '+tables.join(',')+' IN ACCESS EXCLUSIVE MODE');
     for(const table of tables) {
       if((await client.query('SELECT 1 FROM '+table+' LIMIT 1')).rowCount) throw Error('Target must be empty');
@@ -51,6 +67,7 @@ export async function importCopy(client,file) {
     for(const table of Object.keys(fields)) {
       const names=fields[table].split(' ');
       const actual=source.prepare('PRAGMA table_info('+table+')').all().map(c=>c.name);
+      if(!actual.length && ['referral_codes','referrals','invitation_views','favorites','simulated_checkouts','releases','publication_queue','publication_retries','notifications','guest_rules','guest_list','guest_photos','order_activity','review_cases','exclusive_steps','studio_audit'].includes(table)) continue;
       // Older checkouts predate the three evidence tables. Never synthesize consent.
       if(!actual.length && ['publication_terms','publication_acceptances','moderation'].includes(table)) {
         (report.absentEvidenceTables??=[]).push(table);
@@ -58,7 +75,7 @@ export async function importCopy(client,file) {
       }
       if(actual.join(' ')!==fields[table]) throw Error('Unexpected columns in '+table);
       const select='SELECT '+columns(table)+' FROM '+table;
-      const insert='INSERT INTO '+table+' ('+columns(table)+') VALUES ('+names.map((_,i)=>'$'+(i+1)).join(',')+')';
+      const insert='INSERT INTO '+table+' ('+columns(table)+') '+(table==='releases'?'OVERRIDING SYSTEM VALUE ':'')+'VALUES ('+names.map((_,i)=>'$'+(i+1)).join(',')+')';
       const expected=[];
       for(const row of source.prepare(select).iterate()) {
         const values=names.map(n=>row[n]);
@@ -76,16 +93,28 @@ export async function importCopy(client,file) {
     for(const table of ['moderation','publication_acceptances']) {
       await client.query("SELECT setval(pg_get_serial_sequence('"+table+"','id'),COALESCE(max(id),0)+1,false) FROM "+table);
     }
+    await client.query("SELECT setval(pg_get_serial_sequence('releases','revision'),COALESCE(max(revision),0)+1,false) FROM releases");
     report.invalidatedSessions=source.prepare('SELECT count(*) AS n FROM sessions').get().n;
     if(report.absentEvidenceTables && (await client.query('SELECT FROM events WHERE published=1 LIMIT 1')).rowCount) {
       throw Error('Live legacy invitations need evidence review before migration');
     }
+    const hasSnapshots = source.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='live_cards'").get();
+    if (hasSnapshots && source.prepare('PRAGMA table_info(live_cards)').all().map(c=>c.name).join(' ') !== 'event card') {
+      throw Error('Unexpected columns in live_cards');
+    }
+    const snapshot = hasSnapshots && source.prepare('SELECT card FROM live_cards WHERE event=?');
     const live=await client.query(`SELECT e.id,e.card,a.card_sha256,a.accepted FROM events e
       LEFT JOIN LATERAL (SELECT card_sha256,accepted FROM publication_acceptances
         WHERE event=e.id AND owner=e.owner ORDER BY id DESC LIMIT 1) a ON true
       WHERE e.published=1 AND NOT EXISTS(SELECT FROM blocked_events WHERE event=e.id)`);
     for(const row of live.rows) {
+      if (snapshot) row.card = snapshot.get(row.id)?.card ?? row.card;
       if(digest(row.card)!==row.card_sha256) throw Error('Unverified publication. Review source before retrying.');
+      const previous=await client.query('SELECT card FROM releases WHERE event=$1 ORDER BY revision DESC LIMIT 1',[row.id]);
+      if(previous.rowCount) {
+        if(previous.rows[0].card!==row.card) throw Error('Live release mismatch');
+        continue;
+      }
       await client.query('INSERT INTO releases(event,card,confirmed) VALUES($1,$2,$3)',[row.id,row.card,row.accepted]);
     }
     report.visible=live.rowCount;

@@ -14,12 +14,13 @@ describe('Studio routing', () => {
   });
 
   it.each([
-    ['/', 'public', 'Let the story'],
+    ['/', 'public', 'An invitation'],
     ['/templates', 'public', 'Explore Templates'],
     ['/templates/rose', 'public', 'Template Details'],
     ['/preview/rose', 'public', 'Invitation Preview'],
     ['/login', 'public', 'Login'],
     ['/register', 'public', 'Register'],
+    ['/recover', 'public', 'Reset password'],
     ['/dashboard', 'customer', 'Customer Dashboard'],
     ['/editor/rose', 'customer', 'Invitation Editor'],
     ['/privacy', 'public', 'Privacy Policy'],
@@ -94,6 +95,47 @@ describe('Studio routing', () => {
     }
   });
 
+  it('keeps sample names separate across occasions and languages', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const page = harness.routeNativeElement!;
+    const sample = page.querySelector('app-sample')!;
+    const input = sample.querySelector('input')!;
+    const buttons = sample.querySelectorAll('button');
+    const name = () => sample.querySelector('strong')!.textContent;
+    expect(name()).toBe('Asha and Dev');
+    input.value = 'Ali and Sam';
+    input.dispatchEvent(new Event('input'));
+    harness.detectChanges();
+    expect(name()).toBe('Ali and Sam');
+    buttons[1].click();
+    harness.detectChanges();
+    expect(name()).toBe('Mira');
+    expect(sample.querySelector('a')!.getAttribute('href')).toBe('/templates?category=birthday');
+    buttons[3].click();
+    harness.detectChanges();
+    expect(name()).toBe('मीरा');
+    buttons[0].click();
+    buttons[2].click();
+    harness.detectChanges();
+    expect(input.value).toBe('Ali and Sam');
+    buttons[4].click();
+    harness.detectChanges();
+    expect(name()).toBe('Asha and Dev');
+    for (const link of page.querySelectorAll<HTMLAnchorElement>('header a[href*="#"]')) {
+      expect(page.querySelector(link.hash)).toBeTruthy();
+    }
+    buttons[1].click();
+    buttons[3].click();
+    harness.detectChanges();
+    input.value = 'Private example';
+    input.dispatchEvent(new Event('input'));
+    await harness.navigateByUrl('/templates?category=birthday');
+    await harness.navigateByUrl('/');
+    const returned = harness.routeNativeElement!.querySelector('app-sample')!;
+    expect(returned.querySelector('strong')!.textContent).toBe('मीरा');
+    expect(returned.querySelector('input')!.value).toBe('');
+  });
+
   it('keeps the featured illustration, preview and editor together when browsing', async () => {
     const harness = await RouterTestingHarness.create('/');
     const hero = harness.routeNativeElement!.querySelector('app-hero-section')!;
@@ -146,6 +188,76 @@ describe('Studio routing', () => {
       harness.detectChanges();
       expect(panel.textContent).toContain('track.mp3');
       expect(panel.textContent).not.toContain('flower.svg');
+    } finally {api.mockRestore();}
+  });
+
+  it('autosaves privately, keeps edits on conflict and reloads only with permission',async()=>{
+    const row={id:'draft',updated:10,card:sample(),published:1,replies:[]};
+    const writes: Array<{updated:number,card:typeof row.card}>= [];
+    const api=vi.spyOn(globalThis,'fetch').mockImplementation(async (url,init)=>{
+      if (url==='/api/me') return Response.json({name:'Host',email:'host@example.test',admin:0});
+      if (url==='/api/events/draft') {
+        writes.push(JSON.parse(String(init?.body)));
+        return writes.length===1 ? Response.json({updated:11}) : Response.json({error:'Changed'},{status:409});
+      }
+      return Response.json([row]);
+    });
+    const confirm=vi.spyOn(window,'confirm').mockReturnValue(false);
+    try {
+      const h=await RouterTestingHarness.create('/editor/royal-wedding?edit=draft');
+      await h.fixture.whenStable();
+      h.detectChanges();
+      const el=h.routeNativeElement!;
+      await vi.waitFor(()=>{h.detectChanges();expect(el.querySelector('[name=rights]')).toBeTruthy();});
+      const names=el.querySelector<HTMLInputElement>('[name=names]')!;
+      const type=(value:string)=>{
+        names.value=value;
+        names.dispatchEvent(new Event('input',{bubbles:true}));
+        h.detectChanges();
+      };
+      type('Early');
+      type('Final');
+      await vi.waitFor(()=>expect(writes.length).toBe(1),{timeout:2000});
+      expect(writes[0]).toMatchObject({updated:10,card:{names:'Final'}});
+      expect(writes[0]).not.toHaveProperty('published');
+      type('Keep me');
+      await vi.waitFor(()=>{h.detectChanges();expect(el.textContent).toContain('Keep a private copy');},{timeout:2000});
+      expect(writes[1].updated).toBe(11);
+      row.card.names='Other tab';
+      const reload=Array.from(el.querySelectorAll('button')).find(b=>b.textContent.includes('Reload latest'))!;
+      reload.click();
+      expect(names.value).toBe('Keep me');
+      confirm.mockReturnValue(true);
+      reload.click();
+      await vi.waitFor(()=>{h.detectChanges();expect(names.value).toBe('Other tab');});
+    } finally {confirm.mockRestore();api.mockRestore();}
+  });
+
+  it('restores removed gallery media before saving and clears publication consent',async()=>{
+    const card=sample('marigold-veranda');
+    card.site!.galleryRights=true;
+    card.site!.gallery=['data:image/jpeg;base64,/9j/AA=='];
+    const api=vi.spyOn(globalThis,'fetch').mockImplementation(async url=>Response.json(url==='/api/me'?
+      {name:'Host',email:'host@example.test',admin:0}:[{id:'site',updated:20,card,published:1,replies:[]}]));
+    try {
+      const h=await RouterTestingHarness.create('/editor/marigold-veranda?edit=site');
+      await h.fixture.whenStable();
+      h.detectChanges();
+      const el=h.routeNativeElement!;
+      await vi.waitFor(()=>{h.detectChanges();expect(el.querySelector('[name=rights]')).toBeTruthy();});
+      const click=(label:string)=>{
+        Array.from(el.querySelectorAll('button')).find(b=>b.textContent.includes(label))!.click();
+        h.detectChanges();
+      };
+      const consent=el.querySelector<HTMLInputElement>('[name=rights]')!;
+      consent.click();
+      h.detectChanges();
+      click('Remove photo 1');
+      await h.fixture.whenStable();
+      expect(consent.checked).toBe(false);
+      expect(el.textContent).toContain('0 of 3');
+      click('Undo removal');
+      expect(el.textContent).toContain('1 of 3');
     } finally {api.mockRestore();}
   });
 

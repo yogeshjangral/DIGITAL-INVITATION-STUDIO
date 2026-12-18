@@ -1,6 +1,6 @@
 # Digital Invitation Studio — project handbook
 
-For the optional disposable PostgreSQL development service, use [milestone 03](MILESTONE-03.md). The original walkthrough below describes the persistent SQLite path.
+For an isolated walkthrough of the built app, follow [Milestone 20](MILESTONE-20.md). For the optional disposable PostgreSQL development service, use [milestone 03](MILESTONE-03.md). The original walkthrough below describes the persistent SQLite path.
 
 **Working with the other founder?** Use the [shared sync prompt](team/README.md) to check both branches and [open the storefront preview](review/storefront-review.html#a).
 
@@ -109,7 +109,7 @@ SQLite file on the computer running Node
 | 6. Open as a guest | The guest page requests `GET /api/guest/<event-id>`. Only a published, unblocked event is returned. The guest sees the saved venue. | [Guest page](../src/app/features/invitation-preview/guest.ts) and [guest lookup](../server/api.mjs) |
 | 7. Respond | When RSVP is enabled, a guest can submit attendance to the same guest endpoint with POST. The response is stored in `replies` against that event ID. | [API](../server/api.mjs), search for `INSERT INTO replies` |
 
-**Why the draft rule matters.** Imagine the guest page already says “Garden Hall.” The customer starts typing a replacement address but hasn't confirmed it. In the planned system guests must keep seeing “Garden Hall” until the customer confirms the new version. That requires keeping the working draft separate from what guests read. See [review R15](DECISION-LOG.md) and [publishing rules](PUBLISHING-AND-RENEWALS.md).
+**Why the draft rule matters.** If guests see “Garden Hall” and the owner saves a replacement address through `POST /api/events/draft`, the guest page continues showing “Garden Hall” until the owner confirms publication. See [snapshot compatibility](DATABASE-PLAN.md#local-snapshot-compatibility) and [publishing rules](PUBLISHING-AND-RENEWALS.md).
 
 ## Debug a problem
 

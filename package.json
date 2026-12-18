@@ -16,6 +16,8 @@
     "rights:template": "node tools/check-commercial.cjs --template",
     "test:rights": "node --test tools/rights.test.cjs server/api.test.mjs",
     "test:postgres": "node --experimental-strip-types server/postgres/rehearse.mjs",
+    "test:beta": "npm run build:review && node tools/beta.mjs && node --test tools/beta-terminal.test.mjs",
+    "beta:local": "npm run build:review && node tools/beta.mjs --serve",
     "prestart:postgres": "npm run notices",
     "start:postgres": "node --experimental-strip-types server/postgres/rehearse.mjs --serve",
     "postinstall": "npm run check:licenses",

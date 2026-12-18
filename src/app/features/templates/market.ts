@@ -5,6 +5,15 @@ import { Studio, request, message } from '../../core/studio';
 
 const traits: Record<typeof library[number]['id'], [string,string]> = {
   'marigold-veranda':['Garden','Gold'], 'moonlit-regatta':['Lakeside','Blue'],
+  'amber-stepwell':['Architectural','Amber'],
+  'kite-picnic':['Playful','Coral'],
+  'citrus-arcade':['Botanical','Orange'],
+  'jazz-atrium':['Art Deco','Gold'],
+  'orbit-of-roses':['Floral','Rose'],
+  'cloud-cradle':['Dreamscape','Blue'],
+  'evening-lamps':['Lotus','Amber'],
+  'summit-lines':['Geometric','Blue'],
+  'harvest-table':['Botanical','Sage'],
   'royal-wedding':['Palace','Gold'], 'modern-minimal':['Minimal','Ivory'],
   'luxury-floral':['Floral','Blush'], 'petals-on-pichola':['Floral','Blush'],
   'lemon-tide':['Coastal','Ivory'], 'eight-stars-at-dusk':['Geometric','Teal'],

@@ -23,7 +23,7 @@ describe('Marketplace',()=>{
     await harness.navigateByUrl('/templates?package=Standard&feature=Hindi');
     expect(root.textContent).toContain('No matching designs');
     await harness.navigateByUrl('/templates');
-    expect(root.querySelectorAll('.collection article')).toHaveLength(14);
+    expect(root.querySelectorAll('.collection article')).toHaveLength(23);
   });
 
   it('limits comparison and retains a shortlist across demo navigation',async()=>{

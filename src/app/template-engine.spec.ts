@@ -4,7 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { vi } from 'vitest';
 import { routes } from './app.routes';
 import { library, restoreCard, sample } from './core/invitations';
-import { masters, resolveMaster } from './core/template-engine';
+import { collections, masters, resolveMaster } from './core/template-engine';
 import { renderCard } from './shared/experience/files';
 
 it('resolves each catalogue sample to an independent, pinned card', () => {
@@ -37,13 +37,46 @@ describe('invitation isolation',()=>{
   });
   afterEach(()=>{ vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-  it('keeps the two hosted products separate from legacy card and video formats',async()=>{
+  it('returns focus to the newly rendered seal and then to the opened details',async()=>{
+    const h=await RouterTestingHarness.create('/preview/amber-stepwell');
+    const root=h.routeNativeElement!;
+    const replay=root.querySelector<HTMLButtonElement>('.paper .tools button')!;
+    replay.focus();
+    replay.click();
+    h.detectChanges();
+    await h.fixture.whenStable();
+    const seal=root.querySelector<HTMLButtonElement>('.seal')!;
+    expect(document.activeElement).toBe(seal);
+    const scroll=HTMLElement.prototype.scrollIntoView;
+    try {
+      HTMLElement.prototype.scrollIntoView=vi.fn();
+      seal.click();
+      h.detectChanges();
+      await h.fixture.whenStable();
+      expect(document.activeElement).toBe(root.querySelector('.paper'));
+    } finally { HTMLElement.prototype.scrollIntoView=scroll; }
+  });
+
+  it.each(collections)('renders the pinned $id artwork in demo and checkout',async design=>{
+    const h=await RouterTestingHarness.create('/preview/'+design.id);
+    const root=h.routeNativeElement!;
+    expect(root.querySelector('app-hosted .kicker')?.textContent).toBe(design.kicker);
+    expect(root.querySelector('app-venue canvas')?.getAttribute('aria-label')).toBe(design.alt);
+    expect(!!root.querySelector('.pendant')).toBe(design.tier==='Premium');
+    expect(root.querySelector('.boat')).toBeNull();
+    expect(sample(design.id).occasion).toBe(design.occasion);
+    await h.navigateByUrl('/checkout/'+design.id);
+    expect(h.routeNativeElement!.querySelector('app-venue canvas')?.getAttribute('aria-label')).toBe(design.alt);
+    await expect(renderCard(sample(design.id))).rejects.toThrow('hosted');
+  });
+
+  it('keeps the hosted products separate from legacy card and video formats',async()=>{
     const harness=await RouterTestingHarness.create('/templates?format=website');
     const root=harness.routeNativeElement!;
-    expect(root.querySelectorAll('.websites a')).toHaveLength(2);
+    expect(root.querySelectorAll('.websites a')).toHaveLength(11);
     expect(root.querySelector('.films,.card-grid')).toBeNull();
     await harness.navigateByUrl('/templates?format=website&category=birthday');
-    expect(root.querySelectorAll('.websites a')).toHaveLength(1);
+    expect(root.querySelectorAll('.websites a')).toHaveLength(2);
     expect(root.querySelector('.websites a')?.getAttribute('href')).toBe('/preview/moonlit-regatta');
     await expect(renderCard(sample('marigold-veranda'))).rejects.toThrow('hosted');
   });
