@@ -2,6 +2,10 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
+## 2026-12-18 - Occasion and package filters
+
+[The occasion filters passed](team/2026-12-18-yogesh-website-filters.md). Separate Chrome checks matched all website names to their packages at two widths. Resume 06d under Websites by opening Filters and selecting Standard under Package.
+
 ## 2026-12-18 - Yogesh confirmed the empty search and Wedding filter
 
 [The 06b retest passed](team/2026-12-18-yogesh-catalogue-retest.md). Continue 06c with Birthday and All. Separate Chrome checks passed for the catalogue, comparison and two simulated buyers on both tiers. Manual acceptance remains open.
