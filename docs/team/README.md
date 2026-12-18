@@ -1,6 +1,6 @@
 # Founder handoff
 
-[Comparison results](2026-12-18-yogesh-comparison.md). Chrome passed check 07 at desktop and phone widths. [Two-buyer checkout](2026-12-18-yogesh-checkout.md). Check 08 passed in Chrome. Yogesh continues with signed-out guest access, draft privacy and RSVP isolation. Registration and login testing remain skipped.
+[Comparison results](2026-12-18-yogesh-comparison.md). Chrome passed check 07 at desktop and phone widths. [Two-buyer checkout](2026-12-18-yogesh-checkout.md). Check 08 passed in Chrome. [Guest checks](2026-12-18-yogesh-guest-check.md). Check 09 passed in Chrome. Post-purchase notifications and multi-account referrals remain open. Registration and login testing remain skipped.
 
 [Yogesh's latest browser checks](./2026-12-18-yogesh-package-walkthrough.md) covered the package filters. The [comparison follow-up](2026-12-18-yogesh-comparison.md) covers check 07.
 
