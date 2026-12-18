@@ -4,7 +4,7 @@
 
 ## 2026-12-18 - Comparison passed
 
-Chrome passed check 07 at desktop and phone widths. [Two-buyer checkout](team/2026-12-18-yogesh-checkout.md). Check 08 passed in Chrome. [Guest checks](team/2026-12-18-yogesh-guest-check.md). Check 09 passed in Chrome. Post-purchase notifications and multi-account referrals remain open. Registration and login testing remain skipped. See the [browser checks](team/2026-12-18-yogesh-comparison.md).
+Chrome passed check 07 at desktop and phone widths. [Two-buyer checkout](team/2026-12-18-yogesh-checkout.md). Check 08 passed in Chrome. [Guest checks](team/2026-12-18-yogesh-guest-check.md). Check 09 passed in Chrome. [Order notifications](team/2026-12-18-yogesh-notifications.md). Check 10 passed in Chrome. Yogesh continues with multi-account referrals. Registration and login testing remain skipped. See the [browser checks](team/2026-12-18-yogesh-comparison.md).
 
 ## 2026-12-18 - Package walkthrough on the development site
 
