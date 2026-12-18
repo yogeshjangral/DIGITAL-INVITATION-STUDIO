@@ -2,6 +2,10 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
+## 2026-12-18 - Browser checks
+
+[Responsive layout results](team/2026-12-18-yogesh-browser-widths.md). Check 12 passed in Chrome and Edge at four widths. Other browser engines, real devices and partner acceptance remain open.
+
 ## 2026-12-18 - Comparison passed
 
 Chrome passed check 07 at desktop and phone widths. [Two-buyer checkout](team/2026-12-18-yogesh-checkout.md). Check 08 passed in Chrome. [Guest checks](team/2026-12-18-yogesh-guest-check.md). Check 09 passed in Chrome. [Order notifications](team/2026-12-18-yogesh-notifications.md). Check 10 passed in Chrome. [Multi-account referrals](team/2026-12-18-yogesh-referrals.md). Check 11 passed for Standard and Premium in Chrome. Partner acceptance and real-device coverage remain open. Registration and login testing remain skipped. See the [browser checks](team/2026-12-18-yogesh-comparison.md).
