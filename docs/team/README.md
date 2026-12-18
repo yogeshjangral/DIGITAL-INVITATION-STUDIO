@@ -1,6 +1,8 @@
 # Founder handoff
 
-[Yogesh's latest filter checks](./2026-12-18-yogesh-website-filters.md) confirm all three occasion counts. Resume 06d under Websites by opening Filters and selecting Standard under Package.
+[Yogesh's latest browser checks](./2026-12-18-yogesh-package-walkthrough.md) covered the package filters. Continue 07a by selecting Compare on Marigold Veranda and Moonlit Regatta and opening Compare designs.
+
+[The login service handoff](./2026-12-18-yogesh-login-service.md) covers the earlier interruption. [Occasion checks](./2026-12-18-yogesh-website-filters.md) confirmed all three counts.
 
 [Yogesh's earlier retest](./2026-12-18-yogesh-catalogue-retest.md) passed 06b and the Wedding filter. See the [original report](./2026-12-18-yogesh-catalogue-06.md) for the first run.
 

@@ -2,7 +2,11 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
-## 2026-12-18 - Occasion and package filters
+## 2026-12-18 - Package walkthrough on the development site
+
+[Check 06d](team/2026-12-18-yogesh-package-walkthrough.md) passed in Chrome. Standard, Premium and Any returned 6, 5 and 11 websites. Continue 07a by selecting Compare on Marigold Veranda and Moonlit Regatta and opening Compare designs. Yogesh deferred [registration and login](team/2026-12-18-yogesh-login-service.md).
+
+## 2026-12-18 - Occasion and package filters (earlier run)
 
 [The occasion filters passed](team/2026-12-18-yogesh-website-filters.md). Separate Chrome checks matched all website names to their packages at two widths. Resume 06d under Websites by opening Filters and selecting Standard under Package.
 
