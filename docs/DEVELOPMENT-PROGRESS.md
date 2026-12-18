@@ -2,9 +2,13 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
+## 2026-12-18 - Comparison passed
+
+Chrome passed check 07 at desktop and phone widths. The next walkthrough is simulated checkout for two fictional buyers. Registration and login testing remain skipped. See the [browser checks](team/2026-12-18-yogesh-comparison.md).
+
 ## 2026-12-18 - Package walkthrough on the development site
 
-[Check 06d](team/2026-12-18-yogesh-package-walkthrough.md) passed in Chrome. Standard, Premium and Any returned 6, 5 and 11 websites. Continue 07a by selecting Compare on Marigold Veranda and Moonlit Regatta and opening Compare designs. Yogesh deferred [registration and login](team/2026-12-18-yogesh-login-service.md).
+[Check 06d](team/2026-12-18-yogesh-package-walkthrough.md) passed in Chrome. Standard, Premium and Any returned 6, 5 and 11 websites. The [comparison follow-up](team/2026-12-18-yogesh-comparison.md) covers check 07. Yogesh deferred [registration and login](team/2026-12-18-yogesh-login-service.md).
 
 ## 2026-12-18 - Occasion and package filters (earlier run)
 

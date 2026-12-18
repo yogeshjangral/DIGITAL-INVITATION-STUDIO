@@ -1,6 +1,8 @@
 # Founder handoff
 
-[Yogesh's latest browser checks](./2026-12-18-yogesh-package-walkthrough.md) covered the package filters. Continue 07a by selecting Compare on Marigold Veranda and Moonlit Regatta and opening Compare designs.
+[Comparison results](2026-12-18-yogesh-comparison.md). Chrome passed check 07 at desktop and phone widths. The next walkthrough is simulated checkout for two fictional buyers. Registration and login testing remain skipped.
+
+[Yogesh's latest browser checks](./2026-12-18-yogesh-package-walkthrough.md) covered the package filters. The [comparison follow-up](2026-12-18-yogesh-comparison.md) covers check 07.
 
 [The login service handoff](./2026-12-18-yogesh-login-service.md) covers the earlier interruption. [Occasion checks](./2026-12-18-yogesh-website-filters.md) confirmed all three counts.
 
