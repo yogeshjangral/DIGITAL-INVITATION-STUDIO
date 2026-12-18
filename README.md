@@ -34,13 +34,17 @@ An Angular 21 invitation editor with illustrated and Three.js openings, personal
 
 The default command keeps SQLite. To try the current app with an empty, temporary PostgreSQL database, run `npm.cmd run start:postgres` and open [port 4201](http://127.0.0.1:4201/). Records disappear at shutdown. Read [requirements and recovery checks](docs/MILESTONE-03.md).
 
-Use Node 22.14 or compatible Node 22/24 with built-in SQLite. Install once with `npm.cmd ci` and start with `npm.cmd start`. Open [the local studio](http://127.0.0.1:4200/). Use the same hostname throughout your session.
+Use Node 22.14 or compatible Node 22/24 with built-in SQLite. Install once with `npm.cmd ci` and start with `npm.cmd start`. Open [the local studio](http://localhost:4200/). Use the same hostname throughout your session.
 
 The start script launches Angular on port 4200 and the API on loopback port 4317. Angular proxies `/api/**` to the service. Running `ng serve` alone omits the API. A Node experimental SQLite warning is expected on Node 22.14.
 
 ## Local accounts
 
 Use fictional accounts on a trusted computer. Open [Register](http://localhost:4200/register), [Login](http://localhost:4200/login) or [Reset password](http://localhost:4200/recover). Request a local code, copy the displayed command into a second terminal in this project and enter the eight digits it prints. Keep that terminal private. No email is sent. Anyone with access to the local simulator can obtain a code for any address, so this setup cannot establish real mailbox ownership.
+
+On port 4200, keep the development API running. If Angular is already open and the API on 4317 is down, run `npm.cmd start -- --api-only` in the project folder. Refresh the login tab, request a fresh code and copy the new command. The API and the terminal reading the command must use the same `STUDIO_AUTH_DIR` setting. The default is unset in both.
+
+For `npm.cmd run beta:local`, use the address printed by the beta and paste the command into that same running beta terminal. Each beta session has separate accounts and codes.
 
 Use the same hostname throughout. Previous sessions require a new login. Expand **Active sessions** in the dashboard to end other sessions. See [local account limits](docs/SECURITY-AND-PRIVACY.md#local-account-preview).
 

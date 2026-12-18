@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "ng": "ng",
-    "start": "node server/dev.mjs",
+    "start": "node --experimental-strip-types server/dev.mjs",
     "check:assets": "node tools/check-assets.cjs",
     "check:licenses": "node tools/check-licenses.cjs",
     "check:commercial": "node tools/check-commercial.cjs",
