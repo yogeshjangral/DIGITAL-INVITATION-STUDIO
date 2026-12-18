@@ -21,7 +21,7 @@ The test backs up SQLite, checks integrity and foreign keys, clears sessions in 
 
 ## Partner walkthrough still to run
 
-Raghav reported passing 01 dashboard, 02 active sessions, 03 empty notifications and refresh, 04 referral code creation and persistence, and 05 favorites. Multi-account referrals and notifications after purchase remain open. Yogesh continues at 06. A fresh run starts empty.
+Raghav reported passing 01 dashboard, 02 active sessions, 03 empty notifications and refresh, 04 referral code creation and persistence, and 05 favorites. Multi-account referrals and notifications after purchase remain open. Yogesh confirmed the first search in 06. [Resume at 06b](team/2026-12-18-yogesh-catalogue-06.md) to verify the empty result for `xyz123`. A fresh run starts empty.
 
 1. Run `npm.cmd run beta:local` in a checkout containing the updated beta tools. Open the printed loopback URL on that computer. Register a fictional account. Click **Copy command** and paste the command directly into the running beta terminal. Press Enter and use the eight digits privately. For a separate PowerShell terminal, first run the printed authentication directory assignment there. Repeat with a fresh code for login.
    - **06 Catalogue.** Open /templates without Favorites selected. Search for Marigold Veranda, then xyz123. Expect a match followed by an empty result. Clear search, switch between wedding and birthday and reset to All. Under Websites, try Filters → Package. Expect six Standard, five Premium and eleven for Any. Check that Standard wedding results include Marigold Veranda.

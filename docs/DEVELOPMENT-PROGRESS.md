@@ -2,6 +2,10 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
+## 2026-12-18 - Yogesh started catalogue check 06
+
+Yogesh confirmed the single Marigold Veranda result. He reported an unexpected result for `xyz123`. Chrome returned zero designs in three local views. [Check 06b](team/2026-12-18-yogesh-catalogue-06.md) remains open pending the exact symptom and manual retest.
+
 ## 2026-12-18 - milestone 20 internal rehearsal passed
 
 The [local beta and recovery checks](MILESTONE-20.md) passed. Raghav reported checks 01–05 complete. Yogesh owns manual testing from 06. The beta terminal now accepts copied verification commands. Hosted staging, invited testing and commercial clearance remain open. See the [handoff](team/2026-12-18-Raghav-beta-handoff.md).

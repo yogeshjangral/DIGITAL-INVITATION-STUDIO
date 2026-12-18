@@ -1,5 +1,7 @@
 # Founder handoff
 
+[Yogesh's catalogue check](./2026-12-18-yogesh-catalogue-06.md) records 06a and the open report on 06b.
+
 [Yogesh's testing handoff](2026-12-18-Raghav-beta-handoff.md) resumes at catalogue search and filters.
 
 [Milestone 20](2026-12-18-Raghav-20.md) records the internal beta rehearsal and pending partner checks.
