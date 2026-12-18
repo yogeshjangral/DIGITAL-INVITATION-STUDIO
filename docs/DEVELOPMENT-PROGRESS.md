@@ -4,7 +4,7 @@
 
 ## 2026-12-18 - Comparison passed
 
-Chrome passed check 07 at desktop and phone widths. The next walkthrough is simulated checkout for two fictional buyers. Registration and login testing remain skipped. See the [browser checks](team/2026-12-18-yogesh-comparison.md).
+Chrome passed check 07 at desktop and phone widths. [Two-buyer checkout](team/2026-12-18-yogesh-checkout.md). Check 08 passed in Chrome. Yogesh continues with signed-out guest access, draft privacy and RSVP isolation. Registration and login testing remain skipped. See the [browser checks](team/2026-12-18-yogesh-comparison.md).
 
 ## 2026-12-18 - Package walkthrough on the development site
 
