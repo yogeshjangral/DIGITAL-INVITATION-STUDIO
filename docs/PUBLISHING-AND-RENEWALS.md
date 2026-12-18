@@ -1,5 +1,15 @@
 # Publishing, hosting and renewals
 
+## Local publishing review
+
+Open Publishing and version history from the dashboard or editor after saving. Replace sample details before publication. The preview does not send real replies. Review the guest address and content, then confirm rights. Leave the date empty for immediate publication. Otherwise choose a future device-local or UTC time and check the displayed offset. For a repeated daylight-saving hour choose UTC to specify the exact instant. The API optionally limits scheduling distance through STUDIO_SCHEDULE_DAYS, a positive day count. No commercial window has been set.
+
+One confirmed copy can be scheduled per invitation. Later edits affect only the private draft. Select the scheduled copy to move its time or publish it early. Confirming a different release replaces the schedule. Cancelling a schedule does not withdraw the live version. Unpublishing, moderation and invitation deletion cancel pending publication. Removing a block never publishes automatically.
+
+Keep the local API running. It checks on startup and every five seconds. Overdue copies can go live on restart. Guest and owner reads also check for due work. Refresh the dashboard to see changes. Each due release runs separately. A temporary activation failure preserves the previous guest page and records a retry after 5 seconds. The interval doubles up to 5 minutes. If the store itself is unavailable, the next clock check retries when possible. Publishing shows the saved attempt count and next eligible time. Replacing or cancelling a schedule clears its retry state. A failed validation pauses that copy for review. Correct the draft and explicitly replace the schedule. No external notifications are sent.
+
+Choose a release to preview it and compare changed fields against the draft. Republish an older release with fresh consent to restore the guest experience without replacing the draft or replies. Select the latest release and discard private changes to reset the draft. The guest address stays the same. Changes to primary names, date, occasion or design are restricted after publication. For names, date or occasion, save privately, open Publishing and give a reason and comparison permission. You can withdraw a pending request. After two independent reviews, reload Publishing and confirm the approved draft. Changing the draft, prior release or moderation state can require fresh review. Design replacement stays blocked. Retention limits, paid hosting clocks, teaser scheduling and production delivery remain pending.
+
 Keep preparation, scheduling, public visibility, editing eligibility and hosting validity separate. A pause, teaser or renewal must never silently reset all five.
 
 ## Lifecycle

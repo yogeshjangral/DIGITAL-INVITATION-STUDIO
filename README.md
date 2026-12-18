@@ -1,14 +1,48 @@
 # Digital Invitation Studio
 
-**Commercial release blocked pending rights review.** See the [rights guide](rights/README.md) and [unsigned license form](LICENSE.md). The project name and all 12 template names await clearance.
+Run `npm.cmd run test:beta` for the [Milestone 20 local rehearsal](docs/MILESTONE-20.md). Use `npm.cmd run beta:local` for a disposable, fictional review session.
+
+[Milestone 19 release review](docs/MILESTONE-19.md) covers the local checks and open blockers. Use the review build privately. Commercial clearance and deployment approval remain pending.
+
+For [milestone 18](docs/team/2026-12-18-Raghav-18.md), run `npm.cmd start` and open the [hosted collection](http://localhost:4200/templates?format=website). The [design inventory](docs/TEMPLATE-SYSTEM.md#milestone-18-collection) links each new demo and editor. Use fictional details for private review.
+
+For [milestone 17](docs/team/2026-12-18-Raghav-17.md), run `npm.cmd start` and sign in with fictional local accounts. Open the [customer dashboard](http://localhost:4200/dashboard) for invitation analytics and the [referral simulation](docs/CUSTOMER-WORKFLOW.md#analytics-and-referrals). Page counting starts off and rewards have no monetary value.
+
+For [milestone 16](docs/team/2026-12-18-Raghav-16.md), run `npm.cmd start` with fictional data. Schedule a private test invitation, then check Notifications in the [dashboard](http://localhost:4200/dashboard). Keep the API running for on-time release. Overdue work resumes at startup. [Review retry behavior](docs/PUBLISHING-AND-RENEWALS.md#local-publishing-review) before restarting a store with pending schedules.
+
+For [milestone 15](docs/team/2026-12-18-Raghav-15.md), run `npm.cmd start` and sign in with a fictional local account. Submit a [custom brief](http://localhost:4200/contact?custom=yes). Review the proposal under Design requests and messages in the [dashboard](http://localhost:4200/dashboard). Use separate administrator accounts in [Admin](http://localhost:4200/admin) for the [milestone 14 controls](docs/team/2026-12-18-Raghav-14.md) and refund review. All payments and releases in this workflow are simulated.
+
+For [milestone 13](docs/team/2026-12-18-Raghav-13.md), run `npm.cmd start` with the updated API. Open the [customer dashboard](http://localhost:4200/dashboard) and expand Hosting and support on a simulated order. Use a fictional account. Changes stay local.
+
+For [milestone 12](docs/team/2026-12-18-Raghav-12.md), run `npm.cmd start`, sign into a fictional local account, then choose Guest list and RSVP on a saved invitation in the [dashboard](http://localhost:4200/dashboard). Use [Moonlit Regatta](http://localhost:4200/checkout/moonlit-regatta) for spreadsheet imports and photo moderation.
+
+For [milestone 11](docs/team/2026-12-18-Raghav-11.md), run `npm.cmd start`, use a fictional account and open Publishing and version history on a saved invitation in the [dashboard](http://localhost:4200/dashboard). Keep the local API running for scheduled publication.
+
+For [milestone 10](docs/team/2026-12-18-Raghav-10.md), run `npm.cmd start` with the updated local API. Try [Standard](http://localhost:4200/checkout/marigold-veranda) or [Premium](http://localhost:4200/checkout/moonlit-regatta) checkout with fictional details. No charges or hosting activation.
+
+For [milestone 09](docs/team/2026-12-18-Raghav-09.md), run `npm.cmd start` with the updated API. Save a fictional invitation in the [editor](http://localhost:4200/editor/marigold-veranda), then reopen it from the [dashboard](http://localhost:4200/dashboard) to try private autosave.
+
+Run `npm.cmd start` for the [milestone 08 marketplace](http://localhost:4200/templates). Compare two or three designs, open a live demo and return to the collection. See the [local handoff](docs/team/2026-12-18-Raghav-08.md) for storage and review limits.
+
+**Commercial release blocked pending rights review.** See the [rights guide](rights/README.md) and [unsigned license form](LICENSE.md). The project name and all 23 template names await clearance.
+
+For [milestone 07](docs/team/2026-12-18-Raghav-07.md), run `npm.cmd start` and compare [Marigold Veranda](http://localhost:4200/preview/marigold-veranda) with [Moonlit Regatta](http://localhost:4200/preview/moonlit-regatta). Open each seal and try a simulated reply. Use fictional details and only cleared test media in the local editor.
 
 An Angular 21 invitation editor with illustrated and Three.js openings, personalized guest pages and a local Node/SQLite service.
 
 ## Run locally
 
+The default command keeps SQLite. To try the current app with an empty, temporary PostgreSQL database, run `npm.cmd run start:postgres` and open [port 4201](http://127.0.0.1:4201/). Records disappear at shutdown. Read [requirements and recovery checks](docs/MILESTONE-03.md).
+
 Use Node 22.14 or compatible Node 22/24 with built-in SQLite. Install once with `npm.cmd ci` and start with `npm.cmd start`. Open [the local studio](http://127.0.0.1:4200/). Use the same hostname throughout your session.
 
 The start script launches Angular on port 4200 and the API on loopback port 4317. Angular proxies `/api/**` to the service. Running `ng serve` alone omits the API. A Node experimental SQLite warning is expected on Node 22.14.
+
+## Local accounts
+
+Use fictional accounts on a trusted computer. Open [Register](http://localhost:4200/register), [Login](http://localhost:4200/login) or [Reset password](http://localhost:4200/recover). Request a local code, copy the displayed command into a second terminal in this project and enter the eight digits it prints. Keep that terminal private. No email is sent. Anyone with access to the local simulator can obtain a code for any address, so this setup cannot establish real mailbox ownership.
+
+Use the same hostname throughout. Previous sessions require a new login. Expand **Active sessions** in the dashboard to end other sessions. See [local account limits](docs/SECURITY-AND-PRIVACY.md#local-account-preview).
 
 ## Create and share
 
@@ -20,6 +54,8 @@ The start script launches Angular on port 4200 and the API on loopback port 4317
 6. Open the guest link in another browser window on this computer. Reply to the invitation, then refresh the dashboard replies to see attendance, plus-ones and notes. CSV export is available after the first response. Multiple submissions are separate responses.
 7. Updating a live invitation requires fresh confirmation and preserves its URL and replies. Unpublish disables the link. Deleting an invitation also deletes its replies.
 
+Try the [version-one demo](http://localhost:4200/preview/royal-wedding?version=1). Saving pins the design and version. Start a new invitation to switch designs. On a live invitation, **Save private changes** keeps the guest page unchanged until **Update live invitation** is confirmed. Use a separate `STUDIO_DATA` directory for older checkouts. Older SQLite servers can expose working edits. See [snapshot compatibility](docs/DATABASE-PLAN.md#local-snapshot-compatibility).
+
 ## Studio inbox
 
 Signed-in customers can submit a custom brief on the Contact page and exchange messages through their dashboard. Guest requests go to the studio inbox with the supplied email address. Newsletter submissions are stored locally.
@@ -30,13 +66,13 @@ To grant studio access, first register an account, then run the following in a s
 npm.cmd run make-admin -- you@example.com
 ```
 
-Reload [the admin dashboard](http://127.0.0.1:4200/admin). Administrators can reply, update request status and see newsletter addresses. No account is granted this role automatically.
+This SQLite command requires a private terminal. On first enrollment, enter the one-time setup key into an authenticator app using SHA-1, six digits and 30 seconds. Never share the key. Existing administrators without a key need the same enrollment command. Log in again using both codes and open [the admin dashboard](http://localhost:4200/admin). For optional customer enrollment use `node server/database.mjs enable-totp you@example.com` instead. Neither command is needed for ordinary customer testing.
 
 ## Local scope
 
 - Invitations, account records, messages, replies, images and subscription addresses are stored in `%LOCALAPPDATA%\InvitationStudio\studio.sqlite` on Windows. Set `STUDIO_DATA` to use another database directory. Browser login lasts up to seven days.
 - This setup serves one computer. Links using localhost or 127.0.0.1 cannot reach other devices. A public deployment needs a web host with HTTPS, SPA fallback for deep links, and the API behind the same origin with persistent storage. Static deployment alone cannot serve invitations. The dashboard hides WhatsApp sharing for loopback URLs.
-- Local plans have no charges. There is no billing, outbound email, account recovery or external designer service. A studio operator handles custom requests. Reviews are examples.
+- Local plans have no charges. Password recovery uses simulated delivery. There is no billing, outbound email or external designer service. A studio operator handles custom requests.
 - The renderer loads on demand. Illustrated scenes use Canvas 2D. The sapphire waltz and cake require WebGL. Guest pages offer a static invitation with direct access to the details for reduced motion or when playback is unavailable. Video creation exports a 720 × 1280 MP4 at 24 fps with WebCodecs H.264 support. Other compatible browsers use MediaRecorder for real-time MP4 or WebM capture. Only the animation is recorded. Player controls and guest replies are excluded.
 
 ## Copyright alerts

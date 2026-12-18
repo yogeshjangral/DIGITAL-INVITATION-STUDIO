@@ -1,3 +1,4 @@
+import { restoreCard } from '../../core/invitations';
 import type { Invitation } from '../../core/invitations';
 import { seal } from './ornament';
 import { renderCard } from './files';
@@ -305,6 +306,7 @@ function dateMedallion(ctx: Context, date: Date, t: number, moon: boolean) {
 
 // One time-based renderer for playback, scrubbing and encoding. Controls stay outside the canvas.
 export async function makeFilm(surface: HTMLCanvasElement, card: Invitation) {
+  card = restoreCard(card);
   let date = new Date(card.date+'T'+card.time);
   if (!Number.isFinite(date.valueOf())) throw Error('Enter an event date and time.');
   await Promise.all([script(96),serif(31),book(35),'500 17px Inter'].map(font=>document.fonts.load(font)));
@@ -329,6 +331,7 @@ export async function makeFilm(surface: HTMLCanvasElement, card: Invitation) {
   return {
     // Reuse the WebGL stage while the host edits only the lettering and stationery.
     async update(next: Invitation) {
+      next = restoreCard(next);
       const nextStill = await renderCard(next);
       if (card.date !== next.date) {
         date = new Date(next.date+'T'+next.time);

@@ -1,6 +1,8 @@
 # Acceptance and testing strategy
 
-Planned tests only. Record environment, version, expected and actual results, evidence, failures and retest outcome in [progress](DEVELOPMENT-PROGRESS.md). Use fictional customers and owned or cleared media.
+[Milestone 20](MILESTONE-20.md) exercises the built app and a temporary API with two fictional buyers. Repeat with `npm.cmd run test:beta`. The manual checklist remains open for full browser and partner acceptance.
+
+The [milestone 19 report](MILESTONE-19.md) records completed local checks. The broader scenarios below still require end-to-end signoff. Record environment, version, expected and actual results, evidence, failures and retest outcome in [progress](DEVELOPMENT-PROGRESS.md). Use fictional customers and owned or cleared media.
 
 ## Essential end-to-end scenarios
 

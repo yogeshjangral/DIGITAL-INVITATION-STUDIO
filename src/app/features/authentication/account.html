@@ -1,0 +1,74 @@
+<section class="studio-page narrow">
+  <div class="studio-form panel">
+    <app-sun-gate />
+    <h1>{{ mode()==='register' ? 'Register' : mode()==='recover' ? 'Reset password' : 'Login' }}</h1>
+    @if (studio.user(); as user) {
+      <p>Signed in as {{ user.name }}.</p>
+      <a routerLink="/dashboard">My invitations</a>
+      @if (studio.pending; as card) {
+        <a [routerLink]="['/editor',card.template]">Return to unsaved draft</a>
+      }
+    } @else if (complete()) {
+      <p role="status">Password changed. All sessions have ended. Log in with your new password.</p>
+      <a routerLink="/login" queryParamsHandling="preserve">Return to login</a>
+    } @else {
+      <form (ngSubmit)="submit()" ngNativeValidate>
+        @if (!challenge()) {
+          <p>{{ mode()==='register' ? 'Create an account to save invitations and manage replies.' :
+            mode()==='recover' ? 'Enter the email you registered with to begin recovery.' :
+            'Sign in to pick up where you left off.' }}</p>
+          <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required [(ngModel)]="email" [readOnly]="busy()"></label>
+          <p class="note">Local preview only. Verification codes are simulated on this computer. No email will be sent.</p>
+        } @else {
+          <p role="status">Local verification for {{ email.slice(0,1) }}…{{ email.slice(email.lastIndexOf('@')) }}. The code expires in 10 minutes.</p>
+          <div class="note">
+            Run this command in a separate project terminal to read the simulated code.
+            <code>{{ 'node server/local-code.mjs ' + challenge() }}</code>
+            <button type="button" (click)="copyCommand()">{{ copied() ? 'Command copied' : 'Copy command' }}</button>
+          </div>
+          <label>Verification code
+            <input name="code" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8"
+              autocomplete="one-time-code" required [(ngModel)]="code" placeholder="8 digits">
+          </label>
+          <div class="row">
+            <button type="button" [disabled]="busy() || seconds()>0" (click)="send()">
+              {{ seconds() ? 'New code in ' + seconds() + 's' : 'Request new code' }}
+            </button>
+            <button type="button" [disabled]="busy()" (click)="restart()">Change email</button>
+          </div>
+          @if (mode()==='register') {
+            <label>Your name<input type="text" name="name" autocomplete="name" maxlength="100" required [(ngModel)]="name"></label>
+          }
+          <label>{{ mode()==='recover' ? 'New password' : 'Password' }}
+            <input [type]="visible() ? 'text' : 'password'" name="password" required minlength="8" maxlength="128"
+              [autocomplete]="mode()==='login' ? 'current-password' : 'new-password'" [(ngModel)]="password">
+          </label>
+          <div class="row">
+            <span>8 to 128 characters</span>
+            <button type="button" (click)="visible.set(!visible())">{{ visible() ? 'Hide' : 'Show' }} password</button>
+          </div>
+          @if (mode()!=='register') {
+            <label>Authenticator code
+              <input name="authenticator" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+                autocomplete="off" [(ngModel)]="authenticator" aria-describedby="factor">
+            </label>
+            <p id="factor">Required for administrators and customers with an authenticator. Otherwise leave blank.</p>
+          }
+        }
+        <button class="primary" type="submit" [disabled]="busy()">
+          {{ busy() ? 'Please wait…' : !challenge() ? 'Request local code' :
+             mode()==='register' ? 'Create account' : mode()==='recover' ? 'Change password' : 'Login' }}
+        </button>
+      </form>
+      <div class="row">
+        @if (mode()==='login') {
+          <a routerLink="/register" queryParamsHandling="preserve">Create an account</a>
+          <a routerLink="/recover" queryParamsHandling="preserve">Forgot password?</a>
+        } @else {
+          <a routerLink="/login" queryParamsHandling="preserve">Return to login</a>
+        }
+      </div>
+    }
+    <div role="alert">{{ error() }}</div>
+  </div>
+</section>

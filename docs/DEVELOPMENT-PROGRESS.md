@@ -2,7 +2,83 @@
 
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
 
-## 2026-12-18 — milestone 01 ready for owner review
+## 2026-12-18 - milestone 20 internal rehearsal passed
+
+The [local beta and recovery checks](MILESTONE-20.md) passed. Raghav reported checks 01–05 complete. Yogesh owns manual testing from 06. The beta terminal now accepts copied verification commands. Hosted staging, invited testing and commercial clearance remain open. See the [handoff](team/2026-12-18-Raghav-beta-handoff.md).
+
+## 2026-12-18 - milestone 19 local checks passed, commercial release blocked
+
+Read the [release findings](MILESTONE-19.md) and [handoff](team/2026-12-18-Raghav-19.md). Raghav reviews the privacy, keyboard and loading fixes before milestone 20. Rights evidence, target hosting and wider accessibility checks remain open.
+
+## 2026-12-18 - milestone 18 (historical)
+
+[Nine new hosted prototypes](team/2026-12-18-Raghav-18.md) bring the inventory to eleven websites and twelve older samples. Raghav reviews the proposed mix, art and copy before milestone 19. Every design remains private pending clearance. The inventory is provisional and establishes no launch commitment.
+
+## 2026-12-18 - milestone 17 (historical)
+
+[Dashboard additions](team/2026-12-18-Raghav-17.md) cover optional page counts, reply totals, simulated referrals, countdowns, draft review, media size and catalogue suggestions. Raghav reviews before milestone 18. Reward activation, commercial clearance and external release remain pending.
+
+## 2026-12-18 - milestone 16 (historical)
+
+[Local automation](team/2026-12-18-Raghav-16.md) adds persistent publication retries, private dashboard notifications and expired session cleanup. Raghav reviews this checkpoint before milestone 17. External delivery, production retention rules and commercial clearance remain open.
+
+## 2026-12-18 - milestone 15 (historical)
+
+[Exclusive commissions](team/2026-12-18-Raghav-15.md) now support proposals, simulated 50% installments, revision history, acceptance, assisted release rehearsal and independently reviewed refunds. Raghav reviews the private simulation before milestone 16. Pricing, real payments, production publication and commercial clearance remain open.
+
+## 2026-12-18 - milestone 14 (historical)
+
+Recovered milestones 04 through 13 from a pre-merge snapshot and connected the [admin dashboard](team/2026-12-18-Raghav-14.md). Review with fictional data and two separate administrators. Raghav reviews this checkpoint before milestone 15. Commercial clearance and external deployment remain pending.
+
+## 2026-12-18 - milestone 13 (historical)
+
+Try the [customer dashboard](team/2026-12-18-Raghav-13.md). Raghav reviews celebration grouping, hosting simulations and support requests before milestone 14. Charges, time limits, package conversions, production release and asset clearance remain pending.
+
+## 2026-12-18 - milestone 12 (historical)
+
+Try [Guest list and RSVP](team/2026-12-18-Raghav-12.md) from the dashboard. Raghav reviews link access, deadlines, import limits and photo moderation before milestone 13. Premium includes import and guest photos in this prototype. Commercial rights and production privacy controls remain pending.
+
+## 2026-12-18 - milestone 11 (historical)
+
+Try [publishing and version history](team/2026-12-18-Raghav-11.md) from the dashboard. Raghav reviews scheduling, cancellation and rollback before milestone 12. Local API only. Production hosting, retention, administrative corrections and commercial clearance remain pending.
+
+## 2026-12-18 - milestone 10 (historical)
+
+Try [simulated checkout](team/2026-12-18-Raghav-10.md) from either website demo. Raghav reviews the two hosting choices, proposed terms and order flow before milestone 11. No pricing, payment provider, real hosting or release authorized. Rights clearance remains pending.
+
+## 2026-12-18 - milestone 09 (historical)
+
+Try [private autosave and media recovery](team/2026-12-18-Raghav-09.md). Raghav reviews the first-save policy and conflict options before milestone 10. Production storage, cleanup and commercial rights remain open.
+
+## 2026-12-18 - milestone 08 (historical)
+
+Try [marketplace discovery](http://localhost:4200/templates), comparison, demo navigation and [favorites](http://localhost:4200/templates?list=favorites). The [founder handoff](team/2026-12-18-Raghav-08.md) covers verification and remaining decisions. Raghav reviews this checkpoint before milestone 09. Commercial release remains blocked.
+
+## 2026-12-18 — milestone 07 (historical)
+
+Compare the [two hosted website prototypes](http://localhost:4200/templates?format=website). The editor and API enforce package options. See the [handoff](team/2026-12-18-Raghav-07.md) for browser checks, limits and outstanding permissions. Raghav reviews both designs and proposed limits before milestone 08. Commercial release remains blocked.
+
+## 2026-12-18 — milestone 06 (historical)
+
+Try the [version-one demo](http://localhost:4200/preview/royal-wedding?version=1) and [editor](http://localhost:4200/editor/royal-wedding?version=1). The [template engine](TEMPLATE-SYSTEM.md) pins the 12 existing review designs. Private edits and confirmed guest content are separate on SQLite and temporary PostgreSQL. Read [snapshot compatibility](DATABASE-PLAN.md#local-snapshot-compatibility) and the [founder handoff](team/2026-12-18-Raghav-06.md). Await owner review before milestone 07.
+
+## 2026-12-18 — milestone 05 local account review (historical)
+
+Open [registration](http://localhost:4200/register) or [recovery](http://localhost:4200/recover). Use fictional data and [local simulated codes](SECURITY-AND-PRIVACY.md#local-account-preview). See the [founder handoff](team/2026-12-18-Raghav-05.md). Await review before milestone 06. No external identity service, production deployment or spending.
+
+## 2026-12-18 — milestone 04 ready for local review (historical)
+
+The owner asked to resume homepage and navigation work. Open the [Angular homepage](http://localhost:4200/) with the local server running. Compare it with the [approved proof](review/royal-system.html). The [founder handoff](team/2026-12-18-Raghav-04.md) records scope, checks, source hashes and outstanding rights. Await owner review before milestone 05.
+
+## 2026-12-18 — milestone 03 ready for review (historical)
+
+The owner approved the [brand proof](MILESTONE-02.md) and requested continuation. [Milestone 03](MILESTONE-03.md) adds opt-in temporary PostgreSQL, API parity tests, backup import rehearsal and verified recovery. SQLite remains the persistent default. No live cutover, paid services or release. See [founder notes](team/2026-12-18-Raghav-03.md). The owner handles GitHub personally. Await approval for milestone 04, homepage and navigation.
+
+## 2026-12-18 — milestone 02 awaiting visual review (historical)
+
+The owner asked to continue after milestone 01. Open the [Royal Indian proof](review/royal-system.html) and [review record](MILESTONE-02.md). Local Codex reviewed the selected direction. Check the proposed emblem, palette, type and controls with the owner. Keep the proof private and wait for explicit milestone 03 approval. See the [founder update](team/2026-12-18-Raghav-02.md).
+
+## 2026-12-18 — milestone 01 ready for owner review (historical)
 
 After choosing Option A the owner asked to continue. [Baseline audit and recovery](MILESTONE-01.md) covers backup, dependency review, restructuring boundaries and migration planning. The review build and 42 tests passed. No application files changed. Commercial rights review remains open. Await milestone 02 approval.
 

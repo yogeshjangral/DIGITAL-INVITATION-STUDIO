@@ -1,0 +1,95 @@
+<section class="studio-page">
+  <a routerLink="/dashboard" class="studio-link">My studio</a>
+  <h1>Guest list and RSVP</h1>
+  <div class="feedback">
+    <span role="status">{{ busy() ? 'Updating...' : status() }}</span>
+    <span role="alert">{{ error() }}</span>
+    <button class="studio-link" [disabled]="busy()" (click)="load()">Refresh</button>
+  </div>
+  @if (data(); as event) {
+    <p class="eyebrow">{{ event.names }} &middot; {{ event.date }}</p>
+    <p>{{ !event.published ? 'Private invitation' : !event.rsvp ? 'RSVP disabled in the live invitation' : 'Published' }}
+      @if (event.rules.deadline) { &middot; {{ closed(event.rules.deadline) ? 'RSVP closed' : 'Reply by' }} {{ event.rules.deadline | date:'medium' }} ({{ zone }}) }
+      @if (event.rules.restricted) { &middot; Personal links only }
+    </p>
+    <dl>
+      <div><dt>Expected</dt><dd>{{ counts().total }}</dd></div>
+      <div><dt>Accepted</dt><dd>{{ counts().yes }}</dd></div>
+      <div><dt>Plus-ones</dt><dd>{{ counts().extra }}</dd></div>
+      <div><dt>Declined</dt><dd>{{ counts().no }}</dd></div>
+      <div><dt>Awaiting reply</dt><dd>{{ counts().pending }}</dd></div>
+    </dl>
+    <fieldset class="studio-form" [disabled]="busy()">
+      <details class="panel">
+        <summary>Guest access and deadline</summary>
+        <label>Reply by ({{ zone }})<input name="deadline" type="datetime-local" [(ngModel)]="deadline"></label>
+        <p>Clear the date to remove the deadline. A past time closes replies immediately. Hosts can still record corrections.</p>
+        <label><input type="checkbox" name="restricted" [(ngModel)]="restricted"> Require a personal link to view this invitation</label>
+        <p>Anyone with a personal link can use it. Each link accepts one reply. Restricting access disables the shared address.</p>
+        @if (event.premium) {
+          <label><input type="checkbox" name="photos" [(ngModel)]="photos"> Allow Premium photo submissions with RSVP</label>
+          <p>Only approved photos appear. Turning this off hides them. Up to 30 photos per invitation in local review.</p>
+        }
+        <button appPrimaryButton (click)="saveSettings()">Save guest settings</button>
+      </details>
+      <details class="panel">
+        <summary>Add guests{{ event.premium ? ' or import a list' : '' }}</summary>
+        <label><input type="checkbox" name="permission" [(ngModel)]="permission"> I have permission to use these names for this invitation.</label>
+        <label>Guest or household name<input name="person" maxlength="100" [(ngModel)]="name"></label>
+        <button appSecondaryButton [disabled]="!permission || !name.trim()" (click)="change('add',{name,permission})">Add guest</button>
+        @if (event.premium) {
+          <label>Import CSV or Excel (.xlsx)<input type="file" accept=".csv,.xlsx" #sheet (change)="read(sheet)"></label>
+          <p>Use Name in A1 on the first sheet and plain text names below. Only column A is imported. Up to 500 names and 1 MB per file.</p>
+          @if (imports().length) {
+            <h2>Review {{ imports().length }} names</h2>
+            <ol>@for (person of imports(); track $index) { <li>{{ person }}</li> }</ol>
+            <button appPrimaryButton [disabled]="!permission" (click)="change('import',{names:imports(),permission})">Import names</button>
+            <button class="studio-link" (click)="imports.set([])">Cancel import</button>
+          }
+        }
+      </details>
+      <div class="filters">
+        <label>Search names<input name="search" type="search" [ngModel]="search()" (ngModelChange)="search.set($event)"></label>
+        <label>Show<select [ngModel]="filter()" (ngModelChange)="filter.set($event)">
+          <option>All</option><option>Attending</option><option>Declined</option><option>Pending</option>
+          <option value="Review photos">Review photos ({{ counts().photos }})</option>
+        </select></label>
+        <button class="studio-link" [disabled]="!visible().length" (click)="download()">Export visible CSV</button>
+      </div>
+      <p>Shared-link replies appear separately. Send a personal link to match a guest automatically. Local links only work on this device.</p>
+      @for (person of visible(); track person.id) {
+        <details class="person">
+          <summary>{{ person.name }} &middot; {{ person.status }} {{ person.reply?.plusOne ? '+1' : '' }}
+            @if (person.reply?.image && !person.reply?.approved) { &middot; Photo awaiting review }
+          </summary>
+          @if (person.token; as token) {
+            <div class="actions">
+              <button class="studio-link" [disabled]="!event.published" (click)="copy(token)">Copy personal link</button>
+              <button class="studio-link" (click)="change('rotate',{guest:person.id},'Replace this guest link? The old one will stop working.')">Replace link</button>
+            </div>
+          } @else { <p>Shared-link response</p> }
+          @if (person.reply; as reply) {
+            <p>{{ reply.note }}</p>
+            @if (reply.image) {
+              <img [src]="reply.image" alt="Private guest submission for review" loading="lazy">
+              @if (reply.approved) { <p>Approved for this invitation</p> }
+              @else if (event.rules.photos) {
+                <button appSecondaryButton (click)="change('approve',{guest:person.id,permission:true},'Confirm you have permission to show this photo to everyone with invitation access.')">Approve photo</button>
+              }
+              <button class="studio-link" (click)="change('reject',{guest:person.id},'Permanently remove this photo from the invitation?')">Remove photo</button>
+            }
+          }
+          <div class="actions">
+            <button class="studio-link" (click)="change('correct',{guest:person.id,response:'yes'})">Attending</button>
+            @if (event.plusOne) { <button class="studio-link" (click)="change('correct',{guest:person.id,response:'plus'})">Attending +1</button> }
+            <button class="studio-link" (click)="change('correct',{guest:person.id,response:'no'})">Declined</button>
+            @if (person.reply && person.token) {
+              <button class="studio-link" (click)="change('reset',{guest:person.id},'Delete this reply and photo so the guest can reply again?')">Reset reply</button>
+            }
+            <button class="studio-link" (click)="change('remove',{guest:person.id},'Remove this guest, link, reply and any submitted photo?')">Remove record</button>
+          </div>
+        </details>
+      } @empty { <p>No guests in this view.</p> }
+    </fieldset>
+  }
+</section>

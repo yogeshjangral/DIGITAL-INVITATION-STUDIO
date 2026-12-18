@@ -41,6 +41,7 @@ import { IconComponent } from '../../../shared/ui/icon';
     .answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms ease; }
     .answer.expanded { grid-template-rows: 1fr; }
     .answer > div { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) { .answer, app-icon { transition:none } }
     p { padding: 0 2rem 1.5rem 0; }
   `,
 })
@@ -49,13 +50,13 @@ export class FaqSectionComponent {
   protected readonly questions = [
     { title: 'What is DIGITAL INVITATION STUDIO?', answer: 'Digital Invitation Studio lets you make digital invitations with an animated opening, event details and guest replies.' },
     { title: 'How do I create an invitation?', answer: 'Choose a template, try Preview and use Customize to open the editor.' },
-    { title: 'Can I customize my invitation?', answer: 'Yes. Choose the names, paper, opening, schedule and venue. You can also add a personal message, music and a photo.' },
-    { title: 'Can I preview before downloading?', answer: 'Your editor shows a live preview. Play the animated opening or scroll down to try the RSVP form.' },
-    { title: 'Which download formats are available?', answer: 'Download a PNG from your editor or dashboard. Guests can save an ICS calendar file and hosts can export replies as CSV.' },
+    { title: 'Do guests need an account?', answer: 'No. Guests can open a published invitation directly from the link you share.' },
+    { title: 'Can I try a design before I decide?', answer: 'Yes. Open a template preview or try the sample above. Changing the sample leaves your saved invitations untouched.' },
+    { title: 'Can I use one invitation for two celebrations?', answer: 'Each order covers one celebration. For a separate celebration, start a new invitation with its own guest link.' },
     { title: 'Can I share invitations through WhatsApp?', answer: 'Share a hosted invitation from My Studio. Local preview links work only on the computer running the studio.' },
     { title: 'Can I edit my invitation later?', answer: 'Log in to My Studio and select Edit. Publishing an update keeps your guest link and existing replies.' },
   ];
-  
+
   protected toggle(index: number): void {
     this.open.update(current => current === index ? null : index);
   }

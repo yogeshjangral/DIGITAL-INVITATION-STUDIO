@@ -1,0 +1,51 @@
+@let item = project();
+<header>
+  <small>EXCLUSIVE · LOCAL SIMULATION</small>
+  <h3>{{ status[item.stage] }}</h3>
+  @if (item.order) {
+    <p>Order {{ item.order }}</p>
+    <p>{{ item.paid }}% paid @if (item.refunded) { · {{ item.refunded }}% returned }</p>
+  }
+  <p>No money moves and no invitation goes live.</p>
+</header>
+<ol>
+  @for (entry of item.history; track entry.revision) {
+    <li>
+      <strong>{{ status[entry.action] }}</strong>
+      <time>{{ entry.created | date:'medium' }}</time>
+      @if (entry.note) {
+        <p class="copy" [class.proof]="entry.action==='preview'">{{ entry.note }}</p>
+      }
+    </li>
+  }
+</ol>
+@if (selected(); as action) {
+  @if (revision!==item.revision) {
+    <p role="alert">The conversation changed. Read the latest step before continuing.</p>
+    <button class="studio-link" (click)="choose(null)">Review changes</button>
+  } @else {
+    <form class="studio-form" (ngSubmit)="confirm(action)" ngNativeValidate>
+      <strong>{{ steps[action][0] }}</strong>
+      @if (needsNote(action)) {
+        <label>{{ steps[action][1] }}
+          <textarea name="details" required maxlength="3000" [(ngModel)]="note" [disabled]="busy()"></textarea>
+        </label>
+      } @else { <p>{{ steps[action][1] }}</p> }
+      <div class="studio-actions">
+        <button appPrimaryButton [disabled]="busy() || (needsNote(action) && !note.trim())">Confirm and continue</button>
+        <button appSecondaryButton type="button" [disabled]="busy()" (click)="choose(null)">Cancel</button>
+      </div>
+    </form>
+  }
+} @else {
+  <div class="studio-actions">
+    @for (action of item.actions; track action) {
+      <button appSecondaryButton (click)="choose(action)">{{ steps[action][0] }}</button>
+    } @empty {
+      @if (item.stage!=='release' && item.stage!=='reimburse') {
+        <p>Waiting for {{ item.stage==='endorse'?'another administrator':'the other party' }}. Refresh messages for updates.</p>
+      }
+    }
+  </div>
+}
+@if (error()) { <p role="alert">{{ error() }}</p> }

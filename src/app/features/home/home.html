@@ -1,11 +1,70 @@
-<app-hero-section />
-<app-category-section />
-<app-featured-templates id="featured" />
-<app-how-it-works id="how-it-works" />
-<app-why-choose-us />
-<app-invitation-showcase />
-<app-testimonials />
-<app-pricing-section id="pricing" />
+<section class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <span class="label">Digital invitations</span>
+      <h1>An invitation<br>with a sense<br><em>of occasion.</em></h1>
+      <p>Bring your guests together with a personal invitation website, from the first welcome to the last RSVP.</p>
+      <div class="actions">
+        <a class="cta" routerLink="/" fragment="personalize">Personalize a sample ↓</a>
+        <a routerLink="/templates">Explore templates →</a>
+      </div>
+    </div>
+    <app-palace />
+  </div>
+</section>
+
+<section class="wrap browse" aria-labelledby="browse">
+  <h2 id="browse">Browse by occasion</h2>
+  <div class="choices">
+    @for (item of occasions; track item.id) {
+      <a routerLink="/templates" [queryParams]="{category:item.id}">{{ item.name }}</a>
+    }
+  </div>
+</section>
+
+<app-hero-section id="featured" />
+<app-sample id="personalize" />
+
+<section class="wrap block" id="how-it-works">
+  <span class="label">How it works</span>
+  <h2>From a first look to a guest list</h2>
+  <ol class="columns">
+    <li><h3>Choose a design</h3><p>Open a demo to see the invitation as your guests will see it.</p></li>
+    <li><h3>Make it personal</h3><p>Add names, dates and directions. Check your invitation privately before you share it.</p></li>
+    <li><h3>Invite your guests</h3><p>Share one link and collect replies in My Studio. Update the details without sending a new link.</p></li>
+  </ol>
+</section>
+
+<section id="pricing">
+  <div class="wrap block">
+    <span class="label">Packages</span>
+    <h2>How much would you like to customize?</h2>
+    <p>Compare the planned packages. You can try designs now. Checkout is not open yet.</p>
+    <div class="columns">
+      <article>
+        <h3>Standard</h3>
+        <p>Keep the layout you see in the demo. Add your details, a personal seal, gallery, map and RSVP.</p>
+        <a routerLink="/preview/marigold-veranda">Try the Standard demo →</a>
+      </article>
+      <article>
+        <h3>Premium</h3>
+        <p>Start with a 3D introduction. Choose available colours and sections and add music you have permission to use.</p>
+        <a routerLink="/preview/moonlit-regatta">Try the Premium demo →</a>
+      </article>
+      <article id="exclusive">
+        <h3>Exclusive</h3>
+        <p>Commission a private invitation with the studio, from your first design brief through revisions and assisted publication.</p>
+        <a routerLink="/contact" [queryParams]="{custom:'yes'}">Discuss a custom design →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <app-faq-section />
-<app-cta-section />
+<div class="wrap questions">
+  <div class="actions">
+    <a class="cta" routerLink="/templates">Find your invitation</a>
+    <a routerLink="/contact">Ask the studio →</a>
+  </div>
+</div>
 <app-newsletter-section />

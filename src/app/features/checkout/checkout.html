@@ -1,0 +1,79 @@
+<section class="studio-page">
+  <p class="eyebrow">Local simulation &middot; No money changes hands</p>
+  @if (design(); as item) {
+    @if (receipt(); as result) {
+      <h1>Private invitation ready</h1>
+      <section class="panel" role="status">
+        <h2>{{ item.name }}</h2>
+        <p>{{ item.tier }} &middot; Simulated order {{ result.orderId }}</p>
+        <p>No charge was made. Replace the sample details before sharing. Your guest link is still private.</p>
+        <a appPrimaryButton [routerLink]="['/editor',item.id]" [queryParams]="{edit:result.eventId}">Edit invitation</a>
+        <a class="studio-link" routerLink="/dashboard">My orders</a>
+      </section>
+    } @else {
+      <h1>Review your invitation</h1>
+      <form class="panel studio-form" (ngSubmit)="confirm()" ngNativeValidate>
+        <header>
+          <app-venue [design]="item.id" [premium]="item.tier==='Premium'" />
+          <div>
+            <p class="eyebrow">{{ item.category }} &middot; {{ item.tier }}</p>
+            <h2>{{ item.name }}</h2>
+            <a routerLink="/templates" [queryParams]="{format:'website'}" class="studio-link">Change design</a>
+          </div>
+        </header>
+        <p>{{ includedFor(item.id,item.tier) }}</p>
+        <fieldset [disabled]="busy()">
+          <legend>Hosting options</legend>
+          <p>{{ terms.hosting }}</p>
+          @if (item.tier==='Premium') {
+            <label><input type="checkbox" name="lifetime" [(ngModel)]="lifetime" (ngModelChange)="revise()"> Lifetime hosting upgrade</label>
+          }
+          @if (!lifetime) {
+            <label>Extra months of hosting
+              <input name="months" type="number" min="0" step="1" required [(ngModel)]="months" (ngModelChange)="revise()">
+            </label>
+            @if (!validMonths()) { <p role="alert">Enter zero or a positive whole number.</p> }
+          }
+        </fieldset>
+        <section class="summary" aria-label="Order summary">
+          <div><span>{{ item.tier }} website</span><span>Price pending</span></div>
+          @if (lifetime) {
+            <div><span>Lifetime hosting</span><span>Price pending</span></div>
+          } @else if (validMonths() && months) {
+            <div><span>Extra hosting ({{ months }} months)</span><span>Price pending</span></div>
+          }
+          <div><span>Discounts</span><span>None applied</span></div>
+          <div><strong>Total</strong><strong>To be confirmed</strong></div>
+        </section>
+        @if (ready()) {
+          @if (studio.user(); as user) {
+            <fieldset [disabled]="busy()">
+              <legend>Simulate checkout</legend>
+              <p>Signed in as {{ user.email }}</p>
+              <label><input required type="checkbox" name="accepted" [(ngModel)]="accepted"> {{ terms.scope }}</label>
+              <label><input required type="checkbox" name="refund" [(ngModel)]="refund"> {{ terms.refund }}</label>
+              <label>Test result
+                <select name="outcome" [(ngModel)]="outcome" (ngModelChange)="notice.set('')">
+                  <option value="success">Full payment succeeds</option>
+                  <option value="declined">Payment declined</option>
+                  <option value="cancelled">Checkout cancelled</option>
+                </select>
+              </label>
+              <button appPrimaryButton [disabled]="busy() || !accepted || !refund || !validMonths()">{{ busy() ? 'Checking...' : 'Run simulation' }}</button>
+            </fieldset>
+          } @else if (validMonths()) {
+            <p>Sign in or create a verified local account to try checkout.</p>
+            @let resume = {checkout:item.id,version:item.version,extra:lifetime?'lifetime':months};
+            <a appPrimaryButton routerLink="/login" [queryParams]="resume">Log in</a>
+            <a appSecondaryButton routerLink="/register" [queryParams]="resume">Register</a>
+          }
+        } @else { <p>Checking account...</p> }
+        <p role="status">{{ notice() }}</p>
+      </form>
+    }
+  } @else {
+    <h1>Checkout unavailable</h1>
+    <p>Choose a current Standard or Premium website.</p>
+    <a class="studio-link" routerLink="/templates" [queryParams]="{format:'website'}">Browse websites</a>
+  }
+</section>

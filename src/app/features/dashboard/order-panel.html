@@ -1,0 +1,68 @@
+@let item=order();
+<details>
+  <summary>{{ item.selection.tier }} order &middot; Hosting and support</summary>
+  <p><strong>Simulated order</strong> {{ item.orderId }}</p>
+  <p>{{ item.created | date:'medium' }} &middot; Design version {{ item.selection.version }}</p>
+  <p>{{ item.selection.included }}</p>
+  <p>At checkout &middot; {{ item.selection.lifetime ? 'Lifetime hosting' : item.selection.months ? item.selection.months+' extra hosting months' : 'Base hosting' }}</p>
+  <p><strong>Current selection</strong> &middot; {{ item.hosting.lifetime ? 'Lifetime hosting' : item.hosting.months ? item.hosting.months+' extra hosting months' : 'Base hosting' }}</p>
+  <p>Hosting would start at first publication. Prices, expiry and the editing cutoff are unset. Extending hosting leaves editing time unchanged.</p>
+  @if (item.activity.length) {
+    <ol aria-label="Order history">
+      @for (entry of item.activity; track entry.revision) {
+        <li>{{ entry.created | date:'medium' }} &middot; {{ labels[entry.kind] }}
+          @if (entry.months) { +{{ entry.months }} }
+          @if (entry.ticket; as ticket) {
+            <button class="studio-link" (click)="showTicket.emit(ticket)">{{ entry.status }} &middot; View conversation</button>
+          }
+        </li>
+      }
+    </ol>
+  }
+  <fieldset class="studio-form" [disabled]="busy()">
+    @if (!reviewing()) {
+      <label>Manage this order
+        <select name="action" [ngModel]="kind()" (ngModelChange)="choose($event)">
+          @for (option of options(); track option) {
+            <option [value]="option">{{ labels[option] }}</option>
+          }
+        </select>
+      </label>
+      @if (pending()?.ticket; as ticket) {
+        <button class="studio-link" (click)="showTicket.emit(ticket)">Continue your open request</button>
+      } @else {
+        @if (kind()==='extend') {
+          <label>Months to add<input name="months" type="number" min="1" step="1" [ngModel]="months()" (ngModelChange)="months.set($event)"></label>
+          @if (!valid()) { <p role="alert">Enter a positive whole number of months.</p> }
+        } @else if (!hosting()) {
+          @if (kind()==='premium') {
+            <p>Ask the studio to check available designs for your occasion, the price difference and eligible credits.</p>
+          } @else if (kind()==='exclusive') {
+            <p>Describe the custom work you need for a private quote.</p>
+          }
+          <label>Message to the studio<textarea name="message" maxlength="3000" rows="3" [ngModel]="text()" (ngModelChange)="text.set($event)"></textarea></label>
+        }
+        <button class="studio-link" [disabled]="!valid()" (click)="reviewing.set(true); notice.set(''); error.set('')">Review {{ hosting()?'simulation':'request' }}</button>
+      }
+    } @else {
+      <div class="review">
+        <strong>{{ labels[kind()] }}</strong>
+        @if (kind()==='extend') {
+          <p>{{ item.hosting.months }} extra months + {{ months() }} months = {{ item.hosting.months + (months() || 0) }} extra months.</p>
+        } @else if (kind()==='lifetime') {
+          <p>Lifetime hosting replaces the month-based selection for this simulation.</p>
+        } @else {
+          <p class="whitespace-pre-line">{{ text() }}</p>
+          <p>This request stays in the local studio inbox. The invitation and package stay unchanged.</p>
+        }
+        @if (hosting()) { <p>Price pending. No charge, hosting activation or change to editing access.</p> }
+        <div class="studio-actions">
+          <button appPrimaryButton (click)="confirm()">{{ hosting()?'Confirm simulation':'Save request' }}</button>
+          <button class="studio-link" (click)="reviewing.set(false)">Go back</button>
+        </div>
+      </div>
+    }
+  </fieldset>
+  <p role="status">{{ busy()?'Saving...':notice() }}</p>
+  <p role="alert">{{ error() }}</p>
+</details>

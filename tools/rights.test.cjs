@@ -160,7 +160,8 @@ test('the release form includes every current illustration, brand, template and 
     assert.ok(!retired.test(file));
     if (/\.(webp|svg)$/.test(file)) assert.equal(reviews['image-search/'+file].approved,false);
   }
-  assert.equal(Object.keys(reviews).filter(k=>k.startsWith('ip-india/')).length,13);
+  assert.equal(Object.keys(reviews).filter(k=>k.startsWith('ip-india/')).length,24);
+  for (const name of ['Marigold Veranda','Moonlit Regatta','Amber Stepwell','Kite Picnic','Citrus Arcade','Jazz Atrium','Orbit of Roses','Cloud Cradle','Evening Lamps','Summit Lines','Harvest Table']) assert.equal(reviews['ip-india/'+name].approved,false);
   assert.equal(reviews['ip-india/Candlelight'].approved,false);
   assert.equal(reviews['ip-india/Digital Invitation Studio'].approved,false);
   for(const name of ['composition','master','synchronization','embeddedRedistribution','customerSharing']) {

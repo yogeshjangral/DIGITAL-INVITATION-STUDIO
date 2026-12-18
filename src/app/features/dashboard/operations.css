@@ -1,0 +1,12 @@
+:host {display:block;margin-block:1.5rem;overflow-wrap:anywhere}
+header {background:#50172a;color:#fff9ef;padding:clamp(1rem,3vw,2rem);border-radius:var(--radius-card)}
+header h2,header .studio-link {color:inherit;margin:0}
+header .studio-actions {justify-content:space-between}
+dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:1rem;margin-top:1rem}
+dl div {display:flex;flex-direction:column-reverse}
+dd {font:600 2.1rem/1.2 var(--font-heading);color:#f6d99d}
+dt {font-size:.88rem}
+[aria-pressed=true] {background:#50172a;color:#fff9ef}
+h3,.studio-form,.studio-actions {margin-top:1rem}
+button,input {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+p {margin-block:.6rem}

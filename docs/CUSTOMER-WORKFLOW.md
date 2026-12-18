@@ -1,5 +1,33 @@
 # Customer and guest journeys
 
+## Local customer dashboard
+
+Create two simulated orders with a fictional account. Open My studio and search by invitation name, design, date, package or order reference. Filter by publication state, scheduled releases, attention needed or orders. Counts cover all invitations. The next event uses the saved draft date and time on this device. Each invitation shows a suggested action, replies and expected attendance including companions. Awaiting reply counts named guests without a linked response. Shared replies remain separate.
+
+Expand Hosting and support on the chosen invitation. Review the original selection and current simulation. Add whole months, review the resulting total and confirm. Refresh and check the other order stayed unchanged. A Premium lifetime simulation removes the month option. No payment, hosting or change to editing access occurs. Saved previews without checkout retain their editor and guest controls without order actions. Removing an invitation keeps its read-only history under Simulated orders.
+
+Select Order support, Premium upgrade review or Exclusive quote where available. Review the message and save it. View conversation opens that request in the local inbox. Reply there and use Refresh studio for changes. One open review per upgrade type is allowed per order. Restricted orders retain support. Keep personal details out of test messages. No email or WhatsApp message is sent.
+
+## Local guest review
+
+Open Guest list and RSVP from a saved invitation. Confirm permission and add fictional names. For Premium, preview a UTF-8 CSV or standard XLSX with Name in A1 and text names below in column A on sheet1. Only those names go to the API on confirmation. Use a single sheet, no formulas in column A, up to 500 names and 1 MB per file. Use different labels for guests with the same name. Duplicate names reject the whole import. Legacy XLS is unsupported.
+
+After publication, copy a personal link from an expanded guest row. Use a separate private browser window on the same device. A personal link identifies a record and accepts one reply. The host can correct attendance, reset a reply or rotate a link. Shared-link responses are separate even when the names match. Enable personal links only to disable the shared address. Removing the restriction restores the shared address. Never forward private links. No automated messages are sent.
+
+Save the deadline in device-local time. A past deadline closes new replies while the invitation remains visible. Clear the deadline to reopen if the published invitation enables RSVP. Changes take effect without republishing. The server checks at submission. Refresh after another reply or host change. Expected includes accepted responses and plus-ones. Search or filter before exporting the visible records. The export includes private messages and excludes links and photos.
+
+On Premium, enable photo submissions before inviting guests. Guests confirm permission for a photo on this invitation before selecting a file. Only the host sees pending uploads. Approving a photo makes it visible to anyone with invitation access. Removal deletes that submission. Disabling photos hides approved submissions until re-enabled. Guest photos and access rules are separate from version history. Reverting a release does not revert them.
+
+[Milestone 11 publishing review](PUBLISHING-AND-RENEWALS.md#local-publishing-review) is available from saved invitations. The local guest address stays constant through release, withdrawal and rollback. Review shared content and permissions for every version.
+
+## Local checkout review
+
+From either website demo choose Simulate checkout. Select hosting, then log in or register with a fictional account and the [local verification code](../README.md#local-accounts). The design, version and hosting choice follow the account flow. No personal details or consent travel in the return URL. Review both acknowledgments after signing in.
+
+Choose a test result. A decline or cancellation keeps the form open without an order. Success links a new private sample invitation to the simulated order. Replace the example details before publication. The dashboard lists successful orders for this account, including records whose invitation has since been removed. After an interrupted request retry the same selection in the same form. If you reload or leave, check the dashboard before starting again.
+
+This local simulation runs alongside the existing demo editor. It grants no real hosting or paid access. Exclusive, discounts, invoices and payment processing remain outside this review.
+
 ## Standard and Premium
 
 1. Browse by occasion, filter, favorite, compare up to three and try [live demos](TEMPLATE-SYSTEM.md). Allow limited preview personalization. Save it locally or to the account with consent.
@@ -11,6 +39,14 @@
 7. Edit through private drafts. Review [editing and hosting rules](PUBLISHING-AND-RENEWALS.md) before changes. Manage post-event mode, add-ons and renewal independently per order.
 
 ## Exclusive
+
+### Local review
+
+Sign in before sending a new custom brief, or request an Exclusive quote from an existing order. Anonymous enquiries remain messages only. Find the conversation by subject or order ID in the dashboard. Refresh messages after the other account acts. Discuss the proposal, request changes or confirm the simulated 50% advance. This creates a separate order without changing any existing invitation.
+
+Review the latest private text preview. Ask for revisions or accept that version. Confirm the remaining 50%, then authorize the studio to rehearse release. Until simulated release, request a full refund of all installments recorded so far. The request pauses release pending two independent reviews. No actual payment, external consultation or public page is created.
+
+### Planned service
 
 Create an order after the 50% advance. Link private WhatsApp consultation, brief, agreed scope, timelines, milestones, revisions and customer acceptance to the order. Show progress and previews in the dashboard. Collect the remaining amount after acceptance and before assisted publication. Handle eligible refund requests before going live. Retain dashboard editing for agreed fields and personal assistance for further changes.
 
@@ -31,3 +67,15 @@ Use random default addresses, search engine exclusion directives, customer-contr
 ## Guest journey
 
 Open the shared or guest-specific link, pass applicable access controls, experience the invitation, view functions and map links, and respond by the configured deadline. Provide accessible reduced-motion alternatives. Support product-specific RSVP questions, household or individual responses, manual corrections, CSV and Excel guest import and assisted WhatsApp sharing. Moderate guest photos before display by default. Keep guest responses private. After the editing term, renewed invitations preserve interactive viewing with RSVP collection closed.
+
+## Private notifications
+
+Open Notifications in the dashboard to see up to 50 updates, unread first. The visible dashboard checks every 30 seconds. Refresh manually after scheduling, cancelling or waiting for a release. The first delay and a paused or successful scheduled release each have a separate update. Follow Review publication for current status. Deleting an invitation removes the link. The feed also records password recovery, new simulated orders, studio replies and studio actions on Exclusive commissions. Marking displayed updates as read leaves incoming updates unread. No email, SMS or WhatsApp delivery.
+
+## Analytics and referrals
+
+On each dashboard invitation, open Invitation analytics and enable counting if desired. Refresh studio to see successful guest data requests. Repeated opens, link previews and bots can increase this number. Denied links and RSVP submissions do not count. Pausing keeps the total. Replies reflect retained responses across all periods. Yes counts affirmative replies and attending includes plus ones.
+
+The next celebration countdown uses the device calendar. Draft review compares names, date, time, venue and message with the versioned sample. Matching a sample can be intentional. Draft media size covers decoded embedded images and audio only. Suggestions use saved template categories locally.
+
+In Referrals, create a code and copy it. In a second fictional account enter the code and confirm linking. One incoming code can be linked per account in this simulation. A successful Standard or Premium simulated checkout after linking confirms both histories. Declines, cancellations and replaying an old order do not qualify. Refresh referrals in both accounts. There is no issued credit, transfer, withdrawal or discount.

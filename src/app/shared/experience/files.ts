@@ -1,5 +1,5 @@
 import { seal } from './ornament';
-import { Invitation } from '../../core/invitations';
+import { Invitation, restoreCard } from '../../core/invitations';
 
 export function saveFile(blob: Blob, name: string) {
   const link = document.createElement('a');
@@ -10,6 +10,8 @@ export function saveFile(blob: Blob, name: string) {
 }
 
 export async function renderCard(card: Invitation) {
+  card = restoreCard(card);
+  if (card.site) throw Error('Use the hosted invitation preview for this design.');
   const image = new Image();
   image.src = 'assets/images/' + card.theme + '.webp';
   await image.decode();

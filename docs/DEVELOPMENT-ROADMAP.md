@@ -1,6 +1,6 @@
 # Development roadmap
 
-The [milestone 01 audit](MILESTONE-01.md) is ready for review. See [current progress](DEVELOPMENT-PROGRESS.md) before starting. The owner approves each milestone before moving on. Build related frontend and backend behavior together.
+The [audit](MILESTONE-01.md), approved [brand proof](MILESTONE-02.md) and [local PostgreSQL rehearsal](MILESTONE-03.md) led to the [homepage and navigation review](team/2026-12-18-Raghav-04.md). See [current progress](DEVELOPMENT-PROGRESS.md) before starting. The owner approves each milestone before moving on. Build related frontend and backend behavior together.
 
 | ID | Milestone | Evidence for review |
 | --- | --- | --- |
@@ -8,22 +8,22 @@ The [milestone 01 audit](MILESTONE-01.md) is ready for review. See [current prog
 | 02 | Brand and design system | Local Codex review, rights evidence and owner-approved visual direction |
 | 03 | Backend and PostgreSQL | Local service, migration rehearsal and recovery evidence |
 | 04 | Home and navigation | Responsive discovery journey |
-| 05 | Accounts | Verified login, recovery, roles and session checks |
-| 06 | Template engine | Isolated versioned demo, preview and guest rendering |
-| 07 | First Standard and Premium products | Two reviewed experiences with correct feature limits |
-| 08 | Marketplace | Search, filters, comparison, favorites and demos |
-| 09 | Editor and media | Private autosave, conflict recovery and upload lifecycle |
-| 10 | Simulated checkout | Terms, extras, simulated outcomes, account and order linkage |
-| 11 | Publishing | Instant and scheduled publication, stable links and rollback |
-| 12 | Guests and RSVP | Guest access, response deadlines, import and moderation |
-| 13 | Customer dashboard | Independent orders, updates, extensions and support |
-| 14 | Admin dashboard | Operations, approval controls, audit and recovery |
-| 15 | Exclusive workflow | Simulated deposit, revisions, acceptance, balance and refund path |
-| 16 | Automation | Durable schedules, notifications, retries and cleanup |
-| 17 | Additional features | Analytics, referrals and approved supporting features |
-| 18 | Remaining collections | Reviewed product inventory, demos and asset evidence |
-| 19 | Release checks | Security, rights, accessibility and performance findings resolved |
-| 20 | Staging and testing | Internal testing, private beta with simulations, recovery rehearsal |
+| 05 | Accounts | [Local review](team/2026-12-18-Raghav-05.md) of password access with simulated verification, recovery, roles and session checks. Real delivery pending |
+| 06 | Template engine | [Local review](team/2026-12-18-Raghav-06.md) of versioned demos, private edits and confirmed guest pages |
+| 07 | First Standard and Premium products | [Local prototypes and feature checks](team/2026-12-18-Raghav-07.md) awaiting owner review |
+| 08 | Marketplace | [Local review](team/2026-12-18-Raghav-08.md) of search, filters, comparison, favorites and demos |
+| 09 | Editor and media | [Local review](team/2026-12-18-Raghav-09.md) of private autosave, conflict recovery and invitation media. Production retention pending |
+| 10 | Simulated checkout | [Local review](team/2026-12-18-Raghav-10.md) of hosting options, terms, simulated outcomes and private orders |
+| 11 | Publishing | [Local review](team/2026-12-18-Raghav-11.md) of instant and scheduled publication, stable links and rollback |
+| 12 | Guests and RSVP | [Local review](team/2026-12-18-Raghav-12.md) of guest links, deadlines, imports, attendance and photo moderation |
+| 13 | Customer dashboard | [Local review](team/2026-12-18-Raghav-13.md) of celebration records, independent orders, simulated extensions and support |
+| 14 | Admin dashboard | [Local operations, approval controls, audit and recovery](team/2026-12-18-Raghav-14.md) |
+| 15 | Exclusive workflow | [Local deposit, revisions, acceptance, balance and refund rehearsal](team/2026-12-18-Raghav-15.md) |
+| 16 | Automation | [Local schedules, notifications, retries and cleanup](team/2026-12-18-Raghav-16.md) |
+| 17 | Additional features | [Local analytics, referrals and supporting features](team/2026-12-18-Raghav-17.md) |
+| 18 | Remaining collections | [Provisional inventory, demos and asset evidence](team/2026-12-18-Raghav-18.md) |
+| 19 | Release checks | [Local review and outstanding release blockers](MILESTONE-19.md) |
+| 20 | Staging and testing | [Local checks and recovery passed](MILESTONE-20.md). Partner review, hosted staging and invited simulations pending |
 | 21 | Pricing and real payments | Separate approval, terms, provider testing, refunds and reconciliation |
 | 22 | Production and launch | Owner signoff before real orders, monitored soft launch, public launch approval |
 

@@ -17,7 +17,7 @@ const fps = 24;
 
 
 // Explicit frame timestamps keep the film smooth even when rendering takes longer than playback.
-export async function encode(surface: HTMLCanvasElement, frame: RenderFrame, signal: AbortSignal, music?: string, bitrate = 5_000_000) {
+export async function encode(surface: HTMLCanvasElement, frame: RenderFrame, signal: AbortSignal, music?: string, bitrate = 5_000_000, seconds:number = duration) {
   const { canEncodeVideo, CanvasSource, BufferTarget, Output, Mp4OutputFormat } = await import('mediabunny');
   const { width, height } = surface;
   if (!await canEncodeVideo('avc',{width,height,bitrate})) return;
@@ -29,7 +29,7 @@ export async function encode(surface: HTMLCanvasElement, frame: RenderFrame, sig
   if (score) output.addAudioTrack(score.source);
   await output.start();
   try {
-    for (let i=0; i<duration*fps; i++) {
+    for (let i=0; i<seconds*fps; i++) {
       signal.throwIfAborted();
       frame(i/fps);
       await source.add(i/fps,1/fps);
@@ -45,7 +45,7 @@ export async function encode(surface: HTMLCanvasElement, frame: RenderFrame, sig
   }
 }
 
-async function capture(surface: HTMLCanvasElement, frame: RenderFrame, signal: AbortSignal, music?: string) {
+export async function capture(surface: HTMLCanvasElement, frame: RenderFrame, signal: AbortSignal, music?: string, seconds:number=duration) {
   const type = recorderType();
   if (!type) throw Error('This browser cannot export video. Try Chrome or Edge.');
   const stream = surface.captureStream(fps);
@@ -81,8 +81,8 @@ async function capture(surface: HTMLCanvasElement, frame: RenderFrame, signal: A
       const render=(now:number)=>{
         const t=Math.max(0,(now-start)/1000);
         try {
-          frame(Math.min(duration,t));
-          if(t>=duration) stop(); else id=requestAnimationFrame(render);
+          frame(Math.min(seconds,t));
+          if(t>=seconds) stop(); else id=requestAnimationFrame(render);
         } catch (error) { stop(); reject(error); }
       };
       id=requestAnimationFrame(render);

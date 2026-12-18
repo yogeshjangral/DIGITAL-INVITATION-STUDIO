@@ -2,6 +2,8 @@
 
 ## Baseline and target
 
+**Implementation update** · [Milestone 03](MILESTONE-03.md) introduces a shared async storage boundary and an opt-in local PostgreSQL adapter. SQLite remains the persistent default. The migration has been rehearsed in temporary databases only.
+
 The [existing README](../README.md) describes an Angular 21 editor with Node and local SQLite. Verify dependencies, routes, database and test coverage in milestone 01. Run the existing combined frontend and API with `npm.cmd start` when authorized. Keep local and production credentials separate.
 
 The target is a modular repository with Angular and TypeScript, Tailwind, a Node TypeScript backend and PostgreSQL. Preserve Git history and data. Audit reuse on a separate branch before retiring standalone exports. Plan a backed-up SQLite migration, reconciliation, rollback and restore rehearsal. No migration has been executed as part of planning.

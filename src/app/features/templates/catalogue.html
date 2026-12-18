@@ -1,0 +1,153 @@
+<section class="studio-page text-center">
+  <p class="eyebrow">The collection</p>
+  <h1>Explore Templates</h1>
+  <div class="finder">
+    <nav class="formats" aria-label="Template format">
+      @for (tab of formats; track tab.value) {
+        <a routerLink="/templates" [queryParams]="{format:tab.value || null, category:keepCategory(tab.value)}" queryParamsHandling="merge"
+           [attr.aria-current]="(format() || '') === tab.value ? 'page' : null">{{ tab.label }}</a>
+      }
+    </nav>
+    <input type="search" maxlength="100" list="suggestions" [value]="term()" placeholder="Search designs or occasions" aria-label="Search designs or occasions"
+      (input)="term.set($any($event.target).value)">
+    <datalist id="suggestions">
+      @for(d of results(); track d.id){ <option [value]="d.name"></option> }
+    </datalist>
+  </div>
+  <nav class="studio-actions justify-center occasions" aria-label="Filter by occasion">
+    @for (filter of filters(); track filter) {
+      <a routerLink="/templates" [queryParams]="{category:filter === 'All' ? null : slug(filter)}" queryParamsHandling="merge"
+         [attr.aria-current]="(category() || 'all') === slug(filter) ? 'true' : null">{{ filter }}</a>
+    }
+  </nav>
+  <div class="refine">
+    <details [open]="active()>0">
+      <summary>Filters{{active()?' ('+active()+')':''}}</summary>
+      <div class="choices">
+        @for (group of groups; track group.key) {
+          <label>{{group.title}}
+            <select [value]="group.value() || ''" (change)="choose(group.key,$any($event.target).value)">
+              <option value="">Any</option>
+              @for (option of group.options; track option) { <option [value]="option" [selected]="option===group.value()">{{option}}</option> }
+            </select>
+          </label>
+        }
+      </div>
+    </details>
+    <a routerLink="/templates" [queryParams]="{list:list()==='favorites'?null:'favorites'}" queryParamsHandling="merge"
+      [attr.aria-current]="list()==='favorites'?'page':null">Favorites ({{market.favorites().length}})</a>
+    @if (market.recent().length || list()==='recent') {
+      <a routerLink="/templates" [queryParams]="{list:list()==='recent'?null:'recent'}" queryParamsHandling="merge"
+        [attr.aria-current]="list()==='recent'?'page':null">Recently viewed</a>
+    }
+    <a class="studio-link" routerLink="/templates" (click)="term.set('')">Clear all filters</a>
+  </div>
+  <div class="feedback">
+    <span role="status">{{results().length}} {{results().length===1?'design':'designs'}} · {{market.studio.user()?'Account favorites':'Guest favorites stay in this tab'}}</span>
+    <span aria-live="polite">{{market.notice()}}</span>
+  </div>
+  @if (market.comparison().length) {
+    <aside class="tray" aria-label="Selected designs">
+      <strong>{{market.comparison().length}} of 3</strong>
+      @for (d of market.comparison(); track d.id) {
+        <button [attr.aria-label]="'Remove '+d.name+' from comparison'" (click)="market.compare(d)">{{d.name}} ×</button>
+      }
+      <button class="review" [disabled]="market.comparison().length<2" (click)="panel.open(market.comparison())">Compare designs</button>
+    </aside>
+  }
+  <ng-template #tools let-design>
+    <div class="actions">
+      <button [attr.aria-label]="'Favorite '+design.name" [attr.aria-pressed]="market.favorites().includes(design.id)"
+        [disabled]="market.busy()" (click)="market.favorite(design.id)">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z" stroke="currentColor" stroke-width="1.7"/></svg>
+        {{market.favorites().includes(design.id)?'Saved':'Save'}}
+      </button>
+      <button [attr.aria-label]="'Compare '+design.name" [attr.aria-pressed]="market.comparison().includes(design)"
+        [disabled]="market.comparison().length===3 && !market.comparison().includes(design)" (click)="market.compare(design)">Compare</button>
+      <button [attr.aria-label]="'Quick view '+design.name" (click)="panel.open([design])">Quick view</button>
+    </div>
+  </ng-template>
+  <app-comparison #panel />
+  @if (sites().length) {
+    <section class="collection">
+      <h2>Invitation websites</h2>
+      <div class="websites">
+        @for (design of sites(); track design.id) {
+          <article><a [routerLink]="['/preview',design.id]">
+            <app-venue [thumbnail]="true" [design]="design.id" [premium]="design.tier==='Premium'" />
+            <p>{{ design.tier }} · {{ design.category }}</p>
+            <h3>{{ design.name }}</h3>
+            <span class="studio-link">Open live demo →</span>
+          </a>
+          <ng-container [ngTemplateOutlet]="tools" [ngTemplateOutletContext]="{$implicit:design}" /></article>
+        }
+      </div>
+    </section>
+  }
+  @if (videos().length) {
+    <section class="collection" aria-label="Video templates">
+      <div class="film-header">
+        <h2>Video samples</h2>
+        <button type="button" class="motion" (click)="toggleMotion()">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+            <path [attr.d]="animate() ? 'M2 1h4v14H2zM10 1h4v14h-4z' : 'M3 1 15 8 3 15Z'"/>
+          </svg>
+          {{ animate() ? 'Pause animations' : 'Play animations' }}
+        </button>
+      </div>
+      <div class="films">
+        @for (design of videos(); track design.id) {
+          <article>
+            <a class="poster" [routerLink]="['/preview',design.id]" [attr.aria-label]="'Preview video · '+design.name">
+              <img loading="lazy" decoding="async" [src]="art(design.id)" [alt]="design.alt" width="360" height="640">
+              <video [appVideoIntro]="animate()" [src]="'assets/videos/'+design.id+'-intro.mp4'"
+                     muted playsinline loop preload="none" aria-hidden="true" disablepictureinpicture></video>
+              <span class="length">0:{{ duration }}</span>
+              <span class="play">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>
+                Preview video
+              </span>
+            </a>
+            <div class="caption">
+              <div><p>{{ design.category }}</p><h3>{{ design.name }}</h3></div>
+              <a [href]="source(design.id)" [download]="design.id+'.mp4'" title="Download sample video"
+                [attr.aria-label]="'Download '+design.name+' sample video'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+                </svg>
+              </a>
+            </div>
+            <a appSecondaryButton class="edit" [routerLink]="['/editor',design.id]">Edit video</a>
+            <ng-container [ngTemplateOutlet]="tools" [ngTemplateOutletContext]="{$implicit:design}" />
+          </article>
+        }
+      </div>
+    </section>
+  }
+  @if (cards().length) {
+    <section class="collection">
+      <h2>Card samples</h2>
+      <div class="card-grid">
+        @for (design of cards(); track design.id) {
+          <article class="panel">
+            <a [routerLink]="['/templates',design.id]">
+              <img loading="lazy" decoding="async" [src]="art(design.id)" [class.illustration]="art(design.id).includes('/art-')" [alt]="design.alt">
+              <h3>{{ design.name }}</h3>
+            </a>
+            <p>{{ design.category }}</p>
+            <div class="studio-actions justify-center mt-4">
+              <a appSecondaryButton [routerLink]="['/preview',design.id]">Preview</a>
+              <a appPrimaryButton [routerLink]="['/editor',design.id]">Customize</a>
+            </div>
+            <ng-container [ngTemplateOutlet]="tools" [ngTemplateOutletContext]="{$implicit:design}" />
+          </article>
+        }
+      </div>
+    </section>
+  }
+  @if (!videos().length && !cards().length && !sites().length) {
+    <p class="mt-10">{{list()==='favorites' && !market.favorites().length?'No favorites yet. Choose Save on a design.':'No matching designs. Try another occasion or search.'}} <a class="studio-link" routerLink="/templates" (click)="term.set('')">Show all designs</a></p>
+  }
+  <a class="studio-link mt-8" routerLink="/contact" [queryParams]="{custom:'yes'}">Request a custom design ↗</a>
+</section>
