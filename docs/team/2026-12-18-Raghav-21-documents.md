@@ -1,0 +1,7 @@
+# Raghav - December 18, 2026 - Milestone 21 simulation documents
+
+Started on Raghav at dc188f4 with prior milestone 21 work local. Raghav requested continuation. Added customer 12 and C6 printable simulated invoices for priced catalogue checkouts and linked credit notes for completed full returns. Administrators can search by document reference in Transactions. No new billing terms, commercial invoice numbering, external contact, provider, deployment, commit or push.
+
+Changed server/api.mjs, server/order-documents.mjs, API tests, dashboard order-document, order-panel and transactions components, dashboard and operations tests, tools/beta-check.mjs and affected guides. Consulted the Local Codex brief for mobile legibility and INR display. New document copy and print layout are local. See the rights guide for origin and source hash. No new media or dependencies. The 41 registered files and commercial use of visible content remain uncleared.
+
+Passed 87 Angular tests, 22 API and rights tests, 16 temporary PostgreSQL tests, migration and restore, review build and beta checks. Reran the beta rehearsal after adding invoice comparison across recovery. Headless Chrome printed one fictional invoice and one credit note to separate one-page PDFs. Node retained the existing module detection warning. Yogesh owns the [browser walkthrough](../MILESTONE-21.md#simulated-invoices-and-credit-notes). Raghav owns further development and commercial decisions.

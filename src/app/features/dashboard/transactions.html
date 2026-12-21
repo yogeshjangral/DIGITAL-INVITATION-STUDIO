@@ -1,0 +1,56 @@
+<h3>Simulated transactions</h3>
+<p>No money was collected. Totals use priced catalogue entries matching your filters. Exclusive installments and refunds use percentages only.</p>
+@if (busy()) { <p role="status">Loading transactions…</p> }
+@else if (error()) { <p role="alert">{{ error() }} Use Refresh to retry.</p> }
+@else {
+  <div class="filters studio-form">
+    <label>Order, document reference or package
+      <input type="search" [ngModel]="term()" (ngModelChange)="term.set($event); offset.set(0)">
+    </label>
+    <label>Transaction
+      <select [ngModel]="kind()" (ngModelChange)="kind.set($event); offset.set(0)">
+        <option value="">All transactions</option>
+        @for (key of kinds; track key) { <option [value]="key">{{ labels[key] }}</option> }
+        <option value="review">Needs review</option>
+      </select>
+    </label>
+  </div>
+  @let stats=totals();
+  <div class="totals" role="status">
+    <span>Matches<strong>{{ filtered().length }}</strong></span>
+    <span>Priced orders<strong>{{ stats.priced }}</strong></span>
+    <span>Simulated gross<strong>{{ stats.priced ? stats.sum : '—' }}</strong></span>
+    <span>Priced refunds<strong>{{ stats.refunded ? stats.returns : '—' }}</strong></span>
+    <span>Simulated net<strong>{{ stats.priced || stats.refunded ? stats.net : '—' }}</strong></span>
+    <span>Price pending<strong>{{ stats.pending }}</strong></span>
+    <span>Needs review<strong>{{ stats.review }}</strong></span>
+  </div>
+  <ul>
+    @for (row of filtered().slice(offset(),offset()+limit); track row) {
+      <li>
+        <div><strong>{{ labels[row.kind] }}</strong>{{ row.created | date:'medium' }}</div>
+        <div>{{ row.tier }} · {{ row.kind==='declined' || row.kind==='cancelled' ? 'Attempt' : 'Order' }}
+          <br>{{ row.reference }}
+          @if (row.kind==='success' || row.kind==='refund') {
+            <button class="studio-link" (click)="inspect.emit(row.reference)">View order</button>
+          }
+        </div>
+        <div>
+          @if (row.amount==='review') { <strong>Needs review</strong> }
+          @else if (row.percent!==null) { <strong>{{ row.percent }}%</strong> of Exclusive quote }
+          @else if (row.amount!==null) {
+            <strong>{{ amount(row.amount) }}</strong>
+            <app-order-document [orderId]="row.reference" [kind]="row.kind==='refund'?'credit':'invoice'" />
+          }
+          @else { {{ row.kind==='success' || row.kind==='refund' ? 'Price pending' : 'No order created' }} }
+        </div>
+      </li>
+    } @empty { <li>No matching transactions.</li> }
+  </ul>
+  @if (filtered().length>limit) {
+    <div class="studio-actions">
+      <button class="studio-link" [disabled]="!offset()" (click)="offset.set(offset()-limit)">Previous</button>
+      <button class="studio-link" [disabled]="offset()+limit>=filtered().length" (click)="offset.set(offset()+limit)">Next</button>
+    </div>
+  }
+}
