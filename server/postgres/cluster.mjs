@@ -28,16 +28,23 @@ export async function temporaryCluster(work) {
     });
   }
   let started=false;
+  function start() {
+    command('pg_ctl',['-D',data,'-l',join(root,'server.log'),'-o','-h '+host+' -p '+port,'-w','start']);
+    started=true;
+  }
+  function stop() {
+    command('pg_ctl',['-D',data,'-m','fast','-w','stop']);
+    started=false;
+  }
   try {
     writeFileSync(secret,password+'\n',{mode:0o600});
     command('initdb',['-D',data,'-U',user,'--auth=scram-sha-256','--pwfile='+secret,'--no-locale','-E','UTF8']);
     unlinkSync(secret);
-    command('pg_ctl',['-D',data,'-l',join(root,'server.log'),'-o','-h '+host+' -p '+port,'-w','start']);
-    started=true;
+    start();
     const sql=(input,db)=>command('psql',['-X','-qAt','-v','ON_ERROR_STOP=1'],input,db).trim();
-    return await work({host,port,password,user,sql,command,root});
+    return await work({host,port,password,user,sql,command,root,start,stop});
   } finally {
-    if (started) command('pg_ctl',['-D',data,'-m','fast','-w','stop']);
+    if (started) stop();
     rmSync(root,{recursive:true,force:true,maxRetries:4,retryDelay:250});
   }
 }

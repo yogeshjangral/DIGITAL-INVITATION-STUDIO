@@ -44,7 +44,7 @@
         @if (source()!=='draft') {
           <p role="status">{{ differences() ? 'Different from your draft: '+differences() : 'Matches your draft.' }}</p>
         } @else {
-          <a [routerLink]="['/editor',row.draft.template]" [queryParams]="{edit:id()}" class="studio-link">Edit draft</a>
+          @if (row.draft.site) { <a [routerLink]="['/editor',row.draft.template]" [queryParams]="{edit:id()}" class="studio-link">Edit draft</a> }
         }
         @if ((source()==='draft' && (!row.review || row.review.status==='approved')) || source()==='scheduled') {
           <label>Publish later (optional)

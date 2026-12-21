@@ -1,5 +1,107 @@
 # Digital Invitation Studio — project handbook
 
+For package selection, start with src/app/core/package-guide.ts and the home packages component. Follow the extra query parameter through the catalogue, comparison dialog and invitation preview to checkout. See the [pricing handoff](team/2026-12-21-Raghav-22-pricing.md). Server quotes and saved order records still use the checkout contract.
+
+## Mobile browsing and editor
+
+See the [December 22 follow-up](team/2026-12-22-Raghav-remaining-critique.md) for catalogue shortcuts, editor appearance previews, RSVP correction undo and shared guest heading changes.
+
+The [preview and guest access follow-up](team/2026-12-21-Raghav-preview-return.md) covers field focus restoration, the dashboard confirmation and verification.
+
+See the [remaining critique follow-up](team/2026-12-21-Raghav-review-followup.md) for current editor submit behavior, checkout retry, Finance navigation and review results.
+
+For the six major critique findings see the [implementation and test handoff](team/2026-12-21-Raghav-mobile-fixes.md). In the editor, compact mode follows the 48rem media query. The form stays mounted while the preview closes. The account flow saves the in-memory pending invitation privately after verification.
+
+## Shared Codex skills
+
+Open a trusted checkout containing [.agents/skills/impeccable](../.agents/skills/impeccable/SKILL.md) in a fresh Codex session. Try `$impeccable critique the checkout`. If two entries appear, select the repository path. Each machine may download the engine on first use. Windows uses scripts/impeccable.cmd. On Unix, if the launcher lacks execute permission, run `chmod +x .agents/skills/impeccable/scripts/impeccable`.
+
+The development tool comes from [Impeccable at cd6468b](https://github.com/pbakaus/impeccable/tree/cd6468b3fa292d0c1625ebf275e0221d14858b77/.agents/skills/impeccable) with engine version 0.1.51. Keep LICENSE and NOTICE.md alongside the skill when updating. It grants no clearance for customer-facing assets. Share future portable tools through the project and configure account integrations individually.
+
+For the [homepage intro](team/2026-12-21-Raghav-22-home-intro.md), start in src/app/features/home/home.ts. The initial route selects StudioIntroComponent, which owns the keyframes and skip events. Run npm.cmd run test:journey for browser coverage.
+
+For the latest recovery and verification, read the [December 21 handoff](team/2026-12-21-Raghav-22-recovery.md). Trace preparePurchase through reservePurchase and fulfillCapture in server/fulfillment.mjs, then orderWindow in server/hosting.mjs.
+
+For launch decisions, use the [founder worksheet](LAUNCH-DECISIONS.md). Follow tools/check-policy.mjs through tools/policy-preview.mjs to pricePurchase in server/fulfillment.mjs. The preview performs no reservation or database writes. Compare the fictional scenarios in server/runtime.test.mjs with the actual hosting transaction tests in server/api.test.mjs.
+
+For clearance work, follow the [evidence report](../rights/2026-12-19-release-evidence.md) from the 41 packaged files to the source schedule. Compare the current working tree with npm.cmd run rights:status. The separate npm.cmd run check:commercial also checks the Git index. Keep completed forms private. See the [interactive walkthrough](team/2026-12-19-Raghav-22-rights-manual.md) for browser coverage.
+
+For [offline fulfillment](PRODUCTION-PREPARATION.md#offline-fulfillment-and-reconciliation), start at server/fulfillment.mjs. Follow pricePurchase, reservePurchase and fulfillCapture through the transaction helpers in server/hosting-orders.mjs. Compare reconcileCaptures with the failed grant and concurrent retry tests in server/api.test.mjs. The worker uses a third PostgreSQL role, separate from the two HTTP roles. Use the [policy example](hosting-policy.example.json) only as a duration template without active prices.
+
+For [order and hosting checks](PRODUCTION-PREPARATION.md#order-and-hosting-checks), follow recordHostingOrder and recordHostingChange in server/hosting-orders.mjs, then checkPublication and hostingExpired in server/hosting.mjs. Integrated site requests and the publication worker use withSiteStore. Only the local API opts into withSimulatorStore. Run npm.cmd run test:local with fictional records. No checkout credentials are needed.
+
+For the two PostgreSQL roles, start in server/site-server.mjs. The caller supplies both pools, an administrator roster and a mailbox adapter. The factory returns a stopped server. Trace a site request through server/site-routes.mjs and withSiteStore in server/site-store.mjs. The account session lookup uses its own pool. Keep the local simulator in server/api.mjs separate.
+
+For the [integrated site rehearsal](PRODUCTION-PREPARATION.md#integrated-site-rehearsal), start at tools/account-journey.mjs. Follow accountServer in server/account-server.mjs through adminFactors in server/authenticator.mjs and siteRoutes in server/site-routes.mjs. The normal account launcher supplies no administrator roster. A 404 on a simulator route is expected. A 503 from the combined readiness probe can indicate either database role has lost access.
+
+To reproduce [browser account recovery](team/2026-12-19-Raghav-21-browser-recovery.md), run `npm.cmd run test:journey`. Follow `startJourney(t,true)` in tools/browser-journey.test.mjs into tools/beta-server.mjs and tools/account-journey.mjs. The test worker passes fictional codes directly to the test driver. The normal preview continues to use terminal codes.
+
+For [personal link recovery](team/2026-12-19-Raghav-21-guest-revocation.md), trace the recovered owner test in `server/api.test.mjs` through `siteRoutes` to `manageGuests` and `guestAccess` in `server/guests.mjs`. Use the guest ID to match replies across link changes. Keep the token out of logs.
+
+To debug [customer ownership across account recovery](team/2026-12-19-Raghav-21-customer-isolation.md), follow the isolated listener test in `server/api.test.mjs`. Compare the owner's `events` response with the public `guest/<id>` response. They intentionally show different venues while an edit remains private.
+
+For [offline work and launch boundaries](PRODUCTION-PREPARATION.md#launch-boundary), run npm.cmd run test:local. Follow the isolated listener test in server/api.test.mjs through sharedCodes in server/shared-codes.mjs, siteRoutes in server/site-routes.mjs and identify in server/accounts.mjs. If the account readiness probe fails, check for the separate account_private schema and restricted grants. The default local preview requires no account relay or launch secrets.
+
+Use `npm.cmd run test:local` for the [combined local checks](TESTING-STRATEGY.md#combined-local-checks). Follow `localBatch` in tools/test-local.mjs to identify which build a failed test uses. The readiness report runs at the end. Its commercial blockers are independent of the local test results.
+
+For the [account service candidate and protected backups](PRODUCTION-PREPARATION.md), start at server/account-entry.mjs. Compare the injected mail relay in server/account-server.mjs with the local adapter in server/api.mjs. Both use accountService in server/accounts.mjs. The isolated service does not import the local simulator. For a failed permissions test, compare server/postgres/account-grants.sql with the queries in accountService.
+
+To trace an expiry preview, follow review() in src/app/features/dashboard/order-panel.ts through POST /api/orders/preview into updateOrder in server/checkout.mjs. The preview uses the current activity revision to calculate a projected expiry. Only the confirmed request writes a change. checkEditing in server/hosting.mjs enforces the original deadline for draft edits and changed publications.
+
+For [recovery records](MILESTONE-03.md#recovery-journal), trace `captureFixtureChanges` into `recordBatch` in server/postgres/recovery-journal.mjs. The source transaction writes both changes and a checkpoint. A separate process verifies the export against the dump before replay. A missing final change can leave sequence numbers apparently contiguous, so compare the checkpoint count and checksum as well.
+
+For [simulated hosting](PUBLISHING-AND-RENEWALS.md#local-hosting-clock), follow the checkout snapshot in server/checkout.mjs into [hostingWindow](../server/hosting.mjs). Both the guest route and publication checks use the same calculation. For a delayed release, trace `job.due` from `activateDue` through `mayPublish` in server/publishing.mjs. Compare the order activity recorded by that time with the full history in `hostingExpired`. Run `node --test server/api.test.mjs` for SQLite or `npm.cmd run test:postgres` for a disposable PostgreSQL rehearsal. The test changes the clock without updating release records.
+
+Follow `POST /api/code` through `authenticate` in server/accounts.mjs to server/local-auth.mjs. The [verification service](../server/verification-codes.mjs) sends the address, purpose, challenge ID, code and expiry to a server-selected delivery function. The local adapter saves only the code, purpose and expiry under a hashed filename. The browser receives only the challenge ID. Run `npm.cmd run test:runtime` to exercise the service with an in-memory mailbox.
+
+The second restore in `test:postgres` starts another temporary loopback cluster. Follow `seedScheduledCopies` and `restartScheduler` in server/postgres/rehearse.mjs. Only the interrupted [scheduler child](../server/postgres/restored-clock.mjs) should exit with code 73. It exits between the activation callback and the commit in server/postgres/store.mts. The parent checks rollback and holds the invitation lock until two other workers are waiting. Each worker observes its own session cleanup query to detect completion. If the overlap check times out, compare the activity query with the event lock statement in `activateDue`. See [fresh cluster recovery](team/2026-12-19-Raghav-21-fresh-cluster.md) for the deleted draft and retry checks.
+
+Run `npm.cmd run test:postgres` for the [fictional recovery check](MILESTONE-03.md#december-19-recovery-check). Follow `captureFixtureChanges` and `verifyFixtureReplay` in [recovery-conflicts.mjs](../server/postgres/recovery-conflicts.mjs). A conflict on the second invitation rolls back to the savepoint before the first deletion. Check the owner, revision, queue, retry and publication history before drawing conclusions from a missing queue entry. If restricted access fails after restore, compare the grants in `grantApplicationAccess` with the checks in `verifyRestoredAccess` in server/postgres/rehearse.mjs.
+
+In the `lost-ack` child, follow the transaction wrapper in server/postgres/restored-clock.mjs. The scheduler logs a warning after a successful commit because this child deliberately withholds the result. Check the independent `evidence()` query in `restartScheduler` and its comparison after the `after-loss` child. The warning alone cannot establish whether the release committed.
+
+For [database reconnection](MILESTONE-03.md#temporary-postgresql-outage), follow `rehearseOutage` into [the worker](../server/postgres/outage-clock.mjs). The parent starts the temporary database on `startup-refused`, stops it on `ready` and starts it again on `refused`. The worker stays running. If startup fails, inspect the schema query in server/postgres/store.mts. Run `npm.cmd run test:runtime` to check retry limits and immediate rejection of invalid credentials and incompatible schemas.
+
+For a [lost commit response](MILESTONE-03.md#lost-commit-response), follow `checkLostCommit` in the same worker. It deliberately closes the test driver's socket after a second connection sees the guest copy. Expect a scheduler warning. If upgrading pg, check that the test still pauses the intended socket and observes the original driver error.
+
+Follow AccountComponent.submit() in src/app/features/authentication/account.ts for checkout, pending draft and administrator routing. The [regression report](team/2026-12-19-Raghav-21-regression.md) explains how test:journey isolates the browser build from beta:local.
+
+For [interrupted checkout](MILESTONE-21.md#interrupted-checkout), follow restorePending(), remember() and confirm() in src/app/features/checkout/checkout.ts. The server checks the authenticated owner and saved purchase in server/checkout.mjs. See src/app/checkout.spec.ts for account and selection boundaries and buy() in tools/browser-journey.test.mjs for the browser reload.
+
+For interrupted private saves, follow writeDraft() in src/app/features/editor/editor.ts and the [recovery tests](team/2026-12-19-Raghav-21-save-recovery.md). On an uncertain result the next private save checks the account's saved events. A matching draft can supply the current revision. The API still checks the revision of every write. Live publication, deletion and creation of a new invitation use separate paths.
+
+Run `npm.cmd run check:readiness` to see runtime checks and separate rights counts. Follow rightsSummary() in tools/check-readiness.mjs. Run `npm.cmd run rights:template` for the blank worksheet and review form described in the [rights guide](../rights/README.md). Review the current fingerprint after changing source, the register or bundled font licenses.
+
+If login reports “No current local code”, follow the [beta terminal guidance](team/2026-12-19-Raghav-21-login-terminal.md). Run `node --test tools/beta-terminal.test.mjs` with a review build present to reproduce the directory mismatch and verify registration and login.
+
+For the [asset audit](../rights/2026-12-19-asset-audit.md), start with asset-register.json. Follow sourceReviews() in tools/rights-staged.cjs and template() in tools/check-commercial.cjs. Both use brandReviewKey() for the site title in src/index.html. Run `npm.cmd run test:rights` to exercise the staged title check in a temporary repository, compare embedded scores and check inline SVG source coverage. Private permissions stay outside the repository.
+
+Run `npm.cmd run test:journey` for the [authenticated Chrome walkthrough](MILESTONE-20.md#authenticated-chrome-walkthrough). Follow account(), buy(), checkOrders() and reviewer() in tools/browser-journey.test.mjs. The worker uses tools/beta-server.mjs and the local API. For a checkNames() failure, inspect the reported screen in Chrome's Accessibility panel and check label associations and duplicate IDs. A timeout during Emulation.setEmulatedMedia happens during profile setup. Check browser permissions before debugging the application.
+
+For [template checks](TEMPLATE-SYSTEM.md#current-local-formats), trace resetPreview() in src/app/features/editor/editor.ts and the scene binding in editor.html. The guest tests in src/app/template-engine.spec.ts use the whole library. For video seeking, compare tools/beta-server.mjs with checkMediaSeeking() in tools/beta-check.mjs.
+
+For [keyboard checks](TESTING-STRATEGY.md#keyboard-checks), trace removeComparison() in features/templates/catalogue.ts, reply() in shared/experience/details.ts and navigateTabs() in features/dashboard/operations.ts under src/app. The matching tests live in market.spec.ts, template-engine.spec.ts and operations.spec.ts.
+
+For catalogue filtering, follow groupsFor(), selected() and formats() in src/app/features/templates/catalogue.ts. Compare the destination query with the results in src/app/market.spec.ts. The [website audit](team/2026-12-19-Raghav-21-website-audit.md) records the browser reproduction and verification limits.
+
+For the admin view, start at the Settlements case in src/app/features/dashboard/operations.html. The component and tools/demo-settlement.mjs both call settlementDemo() in src/app/core/settlements.ts. The beta uses tools/test-settlement.mjs to parse statement rows for that same calculator. Run the [admin walkthrough](MILESTONE-21.md#fictional-settlements) with a fictional administrator.
+
+Run `npm.cmd run demo:settlement` for the [fictional settlement walkthrough](MILESTONE-21.md#fictional-settlements). Follow the inputs in tools/demo-settlement.mjs through settlements() in tools/test-settlement.mjs. The shared parseStatement() validates the same INR format used by admin reconciliation. The beta checks the original payment IDs again after restore.
+
+Follow the [gateway rehearsal](MILESTONE-21.md#payment-gateway-rehearsal) from tools/test-gateway.mjs through tools/beta-check.mjs to checkout and reconciliation. In tools/beta-check.mjs, follow refund() through the two admin reviews, delayed gateway entry and restored credit note. See server/refunds.mjs for the studio approval rules. Run `npm.cmd run test:gateway` for the isolated tests and `npm.cmd run test:beta` for the complete local exercise.
+
+For [local reconciliation](MILESTONE-21.md#local-reconciliation), trace the admin Reconcile tab from features/dashboard/reconciliation.ts to core/reconciliation.ts under src/app. The comparison reads GET /api/admin/transactions and keeps CSV content in browser memory.
+
+Trace [simulated invoices](MILESTONE-21.md#simulated-invoices-and-credit-notes) from the shared dashboard order-document component to server/order-documents.mjs. The server validates ownership and uses the saved checkout amounts. The beta rehearsal verifies identical output after restore.
+
+Follow the [Financials example](MILESTONE-21.md#financials-and-csv) from the order_pricing link in server/checkout.mjs through server/financials.mjs to the admin CSV download.
+
+The [refund walkthrough](MILESTONE-21.md#catalogue-refund-simulation) uses one customer and two independent administrators. See server/refunds.mjs for transitions and server/transactions.mjs for completed returns.
+
+Follow [transaction review and receipt checks](MILESTONE-21.md#transactions-and-simulated-receipts) to trace a simulated purchase from the customer order panel to the administrator dashboard.
+
+For [simulated pricing](MILESTONE-21.md), follow the two-admin review or the disposable settings example through checkout, retry handling and saved order details.
+
 For an isolated walkthrough of the built app, follow [Milestone 20](MILESTONE-20.md). For the optional disposable PostgreSQL development service, use [milestone 03](MILESTONE-03.md). The original walkthrough below describes the persistent SQLite path.
 
 **Working with the other founder?** Use the [shared sync prompt](team/README.md) to check both branches and [open the storefront preview](review/storefront-review.html#a).
@@ -104,10 +206,10 @@ SQLite file on the computer running Node
 | 1. Open the editor | Angular matches the page URL. On a new invitation, the editor selects the template and loads sample details. | [Routes](../src/app/app.routes.ts) and [editor logic](../src/app/features/editor/editor.ts) |
 | 2. Type the venue | Angular's two-way binding keeps the input and `card.venue` in sync. Here, `card` means the invitation data in memory. | [Editor form](../src/app/features/editor/editor.html), search for `name="venue"` |
 | 3. Save | The form calls `save()`. A signed-out user is directed to registration. For a signed-in user, the editor sends the card and publication state to `POST /api/events`. | [Editor logic](../src/app/features/editor/editor.ts) and [request helper](../src/app/core/studio.ts) |
-| 4. Store the event | Node checks ownership for updates, validates the request and saves the invitation details as JSON in the event row. | [API](../server/api.mjs), search for `INSERT INTO events`, then [table definitions](../server/database.mjs) |
+| 4. Store the event | Node checks ownership for updates, validates the request and saves the invitation details as JSON in the event row. | [API](../server/site-routes.mjs), search for `INSERT INTO events`, then [table definitions](../server/database.mjs) |
 | 5. Share | The dashboard sends the publication change with the required confirmations. The guest URL ends in `/i/<event-id>`. | [Dashboard](../src/app/features/dashboard/dashboard.ts), search for `link(item` |
-| 6. Open as a guest | The guest page requests `GET /api/guest/<event-id>`. Only a published, unblocked event is returned. The guest sees the saved venue. | [Guest page](../src/app/features/invitation-preview/guest.ts) and [guest lookup](../server/api.mjs) |
-| 7. Respond | When RSVP is enabled, a guest can submit attendance to the same guest endpoint with POST. The response is stored in `replies` against that event ID. | [API](../server/api.mjs), search for `INSERT INTO replies` |
+| 6. Open as a guest | The guest page requests `GET /api/guest/<event-id>`. Only a published, unblocked event is returned. The guest sees the saved venue. | [Guest page](../src/app/features/invitation-preview/guest.ts) and [guest lookup](../server/site-routes.mjs) |
+| 7. Respond | When RSVP is enabled, a guest can submit attendance to the same guest endpoint with POST. The response is stored in `replies` against that event ID. | [guest replies](../server/guests.mjs), search for `INSERT INTO replies` |
 
 **Why the draft rule matters.** If guests see “Garden Hall” and the owner saves a replacement address through `POST /api/events/draft`, the guest page continues showing “Garden Hall” until the owner confirms publication. See [snapshot compatibility](DATABASE-PLAN.md#local-snapshot-compatibility) and [publishing rules](PUBLISHING-AND-RENEWALS.md).
 

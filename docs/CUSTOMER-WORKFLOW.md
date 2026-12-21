@@ -1,5 +1,41 @@
 # Customer and guest journeys
 
+Choose an invitation website using the occasion picker. Select Customize to enter names and event details. On mobile, expand the preview above the form. Custom Exclusive opens a private enquiry.
+
+In Guest list and RSVP, expand a guest to correct attendance. Undo correction restores the last response or returns an unanswered personal invitation to Pending. It applies to the latest correction while the page is open and the directory has not changed. A new guest record change invalidates undo. If plus-ones are now disabled, the editor warns before replacing an older plus-one response that cannot be restored. Removing a guest, deleting a photo and resetting a reply are separate actions without undo.
+
+On a phone, use Preview beside the save status while filling out the form. Back to editing closes the preview and returns to the last available field. You can still expand the preview above the form.
+
+On the dashboard, Copy link is prominent for invitations with a shareable public link. Unpublish opens a confirmation naming the invitation and warning that guests will lose access. If a release is scheduled it will be cancelled too. Cancel or Escape keeps the invitation live.
+
+The hosting input shows the updated estimate and editing duration. Retry prices keeps the selected package and months when rate loading fails. The dashboard now puts the active event and search ahead of session controls.
+
+For an already published invitation, the editor defaults to Save private changes. Expand Review changes for guests to check the event and confirm rights before using Update live invitation. The whole current draft replaces the guest version. For scheduled releases, review the saved draft from Publishing. A guest with an unavailable invitation should check the latest link with the host.
+
+On phones, select an occasion from the catalogue menu. For cards, Customize appears under the design name. Open or hide the invitation preview above the form without losing edits. On wide screens the preview stays alongside the form. Before a first save, use the editor's login or registration links in the same tab. An unsaved draft is held in memory and may be lost on reload.
+
+The local checkout shows a package estimate and no-charge notice. Expand the simulation disclosure to inspect fictional processing amounts. The test-only lifetime option opens this disclosure by default.
+
+The integrated listener leaves checkout unavailable and provides a contact link. Confirmed orders show preparation, hosting and editing dates when applicable. Expired or revoked orders do not contribute to Live or expose a share link. Unpublishing and removal remain possible. The ordinary local preview retains the simulated purchase and refund controls.
+
+For orders using the [optional hosting simulation](PUBLISHING-AND-RENEWALS.md#local-hosting-clock), refresh My Studio to check the hosting reminder and UTC editing deadline. Open Hosting and support, choose extra months and review the estimated expiry before confirming. No payment is taken. Renewing restores eligible guest access and leaves a private invitation private. It does not reopen editing.
+
+Local registration, login and password recovery still use the terminal. Wait 30 seconds before resending. Early clicks no longer use up a delivery attempt. If a replacement cannot be delivered, the previous unused code remains valid until its original expiry unless cancelled. A successful resend replaces it. If the studio rejects your password after accepting a code, request a fresh code before retrying.
+
+If a private save loses its connection, leave the editor open. Once connected, choose **Retry private save**. The editor checks whether the last attempt reached the studio. If it did, any newer edits can continue from that version. If another change conflicts, keep a private copy or reload the latest version. Reloading discards your unsaved edits. Recovery information lasts only while this editor stays open.
+
+In the comparison dialog, Escape returns to the button that opened it. Removing an item from the shortlist moves keyboard focus to the next removal button, or the previous one at the end. Removing the last item returns to that design’s Compare button, or to search when filters hide it. Successful RSVP submission moves focus to the confirmation when the form disappears. A private preview sends no reply.
+
+Catalogue filters follow the selected format. Switching from Websites to Videos or Cards clears package and website feature choices. A supported color or style stays selected. Clear all filters to start over.
+
+The [invoice and credit note walkthrough](MILESTONE-21.md#simulated-invoices-and-credit-notes) covers printable HTML for priced Standard and Premium simulations. The customer dashboard retains the original invoice after a full simulated return.
+
+The [catalogue refund rehearsal](MILESTONE-21.md#catalogue-refund-simulation) starts in the dashboard order panel. Customers see review status and private notifications. A declined request can be resubmitted. A completed simulation leaves the original invitation and receipt intact.
+
+For customer inventory 12, the dashboard order panel offers a [simulated text receipt](MILESTONE-21.md#transactions-and-simulated-receipts). It preserves the original catalogue selection. If the breakdown is inconsistent, the panel directs the customer to studio support.
+
+When [local test rates](MILESTONE-21.md) are enabled, review the website and hosting amounts before confirming. The dashboard order panel preserves the initial simulated total. Later hosting changes remain unpriced.
+
 ## Local customer dashboard
 
 Create two simulated orders with a fictional account. Open My studio and search by invitation name, design, date, package or order reference. Filter by publication state, scheduled releases, attention needed or orders. Counts cover all invitations. The next event uses the saved draft date and time on this device. Each invitation shows a suggested action, replies and expected attendance including companions. Awaiting reply counts named guests without a linked response. Shared replies remain separate.
@@ -24,7 +60,9 @@ On Premium, enable photo submissions before inviting guests. Guests confirm perm
 
 From either website demo choose Simulate checkout. Select hosting, then log in or register with a fictional account and the [local verification code](../README.md#local-accounts). The design, version and hosting choice follow the account flow. No personal details or consent travel in the return URL. Review both acknowledgments after signing in.
 
-Choose a test result. A decline or cancellation keeps the form open without an order. Success links a new private sample invitation to the simulated order. Replace the example details before publication. The dashboard lists successful orders for this account, including records whose invitation has since been removed. After an interrupted request retry the same selection in the same form. If you reload or leave, check the dashboard before starting again.
+Choose a test result. A decline or cancellation keeps the form open without an order. Success links a new private sample invitation to the simulated order. Replace the example details before publication. The dashboard lists successful orders for this account, including records whose invitation has since been removed.
+
+If confirmation is interrupted, check the dashboard before starting another order. You can retry the same selection on the original checkout page. When the browser retains its history entry, refreshing that page restores the pending hosting options. Review the total and tick both acknowledgements again. If the page warns that refreshing will lose the reference, keep it open and retry there. A fresh checkout or another tab may create a separate purchase.
 
 This local simulation runs alongside the existing demo editor. It grants no real hosting or paid access. Exclusive, discounts, invoices and payment processing remain outside this review.
 

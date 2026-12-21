@@ -1,32 +1,49 @@
 <section class="studio-page">
-  <p class="eyebrow">Local simulation &middot; No money changes hands</p>
+  @if (unavailable()) {
+    <h1>Checkout unavailable</h1>
+    <a class="studio-link" routerLink="/contact">Contact the studio</a>
+  } @else {
   @if (design(); as item) {
+    @if (ready()) { <p class="eyebrow">Local simulation &middot; No real payment</p> }
+    @let price=quote();
     @if (receipt(); as result) {
       <h1>Private invitation ready</h1>
       <section class="panel" role="status">
         <h2>{{ item.name }}</h2>
         <p>{{ item.tier }} &middot; Simulated order {{ result.orderId }}</p>
+        @if (price) { <p>Simulated total {{ amount(price.total) }}</p> }
         <p>No charge was made. Replace the sample details before sharing. Your guest link is still private.</p>
         <a appPrimaryButton [routerLink]="['/editor',item.id]" [queryParams]="{edit:result.eventId}">Edit invitation</a>
         <a class="studio-link" routerLink="/dashboard">My orders</a>
       </section>
     } @else {
       <h1>Review your invitation</h1>
-      <form class="panel studio-form" (ngSubmit)="confirm()" ngNativeValidate>
+      <form class="review studio-form" (ngSubmit)="confirm()" ngNativeValidate>
+        @let plan=plans[item.tier];
+        <div class="panel details">
         <header>
           <app-venue [design]="item.id" [premium]="item.tier==='Premium'" />
           <div>
             <p class="eyebrow">{{ item.category }} &middot; {{ item.tier }}</p>
             <h2>{{ item.name }}</h2>
-            <a routerLink="/templates" [queryParams]="{format:'website'}" class="studio-link">Change design</a>
+            <a routerLink="/templates" [queryParams]="{format:'website',package:item.tier,extra:validMonths() && months || null}" class="studio-link">Change design</a>
           </div>
         </header>
         <p>{{ includedFor(item.id,item.tier) }}</p>
+        <div #rateFeedback tabindex="-1">
+          @if (rateError()) {
+            <p role="alert">{{ rateError() }}</p>
+            <button appSecondaryButton type="button" (click)="loadRates()">Retry prices</button>
+          } @else if (!ready()) { <p role="status">Checking account and prices...</p> }
+          @else { <span class="sr-only">Prices loaded</span> }
+        </div>
+        @if (ready()) {
         <fieldset [disabled]="busy()">
           <legend>Hosting options</legend>
-          <p>{{ terms.hosting }}</p>
+          <p>Publish within 60 days of purchase. Your {{ plan.months }} months of hosting and editing start when you first publish.</p>
+          <p>Extend hosting for ₹{{ monthly }} per month. Your editing deadline stays the same.</p>
           @if (item.tier==='Premium') {
-            <label><input type="checkbox" name="lifetime" [(ngModel)]="lifetime" (ngModelChange)="revise()"> Lifetime hosting upgrade</label>
+            <label><input type="checkbox" name="lifetime" [(ngModel)]="lifetime" (ngModelChange)="revise()"> Lifetime hosting upgrade (test only)</label>
           }
           @if (!lifetime) {
             <label>Extra months of hosting
@@ -35,17 +52,45 @@
             @if (!validMonths()) { <p role="alert">Enter zero or a positive whole number.</p> }
           }
         </fieldset>
-        <section class="summary" aria-label="Order summary">
-          <div><span>{{ item.tier }} website</span><span>Price pending</span></div>
-          @if (lifetime) {
-            <div><span>Lifetime hosting</span><span>Price pending</span></div>
-          } @else if (validMonths() && months) {
-            <div><span>Extra hosting ({{ months }} months)</span><span>Price pending</span></div>
-          }
-          <div><span>Discounts</span><span>None applied</span></div>
-          <div><strong>Total</strong><strong>To be confirmed</strong></div>
-        </section>
+        @if (!lifetime && validMonths()) {
+          <div class="estimate" aria-live="polite">
+            <strong>Package estimate</strong><strong>{{ estimate(item.tier,months!) }}</strong>
+            <span>{{ plan.months + months! }} months of hosting · {{ plan.months }} months to edit</span>
+          </div>
+        }
+        }
+        <a routerLink="/" fragment="pricing" class="studio-link">Compare packages</a>
+        </div>
         @if (ready()) {
+        <div class="panel payment">
+        <section class="summary" aria-label="Order summary">
+          <h2>Order summary</h2>
+          @if (!lifetime && validMonths()) {
+            <div><span>{{ item.tier }} · {{ plan.months }} months</span><span>{{ estimate(item.tier) }}</span></div>
+            @if (months) {
+              <div><span>Extra hosting · {{ months }} × ₹{{ monthly }}</span><span>₹{{ months * monthly }}</span></div>
+            }
+          }
+          <p>No payment will be taken.</p>
+          @if (price) {
+            <details class="test-amounts" [open]="lifetime">
+              <summary>Simulation only · Test amounts</summary>
+              <p>These fictional amounts test payment processing and do not change your package estimate.</p>
+              <div><span>{{ item.tier }} website</span><span>{{ amount(price.base) }}</span></div>
+              @if (lifetime) {
+                <div><span>Lifetime hosting</span><span>{{ amount(price.hosting) }}</span></div>
+              } @else if (validMonths() && months) {
+                <div><span>Extra hosting ({{ months }} {{ months===1?'month':'months' }})</span><span>{{ amount(price.hosting) }}</span></div>
+              }
+              <div><span>Discounts</span><span>None applied</span></div>
+              <div aria-live="polite"><strong>Simulated total</strong><strong>{{ amount(price.total) }}</strong></div>
+            </details>
+          } @else if (price===null) {
+            <p role="alert">Total exceeds the simulation limit. Reduce extra months or check test rates.</p>
+          } @else if (lifetime) {
+            <p>Lifetime hosting is for testing only. Sign in to see the fictional amounts.</p>
+          }
+        </section>
           @if (studio.user(); as user) {
             <fieldset [disabled]="busy()">
               <legend>Simulate checkout</legend>
@@ -59,7 +104,7 @@
                   <option value="cancelled">Checkout cancelled</option>
                 </select>
               </label>
-              <button appPrimaryButton [disabled]="busy() || !accepted || !refund || !validMonths()">{{ busy() ? 'Checking...' : 'Run simulation' }}</button>
+              <button appPrimaryButton [disabled]="busy() || !accepted || !refund || !validMonths() || price===null">{{ busy() ? 'Checking...' : 'Run simulation' }}</button>
             </fieldset>
           } @else if (validMonths()) {
             <p>Sign in or create a verified local account to try checkout.</p>
@@ -67,13 +112,15 @@
             <a appPrimaryButton routerLink="/login" [queryParams]="resume">Log in</a>
             <a appSecondaryButton routerLink="/register" [queryParams]="resume">Register</a>
           }
-        } @else { <p>Checking account...</p> }
         <p role="status">{{ notice() }}</p>
+        </div>
+        }
       </form>
     }
   } @else {
     <h1>Checkout unavailable</h1>
     <p>Choose a current Standard or Premium website.</p>
     <a class="studio-link" routerLink="/templates" [queryParams]="{format:'website'}">Browse websites</a>
+  }
   }
 </section>

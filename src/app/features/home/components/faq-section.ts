@@ -54,7 +54,7 @@ export class FaqSectionComponent {
     { title: 'Can I try a design before I decide?', answer: 'Yes. Open a template preview or try the sample above. Changing the sample leaves your saved invitations untouched.' },
     { title: 'Can I use one invitation for two celebrations?', answer: 'Each order covers one celebration. For a separate celebration, start a new invitation with its own guest link.' },
     { title: 'Can I share invitations through WhatsApp?', answer: 'Share a hosted invitation from My Studio. Local preview links work only on the computer running the studio.' },
-    { title: 'Can I edit my invitation later?', answer: 'Log in to My Studio and select Edit. Publishing an update keeps your guest link and existing replies.' },
+    { title: 'Can I edit my invitation later?', answer: 'Edit in My Studio for two months on Standard or four months on Premium from first publication. Adding hosting keeps your link active without extending editing.' },
   ];
 
   protected toggle(index: number): void {

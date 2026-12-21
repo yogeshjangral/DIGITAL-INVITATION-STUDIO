@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { store, rowLock } from './store.mjs';
+import { store, rowLock, simulated } from './site-store.mjs';
 
 function check(ok,message,status=400) {
   if (!ok) throw Object.assign(Error(message),{status});
@@ -119,11 +119,14 @@ export async function decide(actor,data) {
   });
 }
 
+// Fixed SQL fragments selected by the server context only.
+const orderSource=()=>simulated()?"simulated_checkouts WHERE outcome='success'":"hosting_orders WHERE 1=1";
+
 export async function operations(actor) {
   const stats=await store.get(`SELECT
     (SELECT count(*) FROM referrals WHERE confirmed IS NULL) AS pending_referrals,
     (SELECT count(*) FROM referrals WHERE confirmed IS NOT NULL) AS confirmed_referrals,
-    (SELECT count(*) FROM simulated_checkouts WHERE outcome='success') AS orders,
+    (SELECT count(*) FROM ${orderSource()}) AS orders,
     (SELECT count(*) FROM guest_cards) AS live,
     (SELECT count(*) FROM blocked_events b JOIN events e ON e.id=b.event) AS restricted,
     (SELECT count(*) FROM publication_queue WHERE failed=1) AS failed,
@@ -147,25 +150,27 @@ export async function operations(actor) {
   const attention=await store.all(`SELECT e.id, q.due, q.failed, r.retry_at, b.event AS restricted FROM events e
     LEFT JOIN publication_queue q ON e.id=q.event LEFT JOIN publication_retries r ON r.event=e.id LEFT JOIN blocked_events b ON e.id=b.event
     WHERE b.event IS NOT NULL OR q.failed=1 OR r.event IS NOT NULL ORDER BY e.updated DESC LIMIT 50`);
-  const recent=await store.all("SELECT order_id,created FROM simulated_checkouts WHERE outcome='success' ORDER BY created DESC LIMIT 20");
+  const recent=await store.all("SELECT order_id,created FROM "+orderSource()+" ORDER BY created DESC LIMIT 20");
   return {stats,queue,history,attention,recent};
 }
 
 export async function lookup(actor,reference) {
   check(typeof reference==='string' && reference.length<=100,'Use an order or invitation reference.');
   return store.transaction(async tx=>{
-    const order=await tx.get("SELECT order_id,event_id,owner,snapshot,created FROM simulated_checkouts WHERE outcome='success' AND (order_id=? OR event_id=?)",reference,reference);
+    const order=await tx.get("SELECT order_id,event_id,owner,snapshot,created FROM "+orderSource()+" AND (order_id=? OR event_id=?)",reference,reference);
     const id=order?.event_id??reference;
     const event=await tx.get('SELECT owner,published,updated FROM events WHERE id=?',id);
     check(order||event,'No matching order or invitation.',404);
     const selected=order?JSON.parse(order.snapshot):null;
-    const activity=order?await tx.all(`SELECT a.kind,a.months,a.created,a.ticket,i.status FROM order_activity a
-      LEFT JOIN inbox i ON i.id=a.ticket WHERE a.order_id=? ORDER BY a.revision`,order.order_id):[];
+    const activity=!order?[]:!simulated()
+      ? await tx.all('SELECT kind,months,created FROM hosting_changes WHERE order_id=? ORDER BY revision',order.order_id)
+      : await tx.all(`SELECT a.kind,a.months,a.created,a.ticket,i.status FROM order_activity a
+      LEFT JOIN inbox i ON i.id=a.ticket WHERE a.order_id=? ORDER BY a.revision`,order.order_id);
     const releases=await tx.get('SELECT COUNT(*) AS total,MAX(confirmed) AS latest FROM releases WHERE event=?',id);
     const schedule=await tx.get('SELECT due,zone,failed FROM publication_queue WHERE event=?',id);
     const blocked=!!event && !!await tx.get('SELECT event FROM blocked_events WHERE event=?',id);
     const customer=event?.owner??order.owner;
-    const related=await tx.all("SELECT order_id,created FROM simulated_checkouts WHERE owner=? AND outcome='success' ORDER BY created DESC",customer);
+    const related=await tx.all("SELECT order_id,created FROM "+orderSource()+" AND owner=? ORDER BY created DESC",customer);
     const pending=!!event?.published && !!await tx.get('SELECT e.id FROM events e JOIN guest_cards g ON e.id=g.id WHERE e.id=? AND e.card<>g.card',id);
     await audit(tx,actor,id,'lookup','viewed','Order and invitation status');
     return {id,orderId:order?.order_id,created:order?.created,template:selected?.template,tier:selected?.tier,

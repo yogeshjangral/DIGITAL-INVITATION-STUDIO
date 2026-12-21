@@ -1,6 +1,6 @@
 import { notifyOwner } from './notifications.mjs';
 import { randomUUID } from 'node:crypto';
-import { store, rowLock } from './store.mjs';
+import { store, rowLock, simulated } from './site-store.mjs';
 import { audit } from './operations.mjs';
 
 // The last immutable step determines who can advance this exact revision.
@@ -19,6 +19,7 @@ const check=(ok,message,status=400)=>{
 };
 
 export async function isExclusive(tx,ticket) {
+  if (!simulated()) return ticket.owner && await tx.get('SELECT ticket FROM exclusive_steps WHERE ticket=?',ticket.id);
   return ticket.owner && await tx.get(`SELECT ticket FROM exclusive_steps WHERE ticket=?
     UNION SELECT ticket FROM order_activity WHERE ticket=? AND kind='exclusive'`,ticket.id,ticket.id);
 }

@@ -26,10 +26,14 @@
       "sources": [
         "src/assets/icons/studio.svg",
         "src/app/shared/ui/icon.ts",
+        "src/app/shared/ui/sun-gate.ts",
         "src/app/shared/ui/brand-logo.ts",
         "src/app/shared/components/site-header/site-header.html",
         "src/app/features/templates/catalogue.ts",
+        "src/app/features/templates/catalogue.html",
         "src/app/features/home/components/hero-section.ts",
+        "src/app/features/home/components/palace.html",
+        "src/app/shared/experience/card.ts",
         "src/app/shared/experience/ornament.ts"
       ],
       "holder": "Project contributors. Signed chain of title or equivalent permission remains to be verified.",

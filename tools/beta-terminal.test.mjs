@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { existsSync } from 'node:fs';
@@ -43,7 +44,18 @@ test('beta terminal accepts only the copied command and cleans up on exit', { ti
   await wait(/No current code/);
   child.stdin.write(command+'\r\n');
   const code = await wait(/register code: (\d{8})/);
-  await post('register',{email,name:'Beta',password:randomUUID(),challenge,code});
+  const password=randomUUID();
+  await post('register',{email,name:'Beta',password,challenge,code});
+  const login=await post('code',{email,purpose:'login'});
+  // A second shell without this beta's directory cannot see its verification files.
+  const separate=spawnSync(process.execPath,['server/local-code.mjs',login.challenge],{
+    env:{...process.env,STUDIO_AUTH_DIR:join(root,'empty')},encoding:'utf8',windowsHide:true
+  });
+  assert.equal(separate.status,1);
+  assert.ok(!separate.stdout && separate.stderr.includes('same terminal running the beta'));
+  child.stdin.write('node server/local-code.mjs '+login.challenge+'\r\n');
+  const loginCode=await wait(/login code: (\d{8})/);
+  await post('login',{email,password,challenge:login.challenge,code:loginCode});
   child.stdin.write('exit\n');
   assert.equal((await done)[0],0);
   assert.ok(!existsSync(root.replaceAll("''","'")));

@@ -1,13 +1,66 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {basename}=require('node:path');
-const {template,validate}=require('./check-commercial.cjs');
+const {template,validate,worksheet}=require('./check-commercial.cjs');
 const {permitted}=require('./check-licenses.cjs');
-const {retired,digest}=require('./check-assets.cjs');
-const {files}=require('../asset-register.json');
+const {retired,digest,sha256,walk}=require('./check-assets.cjs');
+const {files,groups}=require('../asset-register.json');
 const {expiryAlert}=require('./rights-report.cjs');
 const {notifications}=require('./rights-monitor.cjs');
 const {assess}=require('./check-commercial.cjs');
+const {sourceReviews}=require('./rights-staged.cjs');
+
+test('staged website renderers and registered sources trigger the relevant reviews',()=>{
+  for(const name of ['venue.ts','collection-art.ts','cover.ts','hosted.css','teaser.ts']) {
+    const keys=sourceReviews(['src/app/shared/experience/websites/'+name]);
+    assert.ok(keys.has('motion-and-layout-review'));
+    assert.ok(keys.has('contributors-and-software'));
+  }
+  assert.ok(sourceReviews(['src/app/core/template-engine.ts']).has('motion-and-layout-review'));
+  const music=sourceReviews(['src/app/shared/experience/soundtrack.ts']);
+  for(const group of ['music','films','dance','cake']) assert.ok(music.has('assets/'+group));
+  assert.ok(sourceReviews(['src/app/shared/ui/brand-logo.ts']).has('assets/icons'));
+  assert.equal(sourceReviews(['docs/README.md']).size,0);
+});
+
+test('inline SVG artwork is listed in the source register',()=>{
+  const fs=require('node:fs');
+  for(const file of walk('src/app')) {
+    if(!/\.(html|ts)$/.test(file) || file.endsWith('.spec.ts')) continue;
+    if(/<svg\b/i.test(fs.readFileSync(file,'utf8'))) assert.ok(groups.icons.sources.includes(file),file);
+  }
+});
+
+test('sample films contain only their assigned AAC packets and intros stay silent',async()=>{
+  const fs=require('node:fs');
+  const {Input,MP4,BufferSource,EncodedPacketSink}=await import('mediabunny');
+  async function audio(file) {
+    const input=new Input({formats:[MP4],source:new BufferSource(fs.readFileSync(file))});
+    try {
+      const tracks=await input.getAudioTracks();
+      if (!tracks.length) return [];
+      assert.equal(tracks.length,1,file);
+      assert.equal(tracks[0].codec,'aac',file);
+      const hashes=[];
+      for await (const packet of new EncodedPacketSink(tracks[0]).packets()) {
+        // The export path skips negative-timestamp encoder priming in the source score.
+        if (packet.timestamp<0 && file.endsWith('.m4a')) continue;
+        hashes.push(sha256(packet.data));
+      }
+      return hashes;
+    } finally { input.dispose(); }
+  }
+  const waltz=await audio('src/assets/music/waltz.m4a');
+  const candlelight=await audio('src/assets/music/candlelight.m4a');
+  assert.ok(waltz.length && candlelight.length);
+  for(const [file,record] of Object.entries(files)) {
+    if(!file.startsWith('src/assets/videos/') || !file.endsWith('.mp4')) continue;
+    const expected=file.endsWith('-intro.mp4')?[]:record.group==='cake'?candlelight:waltz;
+    const actual=await audio(file);
+    assert.equal(actual.length,expected.length,file);
+    assert.ok(actual.every((hash,i)=>hash===expected[i]),file);
+  }
+});
 
 test('expiry notifications use UTC days and only repeat when crossing a threshold',()=>{
   const until='2027-01-01';
@@ -67,20 +120,43 @@ test('live detection, removal and staged checks use new bytes and fresh reviews'
   for(const file of ['check-commercial','check-licenses','check-assets','rights-report','rights-monitor','rights-staged']) {
     fs.copyFileSync('tools/'+file+'.cjs',path.join(cwd,'tools',file+'.cjs'));
   }
-  for(const file of ['angular.json','tsconfig.json','tsconfig.app.json','.postcssrc.json','package.json']) write(file,'{}');
+  for(const file of ['tsconfig.json','tsconfig.app.json','.postcssrc.json','package.json']) write(file,'{}');
   write('package-lock.json','{"packages":{"":{}}}');
   write('src/index.html','<title>Test</title>');
   write('src/styles/typography.css','');
   write('src/app/core/invitations.ts','');
+  const font='node_modules/@fontsource/fixture';
+  fs.mkdirSync(path.join(cwd,font),{recursive:true});
+  write(font+'/LICENSE','Fixture notice');
+  write('angular.json',JSON.stringify({projects:{studio:{architect:{build:{options:{
+    assets:[{glob:'LICENSE',input:font,output:'assets/licenses/fixture'}]
+  }}}}}}));
   write('rights/retired-images.json','{"retired":[]}');
   write('asset-register.json','{"groups":{},"files":{}}');
   const git=(...args)=>execFileSync('git',args,opts);
   git('init','--quiet');
   git('config','core.autocrlf','false');
-  git('add','.');
   const cli=(...args)=>execFileSync(process.execPath,args,{...opts,stdio:'pipe'});
   const check=()=>cli('tools/rights-staged.cjs');
   const rejected=message=>assert.throws(check,err=>err.status===1 && err.stderr.includes(message));
+  // Only the browser title is staged. No registered media or catalogue changes.
+  git('add','src/index.html');
+  const brand='ip-india/Test';
+  const saveBrand=entry=>fs.writeFileSync(path.join(evidence,'reviews.json'),
+    JSON.stringify({reviews:{[brand]:entry}}));
+  saveBrand({blocked:true});
+  rejected(brand);
+  saveBrand({validThrough:'2020-01-01'});
+  rejected('expired');
+  saveBrand({});
+  const titleWarning=spawnSync(process.execPath,['tools/rights-staged.cjs'],opts);
+  assert.equal(titleWarning.status,0,titleWarning.stderr);
+  assert.ok(titleWarning.stderr.includes(brand));
+  write('src/index.html','<title>Other</title>');
+  rejected('staged and checked versions differ');
+  write('src/index.html','<title>Test</title>');
+  fs.unlinkSync(path.join(evidence,'reviews.json'));
+  git('add','.');
   watcher=spawn(process.execPath,['tools/rights-monitor.cjs','--json'],opts);
   const lines=createInterface({input:watcher.stdout});
   const next=async()=>JSON.parse((await once(lines,'line'))[0]);
@@ -107,6 +183,9 @@ test('live detection, removal and staged checks use new bytes and fresh reviews'
   env.STUDIO_EVIDENCE_DIR=evidence;
   cli('tools/check-commercial.cjs','--template');
   const review=JSON.parse(fs.readFileSync(path.join(cwd,'out-tsc/review-template.json')));
+  const worksheetText=fs.readFileSync(path.join(cwd,'out-tsc/review-worksheet.md'),'utf8');
+  assert.ok(worksheetText.includes(review.fingerprint));
+  assert.ok(!worksheetText.includes(evidence));
   const save=()=>fs.writeFileSync(path.join(evidence,'reviews.json'),JSON.stringify(review));
   save();
   check();
@@ -127,6 +206,11 @@ test('live detection, removal and staged checks use new bytes and fresh reviews'
   save();
   check();
   const status=()=>JSON.parse(cli('tools/rights-report.cjs'));
+  assert.equal(status().ready,true);
+  write(font+'/LICENSE','Changed fixture notice');
+  assert.equal(status().ready,false,'Changed distributed license must invalidate the approved fingerprint');
+  assert.throws(()=>cli('tools/check-commercial.cjs'),/stale release fingerprint/);
+  write(font+'/LICENSE','Fixture notice');
   assert.equal(status().ready,true);
   fs.writeFileSync(doc,'altered');
   rejected('Evidence missing or changed');
@@ -154,8 +238,30 @@ test('unrecognized or restricted license metadata needs review',()=>{
   }
 });
 
+test('blank worksheet maps every review once and lists its registered file evidence',()=>{
+  const required=template(), body=worksheet(required);
+  const checklist=[...body.matchAll(/^- \[ \] `([^`]+)`/gm)].map(match=>match[1]);
+  assert.deepEqual(checklist.sort(),Object.keys(required.reviews).sort());
+  assert.ok(!body.includes('[x]'));
+  for(const file of groups.font.sources.filter(source=>source.endsWith('/LICENSE'))) {
+    assert.ok(body.includes('| `'+file+'` | `'+digest(file)+'` |'),file);
+  }
+  for(const [file,record] of Object.entries(files)) {
+    const section=body.split('### assets/'+record.group+'\n')[1].split('\n##')[0];
+    assert.ok(section.includes('| `'+file+'` | `'+record.sha256+'` |'),file);
+    for(const source of groups[record.group].sources) assert.ok(section.includes(source),source);
+    for(const permission of Object.keys(required.reviews['assets/'+record.group].permissions))
+      assert.ok(section.includes(permission),permission);
+  }
+});
+
 test('the release form includes every current illustration, brand, template and music right',()=>{
   const {reviews}=template();
+  assert.equal(reviews['assets/font'].permissions.ownerApproval,false);
+  const fontReview={approved:true,reviewer:'Fixture',date:'2020-01-01',validThrough:'perpetual',
+    document:basename(__filename),sha256:digest(__filename),
+    permissions:{fontRedistribution:true,exportedLettering:true}};
+  assert.equal(assess(reviews['assets/font'],fontReview,__dirname,'2026-12-19').status,'unverified');
   for (const file of Object.keys(files)) {
     assert.ok(!retired.test(file));
     if (/\.(webp|svg)$/.test(file)) assert.equal(reviews['image-search/'+file].approved,false);

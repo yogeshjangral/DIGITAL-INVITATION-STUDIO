@@ -26,6 +26,9 @@ const fields={
   order_activity:'order_id revision kind months ticket created',
   review_cases:'id event kind stamp status proposer reviewer reason created',
   exclusive_steps:'ticket revision actor action note order_id created',
+  refund_steps:'order_id revision actor action reason created',
+  pricing_history:'revision actor action active proposal reason created',
+  order_pricing:'order_id revision',
   studio_audit:'id actor target request_id action result reason created',
   messages:'ticket author message created',
   subscriptions:'email created'
@@ -67,7 +70,7 @@ export async function importCopy(client,file) {
     for(const table of Object.keys(fields)) {
       const names=fields[table].split(' ');
       const actual=source.prepare('PRAGMA table_info('+table+')').all().map(c=>c.name);
-      if(!actual.length && ['referral_codes','referrals','invitation_views','favorites','simulated_checkouts','releases','publication_queue','publication_retries','notifications','guest_rules','guest_list','guest_photos','order_activity','review_cases','exclusive_steps','studio_audit'].includes(table)) continue;
+      if(!actual.length && ['order_pricing','refund_steps','pricing_history','referral_codes','referrals','invitation_views','favorites','simulated_checkouts','releases','publication_queue','publication_retries','notifications','guest_rules','guest_list','guest_photos','order_activity','review_cases','exclusive_steps','studio_audit'].includes(table)) continue;
       // Older checkouts predate the three evidence tables. Never synthesize consent.
       if(!actual.length && ['publication_terms','publication_acceptances','moderation'].includes(table)) {
         (report.absentEvidenceTables??=[]).push(table);
