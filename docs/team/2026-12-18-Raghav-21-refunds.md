@@ -1,0 +1,7 @@
+# Raghav - December 18, 2026 - Milestone 21 catalogue refunds
+
+Started on Raghav at dc188f4 with local pricing and transaction work. Raghav requested continuation. Implemented C2 simulated full catalogue returns for duplicate orders and service issues. Added independent review, rejection and resubmission, customer status updates and gross, refund and net figures. Exclusive remains separate. The scenarios are provisional.
+
+Changed server/refunds.mjs, API and tests, checkout, transactions, SQLite and PostgreSQL schema and rehearsal, shared checkout types, dashboard order panel, notifications, operations, refunds and transaction components, UI tests and affected guides. Consulted the Local Codex brief for legibility, touch controls and INR display. New functional text and controls were written locally in src/app/features/dashboard under order-panel, operations, refunds, notifications and transactions. No new media, dependency or invitation render change. Commercial copy review and all 41 registered file reviews remain open.
+
+Passed 85 Angular tests, 20 API and rights tests, 14 temporary PostgreSQL tests, migration, restore, review build and beta rehearsal after correcting the test nesting and PostgreSQL union type. Node still warns about module detection. Yogesh owns the [three-profile walkthrough](../MILESTONE-21.md#catalogue-refund-simulation). Raghav owns policy decisions and further development. No real money, provider calls, outreach, deployment, commit or push.

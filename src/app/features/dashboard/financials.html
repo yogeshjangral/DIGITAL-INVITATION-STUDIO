@@ -1,0 +1,48 @@
+<h3>Simulated catalogue financials</h3>
+<p>No money was collected. This report covers Standard and Premium orders. Exclusive percentages are listed in Transactions.</p>
+@if (error()) { <p role="alert">{{ error() }} Use Refresh to retry.</p> }
+@else if (selected(); as period) {
+  @let total=period.rows[0];
+  <div class="toolbar">
+    <label>Purchase month (UTC)
+      <select [ngModel]="month()" (ngModelChange)="month.set($event)">
+        @for (p of periods(); track p.month) {
+          <option [value]="p.month">{{ p.month==='All' ? 'All months' : p.month }}</option>
+        }
+      </select>
+    </label>
+    <button appSecondaryButton [disabled]="!total.orders" (click)="download(period)">Download summary CSV</button>
+  </div>
+  @if (!total.orders) { <p>No successful catalogue orders yet.</p> }
+  @else {
+    <dl class="metrics" aria-live="polite">
+      <div><dt>Gross sales</dt><dd>{{ money(total.gross,total.priced) }}</dd></div>
+      <div><dt>Refunds</dt><dd>{{ money(total.refunds,total.priced) }}</dd></div>
+      <div><dt>Net sales</dt><dd>{{ money(total.net,total.priced) }}</dd></div>
+      <div><dt>Estimated profit</dt><dd>{{ money(total.profit,total.covered) }}</dd></div>
+    </dl>
+    <p>{{ total.orders }} orders · {{ total.priced }} priced · {{ total.returned }} refunded · {{ total.pending }} awaiting prices · {{ total.review }} need review</p>
+    <p>Profit covers {{ total.covered }} of {{ total.priced }} priced orders.
+      @if (total.covered) { For these orders, we subtract {{ money(total.cost,total.covered) }} in direct costs from {{ money(total.coveredNet,total.covered) }} in net sales. }
+      @if (total.covered!==total.priced) { Orders without recorded costs are excluded from profit. }
+    </p>
+    <div class="packages">
+      @for (row of period.rows.slice(1); track row.tier) {
+        <article>
+          <h4>{{ row.tier }}</h4>
+          <p>{{ row.orders }} orders · {{ row.priced }} priced · {{ row.returned }} refunded</p>
+          <dl>
+            <div><dt>Gross sales</dt><dd>{{ money(row.gross,row.priced) }}</dd></div>
+            <div><dt>Refunds</dt><dd>{{ money(row.refunds,row.priced) }}</dd></div>
+            <div><dt>Net sales</dt><dd>{{ money(row.net,row.priced) }}</dd></div>
+            <div><dt>Orders with costs</dt><dd>{{ row.covered }} of {{ row.priced }} priced</dd></div>
+            <div><dt>Net sales with costs</dt><dd>{{ money(row.coveredNet,row.covered) }}</dd></div>
+            <div><dt>Direct costs</dt><dd>{{ money(row.cost,row.covered) }}</dd></div>
+            <div><dt>Estimated profit</dt><dd>{{ money(row.profit,row.covered) }}</dd></div>
+          </dl>
+        </article>
+      }
+    </div>
+    <p>Refunds reduce sales in the original purchase month. Estimated direct costs remain after a refund. Profit excludes fees, taxes and overhead.</p>
+  }
+} @else { <p role="status">Loading financials…</p> }
