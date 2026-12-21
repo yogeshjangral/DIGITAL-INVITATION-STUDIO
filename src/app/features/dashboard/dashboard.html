@@ -157,7 +157,7 @@
               <input type="checkbox" [checked]="!!item.confirmed" #rights (change)="item.confirmed = rights.checked"> I own or have permission to publish and share all content I added, including photos and text. I accept the <a class="studio-link" routerLink="/terms" target="_blank" rel="noopener">terms</a>.
             </label>
             <div class="studio-actions">
-              @if (canEdit(order)) {
+              @if (item.card.site && canEdit(order)) {
                 <a appSecondaryButton [routerLink]="['/editor',item.card.template]" [queryParams]="{edit:item.id}">Edit</a>
               }
               @if (item.published) {
@@ -176,7 +176,6 @@
               } @else if (!item.schedule && !expired) {
                 <button appPrimaryButton [disabled]="busy() || !!item.blocked || !item.confirmed" (click)="change(item,false,!!item.confirmed)">Publish guest link</button>
               }
-              @if (!item.card.site) { <button class="studio-link" (click)="download(item.card)">Download PNG</button> }
               <button class="studio-link" [disabled]="busy()" (click)="change(item,true)">Delete</button>
             </div>
             @if (item.restricted && isLive(item)) {

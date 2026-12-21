@@ -1,9 +1,9 @@
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
-import { library, isVideoTemplate } from '../../core/invitations';
+import { websites } from '../../core/invitations';
 import { tierFor } from '../../core/template-engine';
 import { Studio, request, message } from '../../core/studio';
 
-const traits: Record<typeof library[number]['id'], [string,string]> = {
+const traits: Record<typeof websites[number]['id'], [string,string]> = {
   'marigold-veranda':['Garden','Gold'], 'moonlit-regatta':['Lakeside','Blue'],
   'amber-stepwell':['Architectural','Amber'],
   'kite-picnic':['Playful','Coral'],
@@ -14,22 +14,15 @@ const traits: Record<typeof library[number]['id'], [string,string]> = {
   'evening-lamps':['Lotus','Amber'],
   'summit-lines':['Geometric','Blue'],
   'harvest-table':['Botanical','Sage'],
-  'royal-wedding':['Palace','Gold'], 'modern-minimal':['Minimal','Ivory'],
-  'luxury-floral':['Floral','Blush'], 'petals-on-pichola':['Floral','Blush'],
-  'lemon-tide':['Coastal','Ivory'], 'eight-stars-at-dusk':['Geometric','Teal'],
-  'midnight-vows':['Celestial','Gold'], birthday:['Playful','Coral'],
-  anniversary:['Minimal','Gold'], 'baby-shower':['Playful','Blush'],
-  other:['Playful','Gold'], greeting:['Floral','Blush']
 };
 
-export const catalogue = library.map(item=>{
+export const catalogue = websites.map(item=>{
   const tier=tierFor(item.id);
-  const format=tier?'website':isVideoTemplate(item.id)?'video':'card';
+  const format='website' as const;
   const [style,color]=traits[item.id];
   const features=tier ? ['Gallery','Seal',...(tier==='Premium'?['3D','Hindi','Teaser','Host music']:[])] : [];
   const keywords=[item.name,item.category,item.alt,style,color,tier,format+'s',...features,
-    item.category==='Greeting Card'?'sending wishes':'',
-    item.id==='eight-stars-at-dusk'?'nikah niqah walima':''].join(' ').toLowerCase();
+  ].join(' ').toLowerCase();
   return {...item,tier,format,style,color,features,keywords};
 });
 export type Design = typeof catalogue[number];
@@ -86,7 +79,7 @@ export class Market {
     try {
       const ids=await request<string[]>('favorites',change);
       if(user===this.studio.user()){
-        this.account.set(ids);
+        this.account.set(ids.filter(id=>catalogue.some(d=>d.id===id)));
         if(change) this.notice.set(change.saved?'Saved to your favorites.':'Removed from favorites.');
       }
     } catch(error) {

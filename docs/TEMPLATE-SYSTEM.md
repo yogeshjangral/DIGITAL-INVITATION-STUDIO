@@ -6,10 +6,18 @@
 | --- | ---: | --- |
 | Standard website | 6 | Hosted guest page |
 | Premium website | 5 | Hosted guest page and six-second silent teaser |
-| Film | 5 | 18-second sample, personalized film and PNG |
-| Card | 7 | PNG and optional invitation film |
 
-All 23 designs have a guest view. The With Love greeting omits RSVP by default. With reduced motion enabled, opening the editor or changing the design or scene keeps details visible. Use Preview video for the film controls. The [December 19 audit](team/2026-12-19-Raghav-21-template-audit.md) records the local tests and limitations.
+Custom Exclusive is a private enquiry. The public collection is built from `websites` in `src/app/core/invitations.ts`.
+
+The twelve older formats are unavailable for new storefront previews and editing. Their saved guest links retain compatibility.
+
+## Offline product library
+
+Open `../INVITATION-WEBSITE-PRODUCTS/index.html` from the website project root on the founder's computer. This is an independent local repository. Copy a complete `products/<slug>/` directory for an offline demonstration. Each contains editable product.js, artwork.js, compiled renderer.js, source, a README and notices. External maps need a connection. Replies are simulated. The studio handles live publishing and replies.
+
+For a variant, duplicate a folder under products. Give it a new lowercase hyphenated folder name, match draft.template in product.js, change the display name, sample details and artwork and run `node catalogue.mjs` from the product repository. Preserve the rendering family and tier. Follow the product README to rebuild modified renderer source. Verify rights before distributing anything. Never include private orders, uploads, credentials or commissioned designs. The initial hashes describe the original snapshot only. Version and back up this repository independently.
+
+Adding a folder does not publish a product. To add a live website, register its ID, version, package, sample, artwork and marketplace traits in the application, then verify preview, editor, checkout and guest rendering.
 
 ## Private editor
 
@@ -37,13 +45,13 @@ The catalogue, comparison, checkout, dashboard, preview and guest page resolve t
 
 ## Hosted website previews (milestone 07)
 
-Milestone 07 adds two v1 designs to the original twelve. The registry assigns the package by template ID. The catalogue, editor and guest view share the venue drawing. Only Moonlit Regatta offers a six-second silent teaser from its editor. Both designs are website-only. The original twelve keep their existing formats. See [package limits](PACKAGES-AND-ADDONS.md#local-milestone-07-review).
+The registry assigns each website its package by ID. The catalogue, editor and guest view share the venue drawing.
 
 ## Local marketplace
 
-Search all 23 entries by name, occasion, illustration description or selected attributes. Try “regtata” or “nikah”. The search accepts one edit in words of four or more characters. Combine format and occasion links with package, style, color and website feature filters. Filter choices appear in the URL. Search text stays in memory.
+Search the 11 websites by name, occasion, illustration or attributes. Try regtata. Combine occasion links with package, style, color and feature filters. Filter choices appear in the URL. Search text stays in memory.
 
-Quick view opens one design. Choose Compare on two or three designs to see details together. Follow Live demo for simulated interactions or Try your details for the editor. The twelve older samples have no package assignment. The dashboard and occasion menu link to Favorites. The six most recently opened designs, comparison and search reset on reload. See [favorites storage](SECURITY-AND-PRIVACY.md#marketplace-preferences).
+Quick view opens one design. Compare up to three. Live demo simulates interactions. Customize opens the editor. Favorites, recent designs and comparison only show websites.
 
 Price and broader cultural filters need approved catalogue data. The dashboard suggests designs by occasion. Verified buyer reviews and seasonal controls remain planned.
 
@@ -61,7 +69,7 @@ A purchase binds the chosen version, offer and personalized information to one i
 
 ## Local version-one renderer
 
-The [shared registry](../src/app/core/template-engine.ts) defines version one for 23 designs, their default scenes and paper settings, accepted fields and media limits. Each demo gets an independent copy of fictional data. Saved cards without a version resolve to v1. Existing alias conversions remain in effect. Unknown versions fail closed. The [version-one demo](http://localhost:4200/preview/royal-wedding?version=1) and editor simulate RSVP. Only the guest route supplies a live event ID.
+The [shared registry](../src/app/core/template-engine.ts) retains all 23 definitions for guest compatibility. Saved invitations without a version resolve to v1. Unknown versions fail closed. The [website demo](http://localhost:4200/preview/marigold-veranda?version=1) and editor simulate RSVP. Only the guest route supplies a live event ID.
 
 Reduced motion starts on the details. The PNG and film renderers also check version and style. Website tiers are local simulations. Only v1 exists. Before the first visual revision, preserve its renderer and all referenced assets and provide separately versioned replacements. Do not overwrite v1 samples.
 

@@ -7,12 +7,10 @@ import { catalogue, Market, matches } from './features/templates/market';
 describe('Marketplace',()=>{
   beforeEach(()=>{TestBed.configureTestingModule({providers:[provideRouter(routes,withComponentInputBinding())]});});
 
-  it('supports misspellings and preserves occasion synonyms',()=>{
+  it('supports misspellings of website names and occasions',()=>{
     const find=(q:string)=>catalogue.filter(d=>matches(d,q)).map(d=>d.id);
     expect(find('weddng standarD')).toEqual(['marigold-veranda']);
     expect(find('moonlyt regtata')).toEqual(['moonlit-regatta']);
-    expect(find('nikah')).toEqual(['eight-stars-at-dusk']);
-    expect(find('sending wishes')).toEqual(['greeting']);
     expect(find('missingxyz')).toEqual([]);
   });
 
@@ -24,23 +22,13 @@ describe('Marketplace',()=>{
     await harness.navigateByUrl('/templates?package=Standard&feature=Hindi');
     expect(root.textContent).toContain('No matching designs');
     await harness.navigateByUrl('/templates');
-    expect(root.querySelectorAll('.collection article')).toHaveLength(23);
+    expect(root.querySelectorAll('.collection article')).toHaveLength(11);
   });
 
-  it('drops incompatible filters across formats and ignores stale website filters on direct links',async()=>{
-    const harness=await RouterTestingHarness.create('/templates?format=website&package=Premium&feature=Hindi&color=Gold');
-    const root=harness.routeNativeElement!;
-    const link=(label:string)=>Array.from(root.querySelectorAll<HTMLAnchorElement>('.formats a'))
-      .find(a=>a.textContent.trim()===label)!.getAttribute('href')!;
-    const videos=link('Videos');
-    expect(videos).toContain('color=Gold');
-    expect(videos).not.toMatch(/package=|feature=/);
-    await harness.navigateByUrl(videos);
-    expect(root.querySelectorAll('.collection article').length).toBeGreaterThan(0);
-    expect(root.querySelector('.choices')!.textContent).not.toMatch(/Package|Website feature/);
-    await harness.navigateByUrl('/templates?format=card&package=Premium&feature=Hindi');
-    expect(root.querySelectorAll('.collection article')).toHaveLength(catalogue.filter(d=>d.format==='card').length);
-    expect(link('Websites')).not.toMatch(/package=|feature=/);
+  it.each(['video','card'])('ignores old %s format links and offers only websites',async format=>{
+    const h=await RouterTestingHarness.create('/templates?format='+format);
+    expect(h.routeNativeElement!.querySelectorAll('.websites article')).toHaveLength(11);
+    expect(h.routeNativeElement!.querySelector('.formats,video,.card-grid,[download]')).toBeNull();
   });
 
   it('limits comparison and retains a shortlist across demo navigation',async()=>{
@@ -76,7 +64,7 @@ describe('Marketplace',()=>{
     remove(0);
     expect(document.activeElement).toBe(buttons[0]);
     buttons[0].click();
-    await h.navigateByUrl('/templates?format=video');
+    await h.navigateByUrl('/templates?category=none');
     remove(0);
     expect(document.activeElement).toBe(root.querySelector('input[type=search]'));
   });

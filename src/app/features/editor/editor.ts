@@ -2,20 +2,16 @@ import { HostedComponent } from '../../shared/experience/websites/hosted';
 import { TeaserComponent } from '../../shared/experience/websites/teaser';
 import { termsVersion } from '../../core/invitations';
 import { requestedMaster, unavailable, mp3Data } from '../../core/template-engine';
-import { VideoDownloadComponent } from '../../shared/experience/video-download';
 import { Component, ChangeDetectorRef, OnChanges, inject, input, signal, viewChild, DestroyRef, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { Invitation, SavedEvent, designId, isVideoTemplate, library, restoreCard, sample } from '../../core/invitations';
+import { Invitation, SavedEvent, designId, websites, restoreCard, sample } from '../../core/invitations';
 import { request, RequestError, message, Studio } from '../../core/studio';
-import { DetailsComponent } from '../../shared/experience/details';
-import { OpeningComponent } from '../../shared/experience/opening';
-import { downloadCard } from '../../shared/experience/files';
 import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/ui/buttons';
 
 @Component({
   selector: 'app-editor',
-  imports: [HostedComponent, TeaserComponent, VideoDownloadComponent, FormsModule, RouterLink, DetailsComponent, OpeningComponent, PrimaryButtonComponent, SecondaryButtonComponent],
+  imports: [HostedComponent, TeaserComponent, FormsModule, RouterLink, PrimaryButtonComponent, SecondaryButtonComponent],
   templateUrl: './editor.html',
   host: {'(window:beforeunload)': 'beforeUnload($event)'},
   styles: `
@@ -49,15 +45,14 @@ import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/u
   `,
 })
 export default class EditorComponent implements OnChanges {
-  readonly id = input('royal-wedding', {transform: designId});
+  readonly id = input('marigold-veranda', {transform: designId});
   readonly edit = input('');
   readonly version = input<string>();
-  protected readonly library = library;
+  protected readonly library = websites;
   protected readonly studio = inject(Studio);
   private readonly view = inject(ChangeDetectorRef);
   private readonly router = inject(Router);
-  protected card = sample();
-  protected readonly showing = signal(false);
+  protected card = sample('marigold-veranda');
   private readonly narrow = window.matchMedia?.('(max-width:48rem)');
   protected readonly compact = signal(this.narrow?.matches ?? false);
   protected readonly expanded = signal(false);
@@ -87,7 +82,6 @@ export default class EditorComponent implements OnChanges {
 
   protected togglePreview() {
     this.expanded.update(open=>!open);
-    if (!this.expanded()) this.showing.set(false);
     const point=this.returnPoint;
     if (!point) return;
     this.returnPoint=undefined;
@@ -110,11 +104,8 @@ export default class EditorComponent implements OnChanges {
   protected scheduled = false;
   protected restricted=false;
   protected confirmed = false;
-  protected readonly video = isVideoTemplate;
-  private readonly movie = viewChild(OpeningComponent);
   private readonly viewer = viewChild<ElementRef<HTMLElement>>('viewer');
   private readonly shortcut = viewChild<ElementRef<HTMLButtonElement>>('shortcut');
-  private delay?: ReturnType<typeof setTimeout>;
 
   private timer?: ReturnType<typeof setTimeout>;
   private updated?: number;
@@ -135,7 +126,6 @@ export default class EditorComponent implements OnChanges {
     inject(DestroyRef).onDestroy(()=>{
       this.narrow?.removeEventListener?.('change',resize);
       ++this.revision;
-      clearTimeout(this.delay);
       clearTimeout(this.timer);
     });
   }
@@ -298,45 +288,7 @@ export default class EditorComponent implements OnChanges {
     if (field==='rights' || (event.target as HTMLInputElement).type==='file') return;
     if (field.endsWith('Rights')) this.undoRemoval=undefined;
     this.changed();
-    if (field==='music') return;
-    if (!this.video(this.card.template)) { this.showing.set(false); return; }
-    if (!['names','occasion','date','time','venue','address','theme'].includes(field)) return;
-    clearTimeout(this.delay);
-    this.delay=setTimeout(()=>{
-      this.delay=undefined;
-      if (!this.card.date || !this.card.time) return;
-      const time=field==='date' ? 12.6 : ['time','address','theme'].includes(field) ? 17 : 8.95;
-      this.movie()?.showEdit(time);
-    },180);
   }
-
-  protected sampleAppearance(opening:boolean) {
-    if (this.compact()) this.jumpToPreview();
-    if (opening && this.showing()) this.movie()?.replay();
-    else this.showing.set(opening);
-    if (!this.compact()) this.viewer()?.nativeElement.scrollIntoView({block:'nearest'});
-  }
-
-  protected previewVideo() {
-    if (!this.card.date || !this.card.time || !this.card.names.trim()) {
-      this.notice.set('Enter names, date and time to preview.');
-      return;
-    }
-    this.notice.set('');
-    if (this.delay) {
-      clearTimeout(this.delay);
-      this.delay=undefined;
-      this.movie()?.showEdit(0);
-    }
-    if (this.compact() && !this.expanded()) {
-      this.expanded.set(true);
-      this.view.detectChanges();
-    }
-    this.viewer()?.nativeElement.scrollIntoView({block:'center'});
-    if (!this.showing()) this.showing.set(true);
-    else this.movie()?.replay();
-  }
-
   protected audioError = signal('');
   protected async audio(input:HTMLInputElement) {
     const site=this.card.site, file=input.files?.[0];
@@ -372,7 +324,6 @@ export default class EditorComponent implements OnChanges {
     this.returning.set(false);
     this.expanded.set(false);
     const revision = ++this.revision;
-    clearTimeout(this.delay);
     clearTimeout(this.timer);
     this.dirty=this.photoRights=false;
     this.undoRemoval=undefined;
@@ -386,23 +337,23 @@ export default class EditorComponent implements OnChanges {
     this.busy.set(false);
     this.audioError.set('');
     this.ready.set(false);
-    this.showing.set(false);
     this.notice.set('');
     this.fileError.set('');
     this.confirmed = false;
     this.published = false;
     this.scheduled = false;
-    this.card = sample();
+    this.card = sample('marigold-veranda');
     try {
       if (this.edit()) {
         const id = this.edit();
         const item = (await request<SavedEvent[]>('events')).find(row=>row.id === id);
         if (revision !== this.revision) return;
         if (!item) throw Error('Invitation not found in your studio.');
+        if (!item.card.site) throw Error(unavailable);
         this.load(item);
       } else {
         const master = requestedMaster(this.id(),this.version());
-        if (!master) throw Error(unavailable);
+        if (!master || !websites.some(d=>d.id===master.id)) throw Error(unavailable);
         const pending = this.studio.pending;
         if (pending?.template === master.id && pending.templateVersion === master.version) {
           this.card = restoreCard(pending);
@@ -411,20 +362,14 @@ export default class EditorComponent implements OnChanges {
           this.card = sample(master.id,master.version);
         }
       }
-      this.resetPreview();
       this.ready.set(true);
     } catch (err) {
       if (revision === this.revision) this.notice.set(message(err));
     }
   }
 
-  protected resetPreview() {
-    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    this.showing.set(this.video(this.card.template) && !reduced);
-  }
-
   protected choose(id: string) {
-    if (this.edit()) return;
+    if (this.edit() || !websites.some(d=>d.id===id)) return;
     this.undoRemoval=undefined;
     const defaults = sample(this.card.template,this.card.templateVersion);
     const next = sample(id);
@@ -435,8 +380,6 @@ export default class EditorComponent implements OnChanges {
     const website = !!this.card.site || !!next.site;
     this.card = {...next, photo:website?'':this.card.photo, music:website || this.card.music===defaults.music?next.music:this.card.music,
       wishlist:this.card.wishlist, faq:this.card.faq};
-    clearTimeout(this.delay);
-    this.resetPreview();
   }
 
   protected async photo(input: HTMLInputElement) {
@@ -518,13 +461,5 @@ export default class EditorComponent implements OnChanges {
     } catch (err) {
       if (revision===this.revision) this.failed(err);
     } finally { if (revision===this.revision) this.busy.set(false); }
-  }
-  protected async download() {
-    if (!this.card.date || !this.card.names.trim() || !this.card.time) {
-      this.notice.set('Enter names, date and time to export.');
-      return;
-    }
-    try { await downloadCard(this.card); }
-    catch { this.notice.set('Unable to render this card. Please try again.'); }
   }
 }

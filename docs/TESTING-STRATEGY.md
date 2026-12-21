@@ -62,7 +62,7 @@ The [rights audit](../rights/2026-12-19-asset-audit.md) adds tests for staged cr
 
 Use the [authenticated local browser test](MILESTONE-20.md#authenticated-chrome-walkthrough) after changes to login, checkout, publication, guests, admin refunds or financial reports. It drives DOM controls in headless Chrome and reads the local API for isolation checks. Chrome exercises Escape on comparison and arrow keys and Enter on admin tabs. Full keyboard navigation, touch, screen readers and physical devices need separate evaluation. See the [coverage report](team/2026-12-19-Raghav-21-regression.md).
 
-For each design, compare demo, private editor and guest names. Check reduced motion on direct load and after switching designs and scenes. Verify RSVP availability against the sample, then open the generated PNG or film where offered. For each film, seek in both the intro and full sample. Check playback, audible timing and visual quality on target devices before signoff. See the [local audit](team/2026-12-19-Raghav-21-template-audit.md).
+For each website compare demo, private editor and guest names. Check reduced motion when switching designs and verify RSVP behavior. Separately verify previously published guest links across all 23 original definitions.
 
 ## Keyboard checks
 
@@ -70,7 +70,7 @@ For each design, compare demo, private editor and guest names. Check reduced mot
 2. Open a fictional guest invitation with Enter. Tab to View seal, replay, reopen and submit an RSVP. Check that focus reaches the confirmation. Try the same in a private preview and verify no reply is sent. If focus moves to another control while waiting, the response should leave it there.
 3. In Studio operations, move between tabs using Left, Right, Home and End. Check wraparound, focus visibility and that the open form stays intact until activation. Use Enter or Space then Tab to enter the panel. Repeat at 200% browser zoom and with a screen reader before accessibility signoff.
 
-During catalogue check 06, switch from Premium websites to Videos. With no other filters, expect five videos and no package or website feature controls. Open /templates?format=card&package=Premium to verify that outdated links still show cards. See the [browser audit](team/2026-12-19-Raghav-21-website-audit.md).
+During catalogue check 06 open /templates?format=video and /templates?format=card. Expect only websites, with no legacy format tabs or standalone downloads. Check that direct legacy editor and demo links show unavailability.
 
 The admin route test in src/app/operations.spec.ts checks the settlement day switch, filter reset, breakdown, overdue amounts and absence of network calls while using the controls. Follow the [manual exercise](MILESTONE-21.md#fictional-settlements) with keyboard navigation and a phone before signoff.
 

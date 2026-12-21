@@ -1,7 +1,6 @@
 import { estimate, hostedPlans } from '../../core/package-guide';
 import { Component, ElementRef, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { artwork } from '../../core/invitations';
 import { VenueComponent } from '../../shared/experience/websites/cover';
 import { PrimaryButtonComponent } from '../../shared/ui/buttons';
 import type { Design } from './market';
@@ -18,13 +17,12 @@ import type { Design } from './market';
       @for (d of displayed(); track d.id) {
         <article [class.highlight]="d.tier==='Premium'">
           @if(d.tier) { <app-venue [design]="d.id" [premium]="d.tier==='Premium'" /> }
-          @else { <img [src]="art(d.id)" [alt]="d.alt"> }
           <h3>{{d.name}}</h3>
-          <p>{{d.category}} · {{d.tier || 'Legacy '+d.format+' sample'}}</p>
+          <p>{{d.category}} · {{d.tier}}</p>
           @if (d.tier; as tier) {
             <strong>{{ estimate(tier,extra()) }}</strong>
             <p>{{ plans[tier].months+extra() }} months of hosting · {{ plans[tier].months }} months to edit</p>
-          } @else { <strong>Preview only</strong> }
+          }
           <dl>
             <dt>Look</dt><dd>{{d.style}} · {{d.color}}</dd>
             @if (d.tier) {
@@ -34,10 +32,6 @@ import type { Design } from './market';
               <dt>Language</dt><dd>{{d.tier==='Premium'?'English + Hindi note':'English'}}</dd>
               <dt>RSVP</dt><dd>{{d.tier==='Premium'?'Custom question':'Standard reply'}}</dd>
               <dt>Teaser</dt><dd>{{d.tier==='Premium'?'6 seconds, silent':'Not included'}}</dd>
-            } @else {
-              <dt>Sample</dt><dd>{{d.format==='video'?'18-second video with music':'Illustrated invitation card'}}</dd>
-              <dt>Details</dt><dd>Names, date and venue</dd>
-              <dt>Package</dt><dd>Unassigned · preview only</dd>
             }
           </dl>
           <a appPrimaryButton [routerLink]="['/preview',d.id]" [queryParams]="{extra:d.tier && extra() || null}">Live demo</a>
@@ -88,7 +82,6 @@ export class ComparisonComponent {
   readonly extra=input(0);
   protected readonly estimate=estimate;
   protected readonly plans=hostedPlans;
-  protected readonly art=artwork;
   protected readonly displayed=signal<Design[]>([]);
   private readonly panel=viewChild.required<ElementRef<HTMLDialogElement>>('panel');
   open(items:Design[]){

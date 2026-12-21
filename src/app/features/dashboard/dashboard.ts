@@ -8,13 +8,13 @@ import { VenueComponent } from '../../shared/experience/websites/cover';
 import { Component, computed, DestroyRef, inject, input, OnInit, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { Invitation, library, restoreCard, sample, SavedEvent, termsVersion } from '../../core/invitations';
+import { Invitation, websites, library, restoreCard, sample, SavedEvent, termsVersion } from '../../core/invitations';
 import { Studio, request, message } from '../../core/studio';
 import { RightsPanel } from './rights-panel';
 import { InboxComponent } from '../../shared/experience/inbox';
 import { CardComponent } from '../../shared/experience/card';
 import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/ui/buttons';
-import { downloadCard, saveFile } from '../../shared/experience/files';
+import { saveFile } from '../../shared/experience/files';
 
 export function draftReview(card:Invitation) {
   const defaults=sample(card.template,card.templateVersion);
@@ -142,7 +142,7 @@ export default class DashboardComponent implements OnInit {
   protected readonly suggestions=computed(()=>{
     const saved=new Set(this.events().filter(row=>!row.unavailable).map(row=>row.card.template));
     const occasions=new Set(library.filter(design=>saved.has(design.id)).map(design=>design.category));
-    return library.filter(design=>occasions.has(design.category) && !saved.has(design.id)).slice(0,3);
+    return websites.filter(design=>occasions.has(design.category) && !saved.has(design.id)).slice(0,3);
   });
   protected readonly subscriptions = signal<{email:string}[]>([]);
   protected readonly notice = signal('');
@@ -161,7 +161,6 @@ export default class DashboardComponent implements OnInit {
     } catch (err) { this.sessionStatus.set(message(err)); }
     finally { this.sessionBusy.set(false); }
   }
-  protected readonly download = downloadCard;
   protected readonly local = ['localhost','127.0.0.1'].includes(location.hostname);
 
   private async loadEvents() {

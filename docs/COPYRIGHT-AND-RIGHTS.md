@@ -1,5 +1,9 @@
 # Commercial rights and design review
 
+## December 22, 2026 - Independent product copies
+
+The adjacent INVITATION-WEBSITE-PRODUCTS repository contains eleven locally packaged demos derived from studio website renderers and drawings. Each includes notices and editable source. Its SHA256SUMS inventory verifies the initial snapshot. Review every drawing, dependency, notice, sample and distribution right separately before commercial use. Website checks do not scan this repository.
+
 December 22. Codex wrote new interface wording, structure and styling with text advice from Local Codex. Paper and scene controls invoke existing preview components. Guest headings and the hosted subtitle use existing typography. The catalogue label does not change invitation data or downloadable artwork. No new media, fonts, dependencies or exported samples. Existing contributor and commercial asset approvals remain outstanding.
 
 December 21 preview return and unpublish controls. Codex wrote the interface copy and layout locally with Local Codex advice, using the existing button styles and a native dialog. No new media, font or dependency. Existing commercial evidence requirements remain open.

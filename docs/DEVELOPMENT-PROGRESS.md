@@ -1,5 +1,9 @@
 # Current status and handoff
 
+## December 22, 2026 - Website catalogue and offline library
+
+Updated the storefront, editor, dashboard and guide. All 139 Angular tests and six browser journeys passed. Eleven independent offline samples opened in Chrome with simulated replies. Verified 246 file hashes. See the [handoff](team/2026-12-22-Raghav-website-products.md). Commercial permissions, independent backup and launch connections remain open.
+
 ## December 22, 2026 - Remaining critique items
 
 Implemented the [catalogue, editor, guest and readability follow-up](team/2026-12-22-Raghav-remaining-critique.md) for F3–F14 from the second review. These are local changes. No new critique score or commercial approval.

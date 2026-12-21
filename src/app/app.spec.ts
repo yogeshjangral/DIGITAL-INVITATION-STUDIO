@@ -35,64 +35,15 @@ describe('Studio routing', () => {
     expect(!!element.querySelector('footer')).toBe(layout === 'public');
   });
 
-  it('shows the matching artwork and editor link for a featured invitation', async () => {
-    const harness = await RouterTestingHarness.create('/preview/luxury-floral');
-    const preview = harness.routeNativeElement!.querySelector('main')!;
-    expect(preview.querySelector('img')?.getAttribute('src')).toContain('luxury-floral.webp');
-    expect(preview.querySelector('a')?.getAttribute('href')).toBe('/editor/luxury-floral');
+  it('previews a website and links to its editor',async()=>{
+    const h=await RouterTestingHarness.create('/preview/marigold-veranda');
+    expect(h.routeNativeElement!.querySelector('app-hosted')).toBeTruthy();
+    expect(h.routeNativeElement!.querySelector('.customize')?.getAttribute('href')).toContain('/editor/marigold-veranda');
   });
 
-  it('filters the gallery by format and occasion and links each video to its own sample', async () => {
-    const harness = await RouterTestingHarness.create('/templates?format=video');
-    const gallery = harness.routeNativeElement!;
-    expect(gallery.querySelectorAll('.films article')).toHaveLength(5);
-    const intros = gallery.querySelectorAll<HTMLVideoElement>('.films .poster video');
-    expect(intros).toHaveLength(5);
-    for (const clip of intros) {
-      expect(clip.loop && clip.playsInline && clip.defaultMuted).toBe(true);
-      expect(clip.preload).toBe('none');
-      expect(clip.getAttribute('src')).toBe('assets/videos/'+clip.closest('a')!.pathname.split('/').pop()+'-intro.mp4');
-    }
-    expect(gallery.querySelector('.card-grid')).toBeNull();
-    await harness.navigateByUrl('/templates?format=video&category=birthday');
-    expect(gallery.querySelectorAll('.films article')).toHaveLength(1);
-    expect(gallery.querySelector('.poster')?.getAttribute('href')).toBe('/preview/birthday');
-    expect(gallery.querySelector('.films [download]')?.getAttribute('href')).toBe('assets/videos/birthday.mp4');
-    await harness.navigateByUrl('/templates?format=card');
-    expect(gallery.querySelector('.films')).toBeNull();
-    expect(gallery.querySelector('.card-grid')).toBeTruthy();
-  });
-
-  it.each([['midnight-vows','Midnight Vows','dance'],['birthday','Candlelight','cake'],['petals-on-pichola','Petals on Pichola','swans'],['eight-stars-at-dusk','Eight Stars at Dusk','jali'],['lemon-tide','Lemon Tide','coast']])(
-    'links the %s film to its editor and offers video export in both views', async (id, name, scene) => {
-    vi.stubGlobal('VideoEncoder', class {});
-    try {
-      const harness = await RouterTestingHarness.create('/preview/'+id);
-      const preview = harness.routeNativeElement!.querySelector('main')!;
-      expect(preview.querySelector('h1')?.textContent).toContain(name);
-      expect(preview.querySelector('a')?.getAttribute('href')).toBe('/editor/'+id);
-      const film = preview.querySelector('video')!;
-      expect(film.getAttribute('src')).toBe('assets/videos/'+id+'.mp4');
-      expect(film.controls).toBe(true);
-      expect(preview.querySelector('.sound')?.textContent).toContain('Sound on');
-      expect(film.autoplay).toBe(true);
-      expect(preview.querySelector('[download]')?.getAttribute('href')).toBe(film.getAttribute('src'));
-      await harness.navigateByUrl('/editor/'+id);
-      await harness.fixture.whenStable();
-      const editor = harness.routeNativeElement!.querySelector('app-editor')!;
-      expect(editor.querySelector<HTMLSelectElement>('[name=design]')?.value).toBe(id);
-      expect(editor.querySelector<HTMLSelectElement>('[name=scene]')?.value).toBe(scene);
-      expect(editor.querySelector('app-opening')).toBeTruthy();
-      const music = editor.querySelector<HTMLInputElement>('[name=music]')!;
-      expect(music.checked).toBe(true);
-      expect(editor.querySelector('app-video-download')?.textContent).toContain('Music included');
-      music.click();
-      harness.detectChanges();
-      expect(editor.querySelector('app-video-download')?.textContent).toContain('Silent');
-      expect(editor.querySelector('app-video-download button')?.textContent).toContain('Download video');
-    } finally {
-      vi.unstubAllGlobals();
-    }
+  it.each(['royal-wedding','birthday','petals-on-pichola','eight-stars-at-dusk','lemon-tide','greeting'])('excludes %s from customization',async id=>{
+    const h=await RouterTestingHarness.create('/editor/'+id);
+    expect(h.routeNativeElement!.querySelector('form,app-video-download')).toBeNull();
   });
 
   it('keeps sample names separate across occasions and languages', async () => {
@@ -139,19 +90,19 @@ describe('Studio routing', () => {
   it('keeps the featured illustration, preview and editor together when browsing', async () => {
     const harness = await RouterTestingHarness.create('/');
     const hero = harness.routeNativeElement!.querySelector('app-hero-section')!;
-    for(const slug of ['petals-on-pichola','lemon-tide','eight-stars-at-dusk','petals-on-pichola']) {
+    for(const slug of ['marigold-veranda','moonlit-regatta','amber-stepwell','marigold-veranda']) {
       expect(hero.querySelector('.front')?.getAttribute('href')).toBe('/preview/'+slug);
       expect(hero.querySelector('.actions a')?.getAttribute('href')).toBe('/editor/'+slug);
-      expect(hero.querySelector('.front img')?.getAttribute('src')).toBe('assets/videos/'+slug+'.webp');
+      expect(hero.querySelector('.front app-venue')).toBeTruthy();
       hero.querySelector<HTMLButtonElement>('[aria-label="Next illustration"]')!.click();
       harness.detectChanges();
     }
   });
 
   it.each([['swan-serenade','petals-on-pichola'],['moonlit-jali','eight-stars-at-dusk'],['ruby-hour','petals-on-pichola'],['pastel-riviera','lemon-tide'],['niqah','eight-stars-at-dusk']])(
-    'resolves the legacy %s link to the replacement sample',async (oldId,id)=>{
+    'keeps archived %s out of the storefront',async (oldId,id)=>{
       const harness=await RouterTestingHarness.create('/preview/'+oldId);
-      expect(harness.routeNativeElement!.querySelector('video')?.getAttribute('src')).toBe('assets/videos/'+id+'.mp4');
+      expect(harness.routeNativeElement!.textContent).toContain('unavailable');
     }
   );
 
@@ -192,7 +143,7 @@ describe('Studio routing', () => {
   });
 
   it('autosaves privately, keeps edits on conflict and reloads only with permission',async()=>{
-    const row={id:'draft',updated:10,card:sample(),published:1,replies:[]};
+    const row={id:'draft',updated:10,card:sample('marigold-veranda'),published:1,replies:[]};
     const writes: Array<{updated:number,card:typeof row.card}>= [];
     const api=vi.spyOn(globalThis,'fetch').mockImplementation(async (url,init)=>{
       if (url==='/api/me') return Response.json({name:'Host',email:'host@example.test',admin:0});
@@ -204,7 +155,7 @@ describe('Studio routing', () => {
     });
     const confirm=vi.spyOn(window,'confirm').mockReturnValue(false);
     try {
-      const h=await RouterTestingHarness.create('/editor/royal-wedding?edit=draft');
+      const h=await RouterTestingHarness.create('/editor/marigold-veranda?edit=draft');
       await h.fixture.whenStable();
       h.detectChanges();
       const el=h.routeNativeElement!;
@@ -234,7 +185,7 @@ describe('Studio routing', () => {
   });
 
   it.each(['offline','committed','other tab','published'])('recovers an interrupted private write: %s',async scenario=>{
-    const row={id:'draft',updated:10,card:sample(),published:0,replies:[]};
+    const row={id:'draft',updated:10,card:sample('marigold-veranda'),published:0,replies:[]};
     const writes:Array<{updated:number,card:typeof row.card}>=[];
     const api=vi.spyOn(globalThis,'fetch').mockImplementation(async (url,init)=>{
       if (url==='/api/me') return Response.json({name:'Host',email:'host@example.test',admin:0});
@@ -251,7 +202,7 @@ describe('Studio routing', () => {
       throw new TypeError('Connection lost');
     });
     try {
-      const h=await RouterTestingHarness.create('/editor/royal-wedding?edit=draft');
+      const h=await RouterTestingHarness.create('/editor/marigold-veranda?edit=draft');
       const el=h.routeNativeElement!;
       const waitForText=(value:string)=>vi.waitFor(()=>{
         h.detectChanges();
@@ -308,7 +259,7 @@ describe('Studio routing', () => {
   });
 
   it('requires fresh consent for publication and after changing a live invitation', async ()=>{
-    const row={id:'edit-test',card:sample(),published:0,replies:[]};
+    const row={id:'edit-test',card:sample('marigold-veranda'),published:0,replies:[]};
     const api=vi.spyOn(globalThis,'fetch').mockImplementation(async (url)=>{
       if (url==='/api/me') return Response.json({name:'Host',email:'host@example.test',admin:0});
       return Response.json(url==='/api/events'?[row]:[]);
@@ -329,7 +280,7 @@ describe('Studio routing', () => {
       expect(publish.disabled).toBe(false);
 
       row.published=1;
-      await harness.navigateByUrl('/editor/royal-wedding?edit=edit-test');
+      await harness.navigateByUrl('/editor/marigold-veranda?edit=edit-test');
       await harness.fixture.whenStable();
       harness.detectChanges();
       const editor=harness.routeNativeElement!;

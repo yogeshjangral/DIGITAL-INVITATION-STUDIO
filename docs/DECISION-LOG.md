@@ -1,5 +1,9 @@
 # Decision log
 
+## December 22, 2026 - Invitation websites only
+
+Offer six Standard and five Premium invitation websites. Keep Exclusive enquiries separate, preserve existing guest links and keep standalone films and cards out of shopping and customization. Retain the optional Premium teaser. Maintain independent offline demonstration folders outside the website with no automatic publishing or private customer files.
+
 ## December 22, 2026 - Catalogue and guest corrections
 
 Continue the remaining second-review findings in one local pass. Preserve existing greeting-card URLs and export behavior while using Sending wishes as an occasion in the catalogue. Keep the editor preview collapsible and lead with personal details. Support one-step host correction undo only for the same guest directory revision. Do not override current plus-one restrictions.

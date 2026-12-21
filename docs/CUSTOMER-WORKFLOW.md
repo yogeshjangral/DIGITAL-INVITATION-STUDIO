@@ -1,6 +1,6 @@
 # Customer and guest journeys
 
-Use the occasion picker for the full collection. Sending wishes includes the existing greeting card. The editor starts with names and event details. For cards and films, open Customize appearance and music to preview the paper or play the opening.
+Choose an invitation website using the occasion picker. Select Customize to enter names and event details. On mobile, expand the preview above the form. Custom Exclusive opens a private enquiry.
 
 In Guest list and RSVP, expand a guest to correct attendance. Undo correction restores the last response or returns an unanswered personal invitation to Pending. It applies to the latest correction while the page is open and the directory has not changed. A new guest record change invalidates undo. If plus-ones are now disabled, the editor warns before replacing an older plus-one response that cannot be restored. Removing a guest, deleting a photo and resetting a reply are separate actions without undo.
 
