@@ -1,0 +1,51 @@
+<h3>Reconcile simulated payments</h3>
+<p>Compare a fictional statement against all priced catalogue purchases and completed refunds. Exclusive percentages and failed attempts are excluded.</p>
+<p>Use test data only. The statement stays in this browser tab. Comparing never changes an order or verifies a real payment.</p>
+<fieldset class="studio-form" [disabled]="busy()">
+  <legend>Test statement</legend>
+  <p>Use this header and one unquoted line per movement. Use payment or refund, INR and a positive amount in paise.</p>
+  <code>{{ header }}</code>
+  <p>Generate practice rows from the same studio records to try the check. Change a value or repeat a line to see a discrepancy.</p>
+  <div class="studio-actions">
+    <button appSecondaryButton [disabled]="!!text()" (click)="run(true)">Generate practice rows</button>
+    <label>Open fictional CSV (500 KB max)
+      <input type="file" accept=".csv,text/csv" #file (change)="read(file)">
+    </label>
+  </div>
+  <label>Statement rows
+    <textarea spellcheck="false" autocomplete="off" [ngModel]="text()" (ngModelChange)="edit($event)"></textarea>
+  </label>
+  <div class="studio-actions">
+    <button appPrimaryButton [disabled]="!text().trim()" (click)="run()">Compare with studio</button>
+    <button class="studio-link" (click)="edit('')">Clear</button>
+  </div>
+</fieldset>
+@if (busy()) { <p role="status">Reading test records…</p> }
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (result(); as report) {
+  <h4 role="status">{{ report.matched }} matched · {{ report.findings.length }} to review</h4>
+  <dl>
+    <div><dt>Studio net</dt><dd>{{ money(report.expectedNet) }}</dd></div>
+    <div><dt>Statement net</dt><dd>{{ money(report.receivedNet) }}</dd></div>
+    <div><dt>Statement minus studio</dt><dd>{{ money(report.delta) }}</dd></div>
+  </dl>
+  <p>Statement totals include repeated lines. Refunds reduce both totals. Equal totals can still hide mismatches.</p>
+  <p>{{ report.unpriced }} movements without a price · {{ report.invalid }} invalid checkout records · {{ report.duplicates.size }} repeated transaction IDs</p>
+  @if (!report.matched && !report.findings.length) { <p>No priced movements to compare.</p> }
+  <ol>
+    @for (item of report.findings.slice(0,shown()); track item) {
+      <li>
+        <strong>{{ item.reason }}</strong> · {{ item.kind }} · {{ item.reference }}
+        @if (item.expected!==null) { <p>Studio amount {{ money(item.expected) }}</p> }
+        @for (row of item.received; track row.line) {
+          <p>Line {{ row.line }} · {{ row.id }} · {{ money(row.amount) }}
+            @if (report.duplicates.has(row.id)) { · Repeated ID }
+          </p>
+        }
+      </li>
+    }
+  </ol>
+  @if (report.findings.length>shown()) {
+    <button class="studio-link" (click)="shown.set(shown()+20)">Show more discrepancies</button>
+  }
+}

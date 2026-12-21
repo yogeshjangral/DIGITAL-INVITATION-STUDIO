@@ -1,0 +1,24 @@
+{
+  "version": null,
+  "termsVersion": null,
+  "currency": "INR",
+  "effectiveFrom": null,
+  "validUntil": null,
+  "Standard": {
+    "basePaise": null,
+    "includedMonths": null,
+    "monthlyPaise": null,
+    "prepareDays": null,
+    "editDays": null,
+    "reminderDays": null
+  },
+  "Premium": {
+    "basePaise": null,
+    "includedMonths": null,
+    "monthlyPaise": null,
+    "lifetimePaise": null,
+    "prepareDays": null,
+    "editDays": null,
+    "reminderDays": null
+  }
+}

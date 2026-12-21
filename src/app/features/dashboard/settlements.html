@@ -1,0 +1,51 @@
+<h3>Settlements</h3>
+<p class="notice"><strong>Simulation only</strong> · Four fictional batches. No payment provider or bank is connected.</p>
+<div role="group" aria-label="Simulation day">
+  @for (d of days; track d) {
+    <button type="button" [attr.aria-pressed]="day()===d" (click)="selectDay(d)">Day {{ d }}</button>
+  }
+</div>
+<div aria-live="polite" aria-atomic="true">
+  <h4>Day {{ day() }} · All batches</h4>
+  <dl class="totals">
+    <div><dt>Expected net</dt><dd>{{ money(totals().expected) }}</dd></div>
+    <div><dt>Received</dt><dd>{{ money(totals().received) }}</dd></div>
+    <div><dt>Still within schedule</dt><dd>{{ money(totals().pending) }}</dd></div>
+    <div><dt>Overdue shortfall</dt><dd>{{ money(totals().overdue) }}</dd></div>
+  </dl>
+  <p>{{ day()===3 ? 'Batch C is missing. Switch to Day 4 to follow the credit.' : 'Batch C arrived late on Day 4.' }}
+    Batch D is still ₹1.00 short.</p>
+</div>
+<div role="group" aria-label="Filter batches by status">
+  @for (item of filters(); track item.label) {
+    <button type="button" [attr.aria-pressed]="filter()===item.label" (click)="filter.set(item.label)">
+      {{ item.label }} ({{ item.count }})
+    </button>
+  }
+</div>
+<p role="status">Showing {{ visible().length }} of {{ batches().length }} batches</p>
+@for (row of visible(); track row.id) {
+  <article>
+    <h4>Batch {{ row.id }} <span>{{ row.status }}</span></h4>
+    <dl>
+      <div><dt>Expected net</dt><dd>{{ money(row.expected) }}</dd></div>
+      <div><dt>Received</dt><dd>{{ money(row.received) }}</dd></div>
+      <div><dt>{{ row.status==='pending'?'Pending':'Shortfall' }}</dt><dd>{{ money(row.delta) }}</dd></div>
+    </dl>
+    <details>
+      <summary>Batch {{ row.id }} breakdown</summary>
+      <p>Due on Day {{ row.due }}.
+        @if (row.status==='received late') { The full {{ money(row.expected) }} was missing on Day 3. }
+        @if (row.lastDay!==null) { Received {{ money(row.received) }} on Day {{ row.lastDay }}. }
+        @else { No credit recorded yet. }
+      </p>
+      <dl>
+        <div><dt>Gross payments</dt><dd>{{ money(row.gross) }}</dd></div>
+        <div><dt>Refunds</dt><dd>{{ money(row.refunds) }}</dd></div>
+        <div><dt>Processing fees</dt><dd>{{ money(row.fees) }}</dd></div>
+        <div><dt>Tax on fees</dt><dd>{{ money(row.tax) }}</dd></div>
+      </dl>
+      <p>Example calculation only. Deduct refunds, a 2% fee per payment and 18% tax on the fee. Refunded payments keep their original fees.</p>
+    </details>
+  </article>
+}

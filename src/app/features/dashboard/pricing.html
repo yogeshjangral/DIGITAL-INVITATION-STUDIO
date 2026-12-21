@@ -1,0 +1,54 @@
+<h3>Simulated pricing</h3>
+<p>Test orders only. Estimated profit is the price minus your direct cost per item. It excludes fees, taxes and overhead.</p>
+<button class="studio-link" [disabled]="busy()" (click)="load()">Reload pricing</button>
+<p role="status">{{ busy() ? 'Checking pricing…' : '' }}</p>
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (state(); as s) {
+  <p>Revision {{ s.revision }} @if (s.action) { · {{ s.action }} · {{ s.reason }} }</p>
+  @for (plan of s.pending ? [s.current,s.pending.plan] : [s.current]; track $index) {
+    <h4>{{ $index ? 'Proposed' : 'Current' }}</h4>
+    @if (plan?.rates; as rates) {
+      @for (r of rows; track r.key) {
+        <div class="line">
+          <strong>{{ r.label }}</strong><span>Price {{ amount(rates[r.key]) }}</span>
+          @if (plan?.costs; as costs) {
+            <span>Cost {{ amount(costs[r.key]) }}</span>
+            <span>{{ estimate(rates[r.key],costs[r.key]) }}</span>
+          } @else { <span>Cost unset</span> }
+        </div>
+      }
+    } @else { <p>Checkout shows prices as pending.</p> }
+  }
+  @if (s.pending && !s.canReview) {
+    <p role="status">Waiting for the other administrator to review your proposal.</p>
+  } @else {
+    <fieldset class="studio-form" [disabled]="busy()">
+      @if (!s.pending) {
+        <legend>Propose test amounts in rupees</legend>
+        <p>Enter positive prices and costs of zero or more, with up to two decimal places.</p>
+        @for (r of rows; track r.key) {
+          <div class="line">
+            <strong>{{ r.label }}</strong>
+            <label>Price (₹)<input inputmode="decimal" [attr.aria-label]="r.label+' price in rupees'" [(ngModel)]="r.price"></label>
+            <label>Cost (₹)<input inputmode="decimal" [attr.aria-label]="r.label+' cost in rupees'" [(ngModel)]="r.cost"></label>
+            <output>{{ preview(r.price,r.cost) }}</output>
+          </div>
+        }
+      }
+      <label>Reason for this {{ s.pending ? 'decision' : 'proposal' }}
+        <input maxlength="500" [(ngModel)]="reason">
+      </label>
+      <div class="studio-actions">
+        @if (s.pending) {
+          <button appPrimaryButton [disabled]="!reason.trim()" (click)="load('approve')">Approve proposal</button>
+          <button appSecondaryButton [disabled]="!reason.trim()" (click)="load('reject')">Reject proposal</button>
+        } @else {
+          <button appPrimaryButton [disabled]="!valid() || !reason.trim()" (click)="load('propose')">Submit for review</button>
+          @if (s.current?.rates) {
+            <button appSecondaryButton [disabled]="!reason.trim()" (click)="load('reset')">Propose removing test prices</button>
+          }
+        }
+      </div>
+    </fieldset>
+  }
+}
