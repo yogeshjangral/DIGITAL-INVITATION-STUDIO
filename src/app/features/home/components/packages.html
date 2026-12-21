@@ -1,0 +1,56 @@
+<section aria-labelledby="package-heading">
+  <div class="inner">
+    <header>
+      <p class="kicker">Invitation packages</p>
+      <h2 id="package-heading">Choose your invitation</h2>
+      <p>One celebration, one guest link. Pick a design or commission your own.</p>
+      <div class="switch" role="group" aria-label="Extra hosting">
+        @for (n of [0,1,3]; track n) {
+          <button type="button" [attr.aria-pressed]="extra()===n" (click)="extra.set(n)">
+            {{ n ? '+'+n+(n===1?' month':' months') : 'Included' }}
+          </button>
+        }
+      </div>
+      <p class="note">Extra hosting · ₹{{ monthly }} per month on Standard and Premium</p>
+      <span class="sr-only" aria-live="polite">Standard {{ estimate('Standard',extra()) }}, Premium {{ estimate('Premium',extra()) }}</span>
+    </header>
+    <div class="plans">
+      @for (plan of offers; track plan.tier) {
+        <article [class.featured]="plan.tier==='Premium'">
+          <div class="title"><h3>{{ plan.tier }}</h3>
+            @if (plan.tier==='Premium') { <span class="badge">Studio pick</span> }
+          </div>
+          <p>{{ plan.intro }}</p>
+          <strong>{{ estimate(plan.tier,extra()) }}</strong>
+          <p>{{ plans[plan.tier].months + extra() }} months of hosting · {{ plans[plan.tier].months }} months to edit</p>
+          <ul>@for (feature of plan.features; track feature) { <li>{{ feature }}</li> }</ul>
+          <a class="choose" routerLink="/templates" [queryParams]="{format:'website',package:plan.tier,extra:extra() || null}">Browse {{ plan.tier }} designs</a>
+          <a class="demo" [routerLink]="['/preview',plan.demo]" [queryParams]="{extra:extra() || null}">Try the {{ plan.tier }} demo</a>
+        </article>
+      }
+      <article id="exclusive">
+        <div class="title"><h3>Exclusive</h3></div>
+        <p>A custom invitation designed with our studio.</p>
+        <strong class="range">{{ exclusive }}</strong>
+        <p>Individual quote · Hosting by agreement</p>
+        <ul><li>Private design consultation</li><li>Custom illustration and motion</li><li>Guided revisions and publication</li></ul>
+        <a class="choose" routerLink="/contact" [queryParams]="{custom:'yes'}">Discuss your design</a>
+        <span class="demo">By personal consultation</span>
+      </article>
+    </div>
+    <p class="terms">Local preview · No payments are collected. Standard and Premium give you 60 days to publish. Hosting and editing start at first publication. Extra hosting keeps your link live without extending editing.</p>
+    <h3 class="compare">Compare packages</h3>
+    <table aria-label="Compare invitation packages">
+      <thead><tr><th scope="col">Features</th>@for (name of ['Standard','Premium','Exclusive']; track name) { <th scope="col">{{name}}</th> }</tr></thead>
+      <tbody>
+        @for (row of rows; track row[0]) {
+          <tr><th scope="row">{{ row[0] }}</th>
+            @for (name of ['Standard','Premium','Exclusive']; track name) {
+              <td><span aria-hidden="true">{{ name }}</span>{{ row[$index+1] }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
