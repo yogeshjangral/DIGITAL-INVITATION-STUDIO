@@ -7,7 +7,7 @@
     @if (data(); as d) {
       <dl>
         <div><dt>Orders</dt><dd>{{ d.stats.orders }}</dd></div>
-        <div><dt>Live</dt><dd>{{ d.stats.live }}</dd></div>
+        <div><dt>{{ integrated()?'Published':'Live' }}</dt><dd>{{ d.stats.live }}</dd></div>
         <div><dt>Scheduled</dt><dd>{{ d.stats.scheduled }}</dd></div>
         <div><dt>Failed</dt><dd>{{ d.stats.failed }}</dd></div>
         <div><dt>Restricted</dt><dd>{{ d.stats.restricted }}</dd></div>
@@ -18,23 +18,48 @@
   <p role="status">{{ busy() ? 'Checking records…' : notice() }}</p>
   @if (error()) { <p role="alert">{{ error() }}</p> }
   @if (data(); as d) {
-    <div class="studio-actions">
-      @for (name of tabs; track name) {
-        <button appSecondaryButton [attr.aria-pressed]="tab()===name" (click)="tab.set(name)" [disabled]="busy()">
+    <div class="studio-actions" role="tablist" aria-label="Studio operations">
+      @for (name of availableTabs(); track name) {
+        <button appSecondaryButton role="tab" [id]="'ops-'+name" [attr.aria-controls]="'panel-'+name"
+          [attr.aria-selected]="tab()===name" [tabIndex]="(focusedTab() ?? tab())===name ? 0 : -1"
+          (focus)="focusedTab.set(name)" (blur)="focusedTab.set(null)" (keydown)="navigateTabs($event,$index)"
+          (click)="tab.set(name)" [disabled]="busy()">
           {{ name }} @if (name==='Approvals') { ({{ d.queue.length }}) }
         </button>
       }
     </div>
-    @switch (tab()) {
+    @for (name of availableTabs(); track name) {
+      <div role="tabpanel" [id]="'panel-'+name" [attr.aria-labelledby]="'ops-'+name"
+        [hidden]="tab()!==name" tabindex="0">
+      @if (tab()===name) {
+      @switch (name) {
+      @case ('Finance') {
+        @if (!report()) { <p>Choose a finance tool to view its records.</p> }
+        <div class="studio-actions" role="group" aria-label="Finance tools">
+          @for (tool of reports; track tool) {
+            <button appSecondaryButton [attr.aria-pressed]="report()===tool" [disabled]="busy()" (click)="report.set(tool)">{{ tool }}</button>
+          }
+        </div>
+        @switch (report()) {
+          @case ('Reconcile') { <app-reconciliation /> }
+          @case ('Settlements') { <app-settlements /> }
+          @case ('Financials') { <app-financials /> }
+          @case ('Refunds') { <app-refunds (changed)="refresh(true)" (inspect)="lookup($event)" /> }
+          @case ('Transactions') { <app-transactions (inspect)="lookup($event)" /> }
+          @case ('Pricing') { <app-pricing (changed)="refresh(true)" /> }
+        }
+      }
       @case ('Overview') {
         <h3>Needs attention</h3>
         @if (d.stats.partners<2) { <p>Independent approval requires a second administrator.</p> }
         @for (row of d.attention; track row.id) {
           <p>{{ row.restricted?'Restricted':row.retry_at?'Retry pending':'Release failed' }} · <button class="studio-link" [disabled]="busy()" (click)="lookup(row.id)">{{ row.id }}</button></p>
         } @empty { <p>No restrictions, retries or failed releases.</p> }
+        @if (!integrated()) {
         <h3>Referral simulations</h3>
         <p>{{ d.stats.pending_referrals }} pending &middot; {{ d.stats.confirmed_referrals }} confirmed. No credit issued.</p>
-        <h3>Recent simulated orders</h3>
+        }
+        <h3>{{ integrated()?'Recent orders':'Recent simulated orders' }}</h3>
         @for (row of d.recent; track row.order_id) {
           <p>{{ row.created | date:'mediumDate' }} · <button class="studio-link" [disabled]="busy()" (click)="lookup(row.order_id)">{{ row.order_id }}</button></p>
         } @empty { <p>No orders yet.</p> }
@@ -47,9 +72,9 @@
         @if (summary(); as item) {
           <article class="panel studio-form">
             <h3>{{ item.orderId || 'Invitation' }}</h3>
-            <p>{{ item.id }} · {{ item.removed?'Removed':item.blocked?'Restricted':item.published?'Live':'Private' }}</p>
+            <p>{{ item.id }} · {{ item.removed?'Removed':item.blocked?'Restricted':item.published?(integrated()?'Published':'Live'):'Private' }}</p>
             @if (item.orderId) {
-              <p>{{ item.template }} · {{ item.tier }} · {{ item.lifetime?'Lifetime':item.months+' months' }} (simulation)</p>
+              <p>{{ item.template }} · {{ item.tier }} · {{ item.lifetime?'Lifetime':item.months+' months' }} {{ integrated()?'':'(simulation)' }}</p>
             }
             <p>{{ item.releases.total }} releases @if (item.releases.latest) { · Latest {{ item.releases.latest | date:'medium' }} }</p>
             @if (item.pending) { <p>Private edits are waiting for publication.</p> }
@@ -104,6 +129,9 @@
           }
         } @empty { <p>No activity recorded.</p> }
       }
+      }
+      }
+      </div>
     }
   }
 </section>

@@ -1,5 +1,25 @@
 # Publishing, hosting and renewals
 
+The [integrated hosting rehearsal](PRODUCTION-PREPARATION.md#order-and-hosting-checks) requires a matching confirmed order for publication and guest access. Owner, event and design are checked independently of the submitted form. A private draft can exist before purchase. Cancellation, unpublishing and removal remain possible. Durations and dates in tests are fictional. The simulator below has its own rules.
+
+## Local hosting clock
+
+For a fictional run, set `$env:STUDIO_TEST_BASE_MONTHS='1'` before starting the local API. Leave it unset for normal previews. New simulated orders remember the configured base duration. Restarting with a different setting leaves earlier orders unchanged. The local test limit is 99,999 total months including extensions. Use `STUDIO_TEST_BASE_MONTHS=2,4` and `STUDIO_TEST_EDIT_DAYS=included` together for the selected Standard and Premium periods. A single month count remains supported for older exercises. The integrated worker also applies the 60-day first publication limit from capture. The simulator has no payment capture.
+
+Inspect the order's `hosting` object in `GET /api/orders`. Configured orders wait for the first full release. Its confirmation time starts the clock, including when the scheduler activates a release. Dates use UTC calendar months and clamp to the last day of shorter months. Early extensions accumulate from the same anchor. A renewal at or after expiry starts a new period at the recorded order change. Lifetime removes the deadline.
+
+At expiry guest reads and replies return the usual private invitation response. Publication requires renewal. Existing snapshots, replies and drafts remain stored. Renewal preserves the link and respects private and moderated states. The customer dashboard excludes expired invitations from its live count and hides the expired guest link. Admin operations still counts published records. Archive retention and commercial billing remain open.
+
+With the fictional base duration enabled, optionally set `STUDIO_TEST_EDIT_DAYS` and `STUDIO_TEST_REMINDER_DAYS` to 1 through 9999 whole days. Both values are saved at checkout. Leave either unset to disable that rule. The included-month rule supersedes fixed edit days for the new packages. The dashboard shows a reminder when loaded or refreshed within the selected window. It sends no email. Open Hosting and support to preview an extension in UTC. When renewing after expiry, the preview estimates the deadline based on confirmation now.
+
+The editing deadline starts at the first successful release. It survives extensions, renewals and lifetime upgrades. At or after the deadline, the server blocks changed drafts and changed releases, including scheduled activation. Owners may still withdraw the link, delete the invitation, cancel a schedule or confirm the unchanged last release from version history. A different private draft can remain saved. Guest viewing and replies follow the hosting and RSVP rules independently.
+
+### Scheduled releases and renewal
+
+For the local simulation, a first scheduled publication starts hosting when the release succeeds. For an existing release, the scheduler checks hosting both at the scheduled time and when it processes the job. An extension recorded before expiry can keep the job eligible. If hosting had expired at the scheduled time, a later renewal restores access to the previous publication only. The queued release stays marked failed and the owner receives one failure notification. Review the saved version and confirm again to publish it.
+
+Renewing an unpublished invitation keeps it private. Renewing a restricted invitation preserves personal links, guest restrictions and saved replies. Neither action gives a new guest access.
+
 ## Local publishing review
 
 Open Publishing and version history from the dashboard or editor after saving. Replace sample details before publication. The preview does not send real replies. Review the guest address and content, then confirm rights. Leave the date empty for immediate publication. Otherwise choose a future device-local or UTC time and check the displayed offset. For a repeated daylight-saving hour choose UTC to specify the exact instant. The API optionally limits scheduling distance through STUDIO_SCHEDULE_DAYS, a positive day count. No commercial window has been set.

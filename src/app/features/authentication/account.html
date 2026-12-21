@@ -22,7 +22,8 @@
         } @else {
           <p role="status">Local verification for {{ email.slice(0,1) }}…{{ email.slice(email.lastIndexOf('@')) }}. The code expires in 10 minutes.</p>
           <div class="note">
-            Run this command in a separate project terminal to read the simulated code.
+            <p><strong>beta:local</strong> — Paste the command into the same terminal running the beta and press Enter. Keep it running. Each new beta starts with no accounts.</p>
+            <p><strong>npm start</strong> — Run the command in a separate terminal in the project folder.</p>
             <code>{{ 'node server/local-code.mjs ' + challenge() }}</code>
             <button type="button" (click)="copyCommand()">{{ copied() ? 'Command copied' : 'Copy command' }}</button>
           </div>

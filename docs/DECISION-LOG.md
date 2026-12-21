@@ -1,8 +1,60 @@
 # Decision log
 
+## December 22, 2026 - Catalogue and guest corrections
+
+Continue the remaining second-review findings in one local pass. Preserve existing greeting-card URLs and export behavior while using Sending wishes as an occasion in the catalogue. Keep the editor preview collapsible and lead with personal details. Support one-step host correction undo only for the same guest directory revision. Do not override current plus-one restrictions.
+
+## December 21, 2026 - Preview return and guest access
+
+Continued with the two major findings from the second critique. Retain the collapsible preview above the mobile form and add a shortcut beside save status. Require an explicit Unpublish invitation action in a dialog with Cancel focused. Keep personal links restricted to guest management.
+
+## December 21, 2026 - Remaining critique follow-up
+
+Continue the remaining interface findings with the existing arch identity. Keep the published invitation unchanged on default form submission. An explicit live update requires a fresh confirmation after edits. Group the six rehearsal finance tools without exposing them in integrated mode. No change to prices, policy or launch connections.
+
+## December 21, 2026 - Mobile editor and purchase clarity
+
+Raghav selected all six major critique findings and a collapsible preview above the mobile form. Preserve the wide split view. Package estimates remain separate from simulation records. Test amounts are disclosed on demand for regular packages. Existing test-only lifetime pricing has no retail estimate.
+
+## December 21, 2026 - Shared developer tooling
+
+Raghav requested project-wide Impeccable and the same default for future portable tooling. Share redistributable skills and reusable settings through the repository. Keep sign-ins, credentials, caches and machine-specific configuration local.
+
+## December 21, 2026 - Storefront pricing scope
+
+Raghav requested a consistent pricing, checkout and comparison experience informed by a supplied reference. The local interface displays the supplied estimates. The hosting selector adds calendar months to one invitation. No subscriptions, discounts or automatic billing. The approval status of refunds and live sales is unchanged.
+
+## December 21, 2026 - Homepage animation exception
+
+Raghav requested only the logo typing and upward exit from a supplied reference. Applied that request to the initial homepage visit. Keep the existing Royal Indian header emblem and colours, allow immediate skipping and bypass motion for direct section links and reduced motion. The wider design deferral remains in place.
+
+## December 21, 2026 - Hosting and editing terms
+
+Raghav chose 60 days to publish after purchase. The worker counts from the recorded capture time. Hosting and editing start with the first full publication and run for two UTC calendar months on Standard and four on Premium. Purchased extensions and renewals keep the original edit cutoff. Base and extension rates are in the private rehearsal file. Exclusive stays quote-based. Refund decisions are explicitly deferred. These choices supersede earlier undecided durations and fixed-day examples. No provider or public launch was authorized.
+
+## December 19, 2026 - Offline launch decisions
+
+Raghav supplied Standard and Premium base amounts and a custom Exclusive range for the private rehearsal. See the [founder worksheet](LAUNCH-DECISIONS.md). Keep Exclusive quote-based. Hosting and add-on figures remain undecided. A successful calculation grants no commercial approval. Keep earlier policy examples separate from actual retail inputs. Design, production connections and real transactions remain deferred.
+
+## December 19, 2026 - Clearance and walkthrough scope
+
+Raghav requested direct testing and copyright clearance. Record source and notice comparisons, name search leads and interactive Chrome observations separately from signed permissions, formal name checks and physical accessibility testing. The design freeze and deferred provider connections remain in effect.
+
 Source — owner planning conversation, consolidated 2026-12-17. These are product decisions. No development, spending or deployment approval is implied. Use [progress](DEVELOPMENT-PROGRESS.md) for execution state. Historical option letters alone do not identify a requirement.
 
 ## Decisions that supersede earlier proposals
+
+- December 19, 2026. Raghav requested continued development with design work skipped. Preserve existing layouts and keep real connections for launch. The offline worker uses integer INR paise, versioned terms and an explicit capture window. The formula, preparation start and package eligibility remain engineering candidates. No prices, durations, legal terms, commercial approval or provider access were granted.
+
+- December 19, 2026. Continued offline launch preparation. The [hosting rehearsal](PRODUCTION-PREPARATION.md#order-and-hosting-checks) treats a confirmed hosting record as the publication requirement. An explicit revocation closes access permanently for that order in this candidate. No automatic refund mapping, commercial pricing, duration or provider was approved.
+
+- December 19, 2026. Raghav requested accelerated completion. The integrated site and administrator checks use disposable accounts. The existing launch boundary remains in force. The local route list and request limits are engineering choices pending deployment review.
+
+- December 19, 2026. Raghav reserved every real connection for launch, including email, Razorpay, domain and hosted infrastructure. Continue with offline verification and fictional data. Existing explicit payment approval requirements remain in effect. See the [launch boundary](PRODUCTION-PREPARATION.md#launch-boundary).
+
+- December 19, 2026. The owner requested a combined production-preparation pass. The separate account listener, relay contract, database tooling and configurable hosting examples are engineering candidates. No mail provider, hosting duration, retention period, payment connection, spending or launch was approved.
+
+- December 19, 2026. Raghav deferred the final website design and UX audit. Continue technical testing and release preparation locally. Design acceptance remains open.
 
 - Sell hosted interactive invitations across occasions. Standalone photo and video products are excluded. Personal galleries and eligible background experiences remain.
 - Standard and Premium publish automatically after customer confirmation. The earlier 24–48 hour admin review proposal was withdrawn. Exclusive remains assisted.
@@ -138,3 +190,51 @@ The owner requested continuation after milestone 18. [Milestone 19](MILESTONE-19
 Raghav assigned the remaining manual walkthrough to Yogesh so local development can proceed alongside testing. This leaves partner acceptance open.
 
 Continued locally with disposable data and simulated purchases. [Milestone 20](MILESTONE-20.md) records internal evidence only. Partner acceptance, hosting and invitations remain pending. Pricing and real payments require separate approval.
+
+## December 18 - Milestone 21 pricing simulation
+
+Raghav requested continued development while Yogesh tests. Use optional local INR test inputs for Standard, Premium, A4 and A7. Preserve pending totals by default and keep Exclusive percentage-based. No retail amounts, provider, fees, spending or live transactions approved.
+
+On continuation, applied the existing independent review rule to C3 simulated rate changes and removal. Per-item profit uses price less entered direct cost. Admin decisions override startup fixtures. These are local implementation choices. Actual economics and retail terms remain undecided.
+
+On further continuation, implemented read-only C1 transaction review and customer 12 simulated text receipts. Exclusive remains percentage-based. Only priced, consistent catalogue successes contribute to the simulated INR total. No real revenue, receipt issuance by a provider or tax invoice is implied.
+
+The C2 catalogue rehearsal uses duplicate orders and service issues as provisional cases. Two non-owner administrators must approve a full simulated return. A rejection permits resubmission. The return reduces the simulated net amount without changing service or publication. This establishes no commercial eligibility or automatic refund entitlement.
+
+The C5 simulation groups returns by UTC purchase month and retains original estimated direct costs. Orders missing costs contribute to sales if their prices are known. C6 exports aggregate test data only. These are reporting assumptions for local review.
+
+On continuation, C6 and customer 12 gained on-demand simulated invoices and separate full credit notes for priced catalogue checkouts. Use the original order reference and a simulation prefix. No commercial numbering, tax treatment, external delivery or payment collection was approved.
+
+Continued C1 with a browser-only comparison of fictional INR payments and full refunds. Match on order and movement type, with a distinct transaction ID for each movement. Use the whole local catalogue history. No provider, real statement processing, settlement policy or payment activation was approved.
+
+Further C1 work uses an isolated fictional gateway in the automated beta rehearsal. Authorization alone creates no order in that exercise. Reuse the original attempt after response loss and compare the separate test ledger after restoring studio data. The normal simulated checkout remains unchanged. No commercial provider or live callback was selected.
+
+## 2026-12-19 - Local full refund rehearsal
+
+Keep the studio approval and fictional gateway entry separate so a delayed return is visible during reconciliation. Preserve the original capture for retries. This test covers a single full return per payment. Provider behavior and retail policy remain undecided.
+
+## 2026-12-19 - Website completion before Razorpay
+
+Raghav chose the fictional settlement exercise only. Leave provider integration until the whole website is complete. Notify Raghav before connecting Razorpay and wait for explicit approval, including for test mode. No provider, rate, tax treatment or refund policy has been approved by this exercise.
+
+The first admin Settlements tab is a read-only exercise with fixed examples. Keep amounts still within schedule separate from overdue shortfalls. No settlement API, upload, payout action or bank connection was added.
+
+## 2026-12-19 - Catalogue format changes
+
+Keep individual filter values available in the destination format and clear unsupported ones. Ignore incompatible values on old links. Valid combinations can still produce an empty search result. This changes browsing only and assigns no new packages.
+
+## 2026-12-19 - Keyboard navigation
+
+Use manual activation for Studio operations tabs. Moving focus must not discard form state or load a different section. Restore focus after comparison removal and RSVP completion. A delayed confirmation should leave focus on another control when the user has already moved on.
+
+## 2026-12-19 - Template preview consistency
+
+Use the same reduced-motion preference for initial editor loading, design changes and scene changes. Keep explicit film preview available. The local beta serves single byte ranges for seeking. Neither change alters invitation artwork, exported content or registered sample files.
+
+## 2026-12-19 - Authenticated local browser coverage
+
+Keep the Chrome journey as a separate test command with an isolated beta store. Administrative setup applies only to newly registered fictional reviewers in this exercise. The walkthrough leaves product authentication, partner signoff and payment authorization unchanged.
+
+## 2026-12-19 - Asset review coverage
+
+Express the existing owner approval requirement for bundled third-party fonts in the private review form. Include registered source paths and code-rendered website artwork in staged review checks. Do not infer approval from a matching file, packaged notice or source attribution. No rights were granted or assets replaced during this audit.

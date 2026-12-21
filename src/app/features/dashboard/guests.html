@@ -4,10 +4,15 @@
   <div class="feedback">
     <span role="status">{{ busy() ? 'Updating...' : status() }}</span>
     <span role="alert">{{ error() }}</span>
+    @if (undo(); as last) {
+      <button class="studio-link" [disabled]="busy() || last.updated!==data()?.rules?.updated" (click)="restore()"
+        [attr.aria-label]="'Undo correction for '+last.name+', restore '+labels[last.before]">Undo correction</button>
+    }
     <button class="studio-link" [disabled]="busy()" (click)="load()">Refresh</button>
   </div>
   @if (data(); as event) {
-    <p class="eyebrow">{{ event.names }} &middot; {{ event.date }}</p>
+    <p class="eyebrow">{{ event.names }}</p>
+    <p><time [attr.datetime]="event.date">{{ event.date | date:'longDate' }}</time></p>
     <p>{{ !event.published ? 'Private invitation' : !event.rsvp ? 'RSVP disabled in the live invitation' : 'Published' }}
       @if (event.rules.deadline) { &middot; {{ closed(event.rules.deadline) ? 'RSVP closed' : 'Reply by' }} {{ event.rules.deadline | date:'medium' }} ({{ zone }}) }
       @if (event.rules.restricted) { &middot; Personal links only }
@@ -32,9 +37,9 @@
         }
         <button appPrimaryButton (click)="saveSettings()">Save guest settings</button>
       </details>
-      <details class="panel">
+      <details class="panel" #addPanel>
         <summary>Add guests{{ event.premium ? ' or import a list' : '' }}</summary>
-        <label><input type="checkbox" name="permission" [(ngModel)]="permission"> I have permission to use these names for this invitation.</label>
+        <label><input #permissionField type="checkbox" name="permission" [(ngModel)]="permission"> I have permission to use these names for this invitation.</label>
         <label>Guest or household name<input name="person" maxlength="100" [(ngModel)]="name"></label>
         <button appSecondaryButton [disabled]="!permission || !name.trim()" (click)="change('add',{name,permission})">Add guest</button>
         @if (event.premium) {
@@ -59,37 +64,50 @@
       <p>Shared-link replies appear separately. Send a personal link to match a guest automatically. Local links only work on this device.</p>
       @for (person of visible(); track person.id) {
         <details class="person">
-          <summary>{{ person.name }} &middot; {{ person.status }} {{ person.reply?.plusOne ? '+1' : '' }}
+          <summary [id]="'guest-'+person.id">{{ person.name }} &middot; {{ person.status }} {{ person.reply?.plusOne ? '+1' : '' }}
             @if (person.reply?.image && !person.reply?.approved) { &middot; Photo awaiting review }
           </summary>
-          @if (person.token; as token) {
-            <div class="actions">
-              <button class="studio-link" [disabled]="!event.published" (click)="copy(token)">Copy personal link</button>
-              <button class="studio-link" (click)="change('rotate',{guest:person.id},'Replace this guest link? The old one will stop working.')">Replace link</button>
-            </div>
-          } @else { <p>Shared-link response</p> }
-          @if (person.reply; as reply) {
-            <p>{{ reply.note }}</p>
-            @if (reply.image) {
-              <img [src]="reply.image" alt="Private guest submission for review" loading="lazy">
-              @if (reply.approved) { <p>Approved for this invitation</p> }
-              @else if (event.rules.photos) {
-                <button appSecondaryButton (click)="change('approve',{guest:person.id,permission:true},'Confirm you have permission to show this photo to everyone with invitation access.')">Approve photo</button>
+          <div role="group" [attr.aria-labelledby]="'guest-'+person.id">
+            @if (person.token; as token) {
+              <div class="actions">
+                <button class="studio-link" [disabled]="!event.published" (click)="copy(token,person.id)">Copy personal link</button>
+                <button class="studio-link" (click)="change('rotate',{guest:person.id},'Replace this guest link? The old one will stop working.')">Replace link</button>
+              </div>
+            } @else { <p>Shared-link response</p> }
+            @if (person.reply; as reply) {
+              <p>{{ reply.note }}</p>
+              @if (reply.image) {
+                <img [src]="reply.image" alt="Private guest submission for review" loading="lazy">
+                @if (reply.approved) { <p>Approved for this invitation</p> }
+                @else if (event.rules.photos) {
+                  <button appSecondaryButton (click)="change('approve',{guest:person.id,permission:true},'Confirm you have permission to show this photo to everyone with invitation access.')">Approve photo</button>
+                }
+                <button class="studio-link" (click)="change('reject',{guest:person.id},'Permanently remove this photo from the invitation?')">Remove photo</button>
               }
-              <button class="studio-link" (click)="change('reject',{guest:person.id},'Permanently remove this photo from the invitation?')">Remove photo</button>
             }
-          }
-          <div class="actions">
-            <button class="studio-link" (click)="change('correct',{guest:person.id,response:'yes'})">Attending</button>
-            @if (event.plusOne) { <button class="studio-link" (click)="change('correct',{guest:person.id,response:'plus'})">Attending +1</button> }
-            <button class="studio-link" (click)="change('correct',{guest:person.id,response:'no'})">Declined</button>
-            @if (person.reply && person.token) {
-              <button class="studio-link" (click)="change('reset',{guest:person.id},'Delete this reply and photo so the guest can reply again?')">Reset reply</button>
+            <div class="actions">
+              <button class="studio-link" (click)="change('correct',{guest:person.id,response:'yes'})">Attending</button>
+              @if (event.plusOne) { <button class="studio-link" (click)="change('correct',{guest:person.id,response:'plus'})">Attending +1</button> }
+              <button class="studio-link" (click)="change('correct',{guest:person.id,response:'no'})">Declined</button>
+              @if (person.reply && person.token) {
+                <button class="studio-link" (click)="change('reset',{guest:person.id},'Delete this reply and photo so the guest can reply again?')">Reset reply</button>
+              }
+              <button class="studio-link" (click)="change('remove',{guest:person.id},'Remove this guest, link, reply and any submitted photo?')">Remove record</button>
+            </div>
+            @if (affected()===person.id) {
+              <p class="result">{{ error() || (busy() ? 'Updating…' : status()) }}</p>
             }
-            <button class="studio-link" (click)="change('remove',{guest:person.id},'Remove this guest, link, reply and any submitted photo?')">Remove record</button>
           </div>
         </details>
-      } @empty { <p>No guests in this view.</p> }
+      } @empty {
+        @if (rows().length) {
+          <p>No guests match these filters.</p>
+          <button class="studio-link" (click)="clearFilters()">Clear search and filters</button>
+        } @else {
+          <p>No guests yet. Add a guest to create a personal invitation link.</p>
+          <button class="studio-link" (click)="addPanel.open=true; permissionField.focus()">Add guests</button>
+        }
+      }
     </fieldset>
   }
 </section>

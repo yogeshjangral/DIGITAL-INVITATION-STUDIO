@@ -53,7 +53,7 @@ async function browser(root, origin) {
         ? {type:'landscapePrimary',angle:90} : {type:'portraitPrimary',angle:0}});
     await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
   }
-  async function profile(name,width=390) {
+  async function profile(name,width=390,motion='reduce') {
     sessionId=undefined;
     if (!profiles.has(name)) {
       const {browserContextId}=await send('Target.createBrowserContext');
@@ -61,7 +61,7 @@ async function browser(root, origin) {
       const attached=await send('Target.attachToTarget',{targetId,flatten:true});
       profiles.set(name,{session:attached.sessionId,targetId});
       await send('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:false},attached.sessionId);
-      await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]},attached.sessionId);
+      await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:motion}]},attached.sessionId);
     }
     const {targetId,session}=profiles.get(name);
     await send('Target.activateTarget',{targetId});
@@ -185,6 +185,151 @@ async function startJourney(t,accountJourney=false) {
   return {chrome,worker,origin,root,staff};
 }
 
+test('mobile discovery, customization and draft preview preserve input',{timeout:60000},async t=>{
+  const {chrome,worker}=await startJourney(t,true);
+  const {profile,go,see,evaluate,fill,click,until}=chrome;
+  await profile('mobile-editor',390);
+  await go('/templates');
+  await see('.websites article');
+  await evaluate('document.fonts.ready.then(()=>true)');
+  const top=selector=>evaluate('document.querySelector('+JSON.stringify(selector)+').getBoundingClientRect().top');
+  const artwork=await top('.websites article');
+  t.diagnostic('First website at '+Math.round(artwork)+'px');
+  assert.ok(artwork<650);
+  assert.equal(await evaluate("document.body.innerText.includes('Clear all filters')"),false);
+  assert.equal(await evaluate("document.querySelector('.occasion-picker option[value=greeting-card]').textContent.trim()"),'Sending wishes');
+  await fill('.occasion-picker','wedding');
+  await until("location.search.includes('category=wedding')",'occasion filter');
+  await chrome.text('Clear all filters');
+  await go('/templates/royal-wedding');
+  await see('a.customize');
+  assert.ok(await top('a.customize')<400);
+  await evaluate("document.querySelector('a.customize').click()");
+  await see('input[name=names]');
+  assert.ok(await top('input[name=names]')<await top('select[name=design]'));
+  assert.ok(await top('input[name=date]')<await top('select[name=design]'));
+  assert.ok(await top('.save-help')<await top('input[name=names]'));
+  assert.equal(await evaluate("document.querySelector('#draft-preview').hidden"),true);
+  await fill('input[name=names]','Garden rehearsal');
+  await click('.toggle-preview');
+  await see('#draft-preview app-event-details');
+  assert.ok(await top('#draft-preview')<await top('form'));
+  await click('.toggle-preview');
+  await until("document.querySelector('#draft-preview').hidden",'collapse preview');
+  await evaluate("document.querySelector('input[name=venue]').focus(); document.activeElement.scrollIntoView({block:'center',behavior:'instant'})");
+  await fill('input[name=venue]','Rehearsal Hall');
+  const venueTop=await top('input[name=venue]');
+  assert.ok(await top('.draft .jump')<120);
+  await click('.draft .jump');
+  await until("document.activeElement.matches('.toggle-preview') && document.activeElement.getAttribute('aria-expanded')==='true'",'focus preview return');
+  await chrome.press('Enter');
+  await until("document.activeElement.name==='venue' && document.querySelector('#draft-preview').hidden",'return to venue');
+  assert.ok(Math.abs(await top('input[name=venue]')-venueTop)<4);
+  assert.equal(await evaluate("document.activeElement.value"),'Rehearsal Hall');
+  await evaluate("document.querySelector('details.appearance').open=true");
+  await chrome.button('Preview paper');
+  await see('#draft-preview app-card-face');
+  await click('.toggle-preview');
+  await chrome.button('Play opening scene');
+  await see('#draft-preview app-opening');
+  await click('.toggle-preview');
+  assert.equal(await evaluate("document.querySelector('input[name=names]').value"),'Garden rehearsal');
+  await evaluate("document.querySelector('.save-help a').click()");
+  await until("location.pathname==='/login' && location.search.includes('resume=royal-wedding')",'resume draft');
+  await see('a[href^="/register"]');
+  await evaluate("document.querySelector('a[href^=\"/register\"]').click()");
+  await until("location.pathname==='/register' && location.search.includes('resume=royal-wedding')",'register with draft');
+  await fill('input[name=email]','draft@example.test');
+  const delivery=once(worker,'message');
+  await click('button.primary');
+  await see('input[name=code]');
+  const [{code}]=await delivery;
+  await fill('input[name=code]',code);
+  await fill('input[name=name]','Customer');
+  await fill('input[name=password]',randomUUID());
+  await click('button.primary');
+  await chrome.text('Customer Dashboard');
+  const [draft]=await chrome.api('events');
+  assert.equal(draft.card.names,'Garden rehearsal');
+  assert.equal(draft.published,0);
+});
+
+test('package estimates follow hosting choices through comparison and checkout',{timeout:60000},async t=>{
+  const {chrome}=await startJourney(t);
+  const {profile,go,see,until,evaluate,click,button,checkNames,fill}=chrome;
+  const follow=selector=>evaluate("document.querySelector("+JSON.stringify(selector)+").click()");
+  const content=selector=>evaluate("document.querySelector("+JSON.stringify(selector)+").innerText");
+  for(const width of [1280,320]) {
+    await profile('plans'+width,width);
+    await go('/#pricing');
+    await see('#pricing .choose');
+    await checkNames('pricing '+width);
+    assert.match(await content('.featured strong'),/1,999/);
+    await button('+3 months');
+    await until("document.querySelector('.featured strong').innerText.includes('2,296')",'extra hosting estimate');
+    assert.match(await content('.range'),/5,999.*11,999/);
+    await follow('.featured .choose');
+    await see('.websites .select-plan');
+    assert.match(await content('.websites .rate'),/2,296.*7 months/);
+    await click('[data-compare="moonlit-regatta"]');
+    await click('.websites [data-compare]:not([data-compare="moonlit-regatta"])');
+    await button('Compare designs');
+    await see('dialog[open] .checkout');
+    await checkNames('package comparison '+width);
+    assert.match(await content('dialog[open]'),/7 months of hosting.*4 months to edit/);
+    await follow('dialog[open] .checkout');
+    await see('input[name=months]');
+    await checkNames('package checkout '+width);
+    assert.equal(await evaluate("document.querySelector('input[name=months]').value"),'3');
+    assert.match(await content('.estimate'),/2,296/);
+    await fill('input[name=months]','1');
+    assert.match(await content('.estimate'),/2,098/);
+    await follow('.details a');
+    await see('.websites .rate');
+    await follow('.websites article > a');
+    await see('a[href^="/checkout/"]');
+    await follow('a[href^="/checkout/"]');
+    await see('.estimate');
+    assert.match(await content('.estimate'),/2,098/);
+  }
+});
+
+test('homepage types the studio name and lifts away without blocking navigation',{timeout:45000},async t=>{
+  const {chrome}=await startJourney(t);
+  const {profile,go,see,until,evaluate,press,mobileViewport,tap}=chrome;
+  const intro='app-studio-intro';
+  const gone=()=>until("!document.querySelector('app-studio-intro')",'introduction dismissed');
+  await profile('intro',1100,'no-preference');
+  await go('/');
+  await see(intro+' button');
+  await until("document.querySelector('app-studio-intro .letter:last-child')?.getBoundingClientRect().width>0 && getComputedStyle(document.querySelector('app-studio-intro .letter:last-child')).opacity==='1'",'typed wordmark');
+  await until("document.querySelector('app-studio-intro button')?.getBoundingClientRect().top<0",'upward reveal');
+  await gone();
+  await see('app-home h1');
+  await go('/?source=direct#personalize');
+  await see('app-home h1');
+  assert.equal(await evaluate("!!document.querySelector('app-studio-intro')"),false);
+  await go('/');
+  await see(intro+' button');
+  await press('Tab');
+  await gone();
+  await go('/templates');
+  await see('.brand');
+  await evaluate("document.querySelector('app-site-header a.brand').click()");
+  await see('app-home h1');
+  assert.equal(await evaluate("!!document.querySelector('app-studio-intro')"),false);
+  await mobileViewport(320,640);
+  await go('/');
+  await see(intro+' button');
+  assert.ok(await evaluate("document.querySelector('app-studio-intro .identity').getBoundingClientRect().width<=innerWidth"));
+  await tap(intro+' button');
+  await gone();
+  await profile('reduced');
+  await go('/');
+  await see('app-home h1');
+  assert.equal(await evaluate("!!document.querySelector('app-studio-intro')"),false);
+});
+
 test('keyboard navigation and comparison at narrow desktop widths',{timeout:60000},async t=>{
   const {chrome}=await startJourney(t);
   const {profile,go,see,press,until,checkNames,click,evaluate}=chrome;
@@ -264,7 +409,7 @@ test('customer account cookie survives browser reload and ends at logout',{timeo
   await text('Admin Dashboard');
   assert.equal((await api('me')).admin,1);
   await text('Recent orders');
-  assert.equal(await chrome.evaluate("document.querySelector('#ops-Pricing, #ops-Settlements, app-rights-panel')===null"),true);
+  assert.equal(await chrome.evaluate("document.querySelector('#ops-Finance, app-rights-panel')===null"),true);
   assert.ok(Array.isArray((await api('admin/operations')).queue));
   assert.equal(await chrome.evaluate("fetch('/api/admin/pricing').then(r=>r.status)"),404);
   await button('Log out');
@@ -298,6 +443,9 @@ test('two buyers, one guest and two independent refund reviewers', {timeout:1500
     await click('button.primary');
     if (checkout) {
       await until("location.pathname==="+JSON.stringify('/checkout/'+checkout),'checkout return');
+      await see('.test-amounts summary');
+      assert.equal(await evaluate("document.querySelector('.test-amounts').open"),false);
+      await evaluate("document.querySelector('.test-amounts summary').click()");
       await text('106.67');
       return api('me');
     }
@@ -400,6 +548,10 @@ test('two buyers, one guest and two independent refund reviewers', {timeout:1500
     await checkNames('admin order lookup');
     await click('#ops-Approvals');
     await text('No requests awaiting review.');
+    await evaluate("document.querySelector('#ops-Approvals').focus()");
+    await press('ArrowLeft');
+    await until("document.activeElement.id==='ops-Finance'",'focus Finance');
+    await press('Enter');
     await button('Pricing');
     await see('app-pricing');
     await checkNames('admin pricing');
@@ -488,6 +640,7 @@ test('two buyers, one guest and two independent refund reviewers', {timeout:1500
   await until("location.pathname==='/dashboard'",'manual recovery');
   assert.equal((await api('events')).find(item=>item.id===first.id).updated,initial.updated);
   await text('Fictional Garden');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.overview p:not(.eyebrow)')).color"),'rgb(255, 249, 239)');
   await profile('guest',320);
   await mobileViewport(320,640);
   await go('/i/'+first.id);
@@ -533,6 +686,24 @@ test('two buyers, one guest and two independent refund reviewers', {timeout:1500
   await button('Add guest');
   await text('New Visitor');
   await checkNames('guest list');
+  await fill('input[name=search]','Visitor missing');
+  await text('No guests match these filters.');
+  await button('Clear search and filters');
+  await text('New Visitor');
+  const correctGuest=async (name,label)=>{
+    await evaluate(`Array.from(document.querySelectorAll('details.person')).forEach(row=>row.open=row.querySelector('summary').innerText.includes(${JSON.stringify(name)}))`);
+    await evaluate(`Array.from(document.querySelectorAll('details.person[open] button')).find(b=>b.textContent.trim()===${JSON.stringify(label)}).click()`);
+  };
+  await correctGuest('New Visitor','Attending');
+  await text('Changed from Pending to Attending');
+  await until("document.querySelector('details.person[open] .result')?.innerText.includes('Changed from Pending')",'local RSVP result');
+  await button('Undo correction');
+  await text('Restored Pending');
+  await correctGuest('Test Visitor','Declined');
+  await text('Changed from Attending to Declined');
+  await button('Undo correction');
+  await text('Restored Attending');
+  await checkNames('guest corrections');
   await go(first.link);
   await dropDraftResponse();
   await fill('input[name=venue]','Unpublished studio edit');
@@ -544,6 +715,18 @@ test('two buyers, one guest and two independent refund reviewers', {timeout:1500
   assert.equal(await evaluate("document.body.innerText.includes('Reload latest')"),false,'own saved draft treated as a conflict');
   await text('Saved privately at');
   assert.equal((await api('events')).find(item=>item.id===first.id).updated,committed.updated);
+  assert.equal(await evaluate("document.querySelector('button[name=publishChanges]').closest('details').open"),false);
+  assert.equal(await evaluate("document.querySelector('button[name=publishChanges]').disabled"),true);
+  await button('Save private changes');
+  await text('Customer Dashboard');
+  await button('Unpublish');
+  await until("document.querySelector('dialog[open]')?.innerText.includes('Fictional Garden') && document.activeElement.textContent.trim()==='Cancel'",'unpublish confirmation defaults to Cancel');
+  assert.match(await evaluate("document.querySelector('dialog[open]').innerText"),/Guests will lose access/);
+  await press('Escape');
+  await until("!document.querySelector('dialog[open]')",'dismiss unpublish');
+  await button('Unpublish');
+  await button('Cancel');
+  assert.equal((await api('events')).find(item=>item.id===first.id).published,1);
   await profile('guest');
   await go('/i/'+first.id);
   await text('Fictional Garden');
@@ -579,6 +762,7 @@ test('two buyers, one guest and two independent refund reviewers', {timeout:1500
   await fill('#panel-Audit input','');
   await see('#panel-Audit article');
   await checkNames('admin audit');
+  await button('Finance');
   await button('Transactions');
   await see('app-transactions .totals');
   const amounts=selector=>evaluate(`Array.from(document.querySelectorAll(${JSON.stringify(selector)}),e=>e.textContent.trim())`);

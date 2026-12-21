@@ -6,7 +6,8 @@ dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr
 dl div {display:flex;flex-direction:column-reverse}
 dd {font:600 2.1rem/1.2 var(--font-heading);color:#f6d99d}
 dt {font-size:.88rem}
-[aria-pressed=true] {background:#50172a;color:#fff9ef}
+:is([aria-selected=true],[aria-pressed=true]) {background:#50172a;color:#fff9ef}
+:is([role=tab],[role=tabpanel]):focus-visible {outline:3px solid #50172a;outline-offset:3px}
 h3,.studio-form,.studio-actions {margin-top:1rem}
 button,input {max-width:100%;white-space:normal;overflow-wrap:anywhere}
 p {margin-block:.6rem}

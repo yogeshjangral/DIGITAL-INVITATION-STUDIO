@@ -8,6 +8,34 @@ import { directoryRows } from './features/dashboard/guests';
 import { routes } from './app.routes';
 
 describe('Guests',()=>{
+  it('drops undo when another RSVP changes the directory after a correction',async()=>{
+    let updated=1;
+    const actions:string[]=[];
+    const api=vi.spyOn(globalThis,'fetch').mockImplementation(async (url,init)=>{
+      if (url!=='/api/guests') return Response.json({name:'Host'});
+      const data=JSON.parse(String(init?.body));
+      if (data.action==='list') return Response.json({
+        names:'Celebration',date:'2027-05-12',rules:{updated},people:[{id:'a',name:'Mira',token:'personal'}],
+        replies:updated===1?[]:[{id:'a',name:'Mira',attending:1,plusOne:0,note:''}]
+      });
+      actions.push(data.action);
+      return Response.json({updated:++updated});
+    });
+    try {
+      TestBed.configureTestingModule({providers:[provideRouter(routes,withComponentInputBinding())]});
+      const h=await RouterTestingHarness.create('/guests/example');
+      const root=h.routeNativeElement!;
+      const button=(label:string)=>Array.from(root.querySelectorAll('button')).find(b=>b.textContent.trim()===label);
+      await vi.waitFor(()=>{h.detectChanges();expect(button('Attending')).toBeTruthy();});
+      button('Attending')!.click();
+      await vi.waitFor(()=>{h.detectChanges();expect(button('Undo correction')?.disabled).toBe(false);});
+      updated++;
+      button('Refresh')!.click();
+      await vi.waitFor(()=>{h.detectChanges();expect(button('Undo correction')).toBeUndefined();});
+      expect(actions).toEqual(['correct']);
+    } finally { api.mockRestore(); }
+  });
+
   it('reads quoted names without importing other columns',()=>{
     expect(csvNames('Name,Notes\r\n"Guest, A","one\ntwo"\r\n"Guest ""B""",private\r\n'))
       .toEqual(['Guest, A','Guest "B"']);

@@ -1,8 +1,9 @@
 import { correction, requestCorrection } from './operations.mjs';
 import { notifyOwner } from './notifications.mjs';
+import { checkEditing, checkPublication } from './hosting.mjs';
 import { createHash } from 'node:crypto';
 import publication from '../src/app/core/publication.json' with { type: 'json' };
-import { store, rowLock, snapshots } from './store.mjs';
+import { store, rowLock, snapshots, simulated } from './site-store.mjs';
 
 const policy=JSON.stringify(publication);
 const hash=card=>createHash('sha256').update(card).digest('hex');
@@ -10,7 +11,8 @@ function check(value,message,status=400) {
   if (!value) throw Object.assign(Error(message),{status});
 }
 
-export async function mayPublish(tx,id,card) {
+export async function mayPublish(tx,id,card,due) {
+  await checkPublication(tx,id,card,due);
   check(!await tx.get('SELECT event FROM blocked_events WHERE event=?',id),
     'Publication has been disabled pending review. Contact the studio.',403);
   const review=await correction(tx,id,card);
@@ -59,6 +61,7 @@ export async function publicationAction(id,owner,data,validate) {
         schedule:queued ? {attempts:queued.attempts,retryAt:queued.retry_at,due:queued.due,zone:queued.zone,failed:!!queued.failed,card:JSON.parse(queued.card)} : null};
     }
     check(data.updated===event.updated,'This invitation changed. Reload before continuing.',409);
+    if (action==='requestCorrection') await checkEditing(tx,id);
     if (action==='requestCorrection'||action==='withdraw') return requestCorrection(tx,event,owner,data);
     const now=Date.now(), updated=Math.max(now,event.updated+1);
     if (action==='cancel') {
@@ -77,10 +80,11 @@ export async function publicationAction(id,owner,data,validate) {
       if (action==='rollback') check(version,'Choose a previous release.');
       const source=pinned ? queued.card : action==='rollback' ? version.card : event.card;
       const card=JSON.stringify(validate(JSON.parse(source)));
-      await mayPublish(tx,id,card);
-      if (action==='schedule'||action==='reschedule') {
+      const scheduling=action==='schedule'||action==='reschedule';
+      if (scheduling) validTime(data.due,data.zone,now);
+      await mayPublish(tx,id,card,scheduling && !simulated()?data.due:undefined);
+      if (scheduling) {
         const {due,zone}=data;
-        validTime(due,zone,now);
         await tx.run(`INSERT INTO publication_queue(event,card,digest,due,zone,terms,accepted,failed)
           VALUES(?,?,?,?,?,?,?,0) ON CONFLICT(event) DO UPDATE SET card=excluded.card,digest=excluded.digest,
           due=excluded.due,zone=excluded.zone,terms=excluded.terms,accepted=excluded.accepted,failed=0`,
@@ -115,7 +119,7 @@ export async function activateDue(validate,id) {
         try {
           check(job.terms===publication.version && hash(job.card)===job.digest,'Reconfirm this release.');
           validate(JSON.parse(job.card));
-          await mayPublish(tx,event,job.card);
+          await mayPublish(tx,event,job.card,job.due);
           await release(tx,event,row.owner,job.card,now,job.accepted);
           await tx.run('UPDATE events SET published=1,updated=? WHERE id=?',updated,event);
           await notifyOwner(tx,row.owner,'published',event);

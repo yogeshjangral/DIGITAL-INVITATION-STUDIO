@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { resolveMaster } from '../src/app/core/template-engine.ts';
-import { store, rowLock } from './store.mjs';
+import { store, rowLock } from './site-store.mjs';
 
 function check(ok,message,status=400) {
   if (!ok) throw Object.assign(Error(message),{status});

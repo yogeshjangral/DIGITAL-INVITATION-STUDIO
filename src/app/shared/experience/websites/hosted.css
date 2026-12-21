@@ -9,7 +9,7 @@ h1 {font:italic 400 clamp(2.3rem,12cqw,5.6rem)/1.12 serif; margin:4cqw 0; letter
 .night h1 {font-style:normal; letter-spacing:.02em}
 .modern h1 {font-family:sans-serif}
 p {color:inherit; line-height:1.5}
-.kicker {font:bold clamp(.67rem,2.8cqw,.84rem)/1.5 sans-serif; letter-spacing:.18em; text-transform:uppercase}
+.kicker {font:bold clamp(.75rem,2.8cqw,.84rem)/1.5 sans-serif; letter-spacing:.18em; text-transform:uppercase}
 .date {font:clamp(1rem,4.4cqw,1.45rem)/1.4 serif}
 .date span {padding-inline:4px; color:var(--accent)}
 .artFirst app-venue {order:-1}

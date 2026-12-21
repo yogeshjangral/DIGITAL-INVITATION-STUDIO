@@ -1,12 +1,33 @@
 @let item=order();
+@if (item.hosting.expiring || item.hosting.state==='expired') {
+  <p role="status">Simulated hosting {{ item.hosting.expiring?'expires':'expired' }} {{ item.hosting.expiresAt | date:'medium':'UTC' }} UTC. Open Hosting and support to review renewal.</p>
+}
 <details>
   <summary>{{ item.selection.tier }} order &middot; Hosting and support</summary>
   <p><strong>Simulated order</strong> {{ item.orderId }}</p>
   <p>{{ item.created | date:'medium' }} &middot; Design version {{ item.selection.version }}</p>
   <p>{{ item.selection.included }}</p>
+  @if (needsReview()) {
+    <p role="alert">Ask the studio to check this order before downloading a receipt.</p>
+  } @else if (item.selection.quote; as price) {
+    <p>Simulated checkout total {{ amount(price.total) }} · Website {{ amount(price.base) }} · Hosting {{ amount(price.hosting) }}. No payment collected.</p>
+  }
   <p>At checkout &middot; {{ item.selection.lifetime ? 'Lifetime hosting' : item.selection.months ? item.selection.months+' extra hosting months' : 'Base hosting' }}</p>
   <p><strong>Current selection</strong> &middot; {{ item.hosting.lifetime ? 'Lifetime hosting' : item.hosting.months ? item.hosting.months+' extra hosting months' : 'Base hosting' }}</p>
-  <p>Hosting would start at first publication. Prices, expiry and the editing cutoff are unset. Extending hosting leaves editing time unchanged.</p>
+  @if (item.hosting.state) {
+    @if (item.hosting.state==='waiting') {
+      <p>Simulated hosting starts at first publication.</p>
+    } @else if (item.hosting.lifetime) {
+      <p>Simulated lifetime hosting has no expiry.</p>
+    } @else {
+      <p>Simulated hosting {{ item.hosting.state==='expired'?'expired':'expires' }} {{ item.hosting.expiresAt | date:'medium':'UTC' }} UTC.</p>
+    }
+    @if (item.hosting.editUntil) {
+      <p>Editing {{ item.hosting.editingClosed?'closed':'closes' }} {{ item.hosting.editUntil | date:'medium':'UTC' }} UTC. Renewing hosting leaves this deadline unchanged.</p>
+    }
+  } @else {
+    <p>Hosting would start at first publication. Prices, expiry and the editing cutoff are unset. Extending hosting leaves editing time unchanged.</p>
+  }
   @if (item.activity.length) {
     <ol aria-label="Order history">
       @for (entry of item.activity; track entry.revision) {
@@ -42,20 +63,23 @@
           }
           <label>Message to the studio<textarea name="message" maxlength="3000" rows="3" [ngModel]="text()" (ngModelChange)="text.set($event)"></textarea></label>
         }
-        <button class="studio-link" [disabled]="!valid()" (click)="reviewing.set(true); notice.set(''); error.set('')">Review {{ hosting()?'simulation':'request' }}</button>
+        <button class="studio-link" [disabled]="!valid()" (click)="review()">Review {{ hosting()?'simulation':'request' }}</button>
       }
     } @else {
       <div class="review">
         <strong>{{ labels[kind()] }}</strong>
         @if (kind()==='extend') {
           <p>{{ item.hosting.months }} extra months + {{ months() }} months = {{ item.hosting.months + (months() || 0) }} extra months.</p>
+          @if (projected()) {
+            <p role="status">Confirming now would extend hosting until approximately {{ projected() | date:'medium':'UTC' }} UTC.</p>
+          }
         } @else if (kind()==='lifetime') {
           <p>Lifetime hosting replaces the month-based selection for this simulation.</p>
         } @else {
           <p class="whitespace-pre-line">{{ text() }}</p>
           <p>This request stays in the local studio inbox. The invitation and package stay unchanged.</p>
         }
-        @if (hosting()) { <p>Price pending. No charge, hosting activation or change to editing access.</p> }
+        @if (hosting()) { <p>Price pending. No payment will be taken. Editing access stays unchanged.</p> }
         <div class="studio-actions">
           <button appPrimaryButton (click)="confirm()">{{ hosting()?'Confirm simulation':'Save request' }}</button>
           <button class="studio-link" (click)="reviewing.set(false)">Go back</button>
@@ -63,6 +87,35 @@
       </div>
     }
   </fieldset>
+  @if (!needsReview()) {
+    <button class="studio-link" (click)="download()">Download simulated receipt (.txt)</button>
+    @if (item.selection.quote) {
+      <app-order-document [orderId]="item.orderId" kind="invoice" />
+      @if (item.refund?.action==='refund') {
+        <app-order-document [orderId]="item.orderId" kind="credit" />
+      }
+      <p>Open the downloaded document in a browser to print or save as PDF.</p>
+    } @else {
+      <p>Invoices are available for orders with a recorded test price.</p>
+    }
+    <details>
+      <summary>Refund review · {{ item.refund ? refundLabels[item.refund.action] : 'Local simulation' }}</summary>
+      <p>Review covers the full original checkout. No money moves and the invitation stays unchanged.</p>
+      @if (!item.refund || item.refund.action==='reject') {
+        <fieldset class="studio-form" [disabled]="busy()">
+          <label>Order issue
+            <select [(ngModel)]="issue" (ngModelChange)="confirmRefund=false">
+              <option value="">Choose an issue</option>
+              <option>Duplicate order</option>
+              <option>Service issue</option>
+            </select>
+          </label>
+          <label><input type="checkbox" [(ngModel)]="confirmRefund" [disabled]="!issue"> Request a simulated full refund review for this order</label>
+          <button appPrimaryButton [disabled]="!issue || !confirmRefund" (click)="requestRefund()">Submit refund request</button>
+        </fieldset>
+      }
+    </details>
+  }
   <p role="status">{{ busy()?'Saving...':notice() }}</p>
   <p role="alert">{{ error() }}</p>
 </details>

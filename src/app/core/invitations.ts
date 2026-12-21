@@ -121,8 +121,8 @@ export function sample(id = 'royal-wedding', version?:number): Invitation {
 
 export interface Reply { name: string; attending: number; plusOne: number; note: string; }
 export const termsVersion = publication.version;
-export interface SavedEvent { views?:{enabled:number;total:number}; awaiting?:number; restricted?:number; schedule?:{due:number;zone:string;failed:number}; updated: number; hasDraft?: boolean; unavailable?: boolean; blocked?: number; id: string; card: Invitation; published: number; replies: Reply[]; }
-export interface Account { id?:string; name: string; email: string; admin: number; }
+export interface SavedEvent { requiresOrder?:boolean; views?:{enabled:number;total:number}; awaiting?:number; restricted?:number; schedule?:{due:number;zone:string;failed:number}; updated: number; hasDraft?: boolean; unavailable?: boolean; blocked?: number; id: string; card: Invitation; published: number; replies: Reply[]; }
+export interface Account { integrated?:boolean; id?:string; name: string; email: string; admin: number; }
 export interface Ticket {
   id: string; email: string; subject: string; message: string; status: string;
   messages: { author: string; message: string }[];

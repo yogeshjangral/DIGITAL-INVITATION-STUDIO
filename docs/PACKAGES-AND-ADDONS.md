@@ -1,5 +1,11 @@
 # Packages and add-ons
 
+At /#pricing the local package cards offer included hosting, one extra month or three extra months. Standard and Premium lead to filtered hosted designs and the selected extra months follow into checkout. The comparison table describes the plans. The catalogue compares up to three individual designs. Exclusive leads to a custom enquiry. Estimates are visible in the client bundle. Confirm final amounts before public release.
+
+## Milestone 21 test pricing
+
+[Test rates](MILESTONE-21.md) apply to all eleven hosted designs. A4 adds a per-month amount. A7 replaces A4 on Premium. The examples below describe earlier milestones. The founders supplied base and monthly amounts privately. See the [current terms](LAUNCH-DECISIONS.md) for the two and four month inclusions. No public offer is active.
+
 ## Milestone 18 collections
 
 The [hosted catalogue](TEMPLATE-SYSTEM.md#milestone-18-collection) now includes six Standard and five Premium prototypes. The new Standard designs use fixed illustrations and the same three-photo limit. The four new Premium designs use a turning 3D ornament, optional Hindi message and six-second silent teaser with the settings and limits of the original Premium product. The first two designs retain their existing checkout descriptions for replay. No commercial price or package eligibility has been approved.

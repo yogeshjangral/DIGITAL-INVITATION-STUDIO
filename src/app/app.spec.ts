@@ -233,6 +233,52 @@ describe('Studio routing', () => {
     } finally {confirm.mockRestore();api.mockRestore();}
   });
 
+  it.each(['offline','committed','other tab','published'])('recovers an interrupted private write: %s',async scenario=>{
+    const row={id:'draft',updated:10,card:sample(),published:0,replies:[]};
+    const writes:Array<{updated:number,card:typeof row.card}>=[];
+    const api=vi.spyOn(globalThis,'fetch').mockImplementation(async (url,init)=>{
+      if (url==='/api/me') return Response.json({name:'Host',email:'host@example.test',admin:0});
+      if (url!=='/api/events/draft') return Response.json([row]);
+      const body=JSON.parse(String(init?.body));
+      writes.push(body);
+      if (writes.length>1) return Response.json({updated:12});
+      if (scenario!=='offline') {
+        row.updated=11;
+        row.card=body.card;
+        if (scenario==='other tab') row.card={...row.card,names:'Different edit'};
+        if (scenario==='published') row.published=1;
+      }
+      throw new TypeError('Connection lost');
+    });
+    try {
+      const h=await RouterTestingHarness.create('/editor/royal-wedding?edit=draft');
+      const el=h.routeNativeElement!;
+      const waitForText=(value:string)=>vi.waitFor(()=>{
+        h.detectChanges();
+        expect(el.textContent).toContain(value);
+      },{timeout:3000});
+      await waitForText('Private autosave on');
+      const names=el.querySelector<HTMLInputElement>('[name=names]')!;
+      const type=(value:string)=>{
+        names.value=value;
+        names.dispatchEvent(new Event('input',{bubbles:true}));
+        h.detectChanges();
+      };
+      type('First edit');
+      await waitForText('Retry private save');
+      type('Latest edit');
+      if (scenario==='other tab' || scenario==='published') {
+        await waitForText('Keep a private copy');
+        expect(writes.length).toBe(1);
+      } else {
+        await waitForText('Saved privately at');
+        expect(writes.length).toBe(2);
+        expect(writes[1]).toMatchObject({updated:scenario==='offline'?10:11,card:{names:'Latest edit'}});
+      }
+      expect(names.value).toBe('Latest edit');
+    } finally {api.mockRestore();}
+  });
+
   it('restores removed gallery media before saving and clears publication consent',async()=>{
     const card=sample('marigold-veranda');
     card.site!.galleryRights=true;
@@ -304,6 +350,14 @@ describe('Studio routing', () => {
       await harness.fixture.whenStable();
       expect(save.disabled).toBe(true);
       expect(rights.checked).toBe(false);
+      rights.click();
+      harness.detectChanges();
+      save.click();
+      await harness.fixture.whenStable();
+      const update=api.mock.calls.find(([url,init])=>url==='/api/events' && init?.method==='POST');
+      expect(JSON.parse(String(update?.[1]?.body))).toMatchObject({
+        id:'edit-test',published:true,rightsConfirmed:true,card:{names:'Updated invitation'}
+      });
     } finally { api.mockRestore(); }
   });
 

@@ -6,19 +6,21 @@
   "validUntil": null,
   "Standard": {
     "basePaise": null,
-    "includedMonths": null,
+    "includedMonths": 2,
     "monthlyPaise": null,
-    "prepareDays": null,
+    "prepareDays": 60,
     "editDays": null,
-    "reminderDays": null
+    "reminderDays": null,
+    "editMonths": 2
   },
   "Premium": {
     "basePaise": null,
-    "includedMonths": null,
+    "includedMonths": 4,
     "monthlyPaise": null,
     "lifetimePaise": null,
-    "prepareDays": null,
+    "prepareDays": 60,
     "editDays": null,
-    "reminderDays": null
+    "reminderDays": null,
+    "editMonths": 4
   }
 }

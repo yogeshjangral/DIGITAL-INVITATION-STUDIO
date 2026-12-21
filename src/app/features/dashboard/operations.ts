@@ -1,8 +1,14 @@
-import { Component, OnInit, output, signal } from '@angular/core';
+import { Component, OnInit, output, signal, input, computed } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { message, request } from '../../core/studio';
 import { orderActions, OrderUpdate } from '../../core/checkout';
+import { PricingComponent } from './pricing';
+import { TransactionsComponent } from './transactions';
+import { RefundsComponent } from './refunds';
+import { FinancialsComponent } from './financials';
+import { ReconciliationComponent } from './reconciliation';
+import { SettlementsComponent } from './settlements';
 import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/ui/buttons';
 
 interface Reference {order_id:string;created:number}
@@ -35,20 +41,43 @@ export function reference(value:string) {
 
 @Component({
   selector:'app-operations',
-  imports:[FormsModule,DatePipe,PrimaryButtonComponent,SecondaryButtonComponent],
+  imports:[FormsModule,DatePipe,PrimaryButtonComponent,SecondaryButtonComponent,PricingComponent,TransactionsComponent,RefundsComponent,FinancialsComponent,ReconciliationComponent,SettlementsComponent],
   templateUrl:'./operations.html',
   styleUrl:'./operations.css'
 })
 export class OperationsComponent implements OnInit {
   readonly ticket=output<string>();
-  protected readonly tabs=['Overview','Orders','Approvals','Audit'] as const;
+  protected readonly tabs=['Overview','Orders','Finance','Approvals','Audit'] as const;
+  protected readonly reports=['Transactions','Refunds','Pricing','Financials','Reconcile','Settlements'] as const;
+  protected readonly report=signal<typeof this.reports[number]|null>(null);
+  readonly integrated=input(false);
+  protected readonly availableTabs=computed(()=>this.integrated()
+    ? this.tabs.filter(name=>name!=='Finance') : this.tabs);
   protected readonly tab=signal<typeof this.tabs[number]>('Overview');
+  protected readonly focusedTab=signal<typeof this.tabs[number]|null>(null);
+
+  protected navigateTabs(event:KeyboardEvent,index:number) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || this.busy()) return;
+    const count=this.availableTabs().length;
+    let target:number;
+    switch (event.key) {
+      case 'ArrowRight': target=(index+1)%count; break;
+      case 'ArrowLeft': target=(index+count-1)%count; break;
+      case 'Home': target=0; break;
+      case 'End': target=count-1; break;
+      default: return;
+    }
+    event.preventDefault();
+    // Keep the current form intact until Enter or Space activates a tab.
+    const list=(event.currentTarget as HTMLButtonElement).parentElement;
+    list?.querySelectorAll<HTMLButtonElement>('[role=tab]')[target]?.focus();
+  }
   protected readonly data=signal<Overview|null>(null);
   protected readonly summary=signal<Summary|null>(null);
   protected readonly busy=signal(false);
   protected readonly error=signal('');
   protected readonly notice=signal('');
-  protected readonly labels=orderActions;
+  protected readonly labels={...orderActions,prepare:'Preparation extended',revoke:'Hosting revoked'};
   protected query='';
   protected reason='';
   protected filter='';
@@ -75,10 +104,10 @@ export class OperationsComponent implements OnInit {
     finally { this.busy.set(false); }
   }
 
-  protected refresh() {
+  protected refresh(keepPanel=false) {
     return this.run(async()=>{
       this.summary.set(null);
-      this.data.set(null);
+      if (!keepPanel) this.data.set(null);
       this.reason='';
       await this.read();
     });

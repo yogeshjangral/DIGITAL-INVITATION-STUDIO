@@ -1,5 +1,16 @@
 # Marketplace and template system
 
+## Current local formats
+
+| Editor format | Designs | Local output |
+| --- | ---: | --- |
+| Standard website | 6 | Hosted guest page |
+| Premium website | 5 | Hosted guest page and six-second silent teaser |
+| Film | 5 | 18-second sample, personalized film and PNG |
+| Card | 7 | PNG and optional invitation film |
+
+All 23 designs have a guest view. The With Love greeting omits RSVP by default. With reduced motion enabled, opening the editor or changing the design or scene keeps details visible. Use Preview video for the film controls. The [December 19 audit](team/2026-12-19-Raghav-21-template-audit.md) records the local tests and limitations.
+
 ## Private editor
 
 Save once and reopen from the dashboard. Valid edits save privately after 900 ms of inactivity. Wait for the saved time before leaving. Incomplete fields and failed requests leave the edits in this tab. Correct the field or retry. Closing the tab can lose unsaved edits. When another tab saves, reload after confirmation or keep a separate private copy for the same celebration. The original stays unchanged by that copy. Only an explicit publication with fresh consent replaces the guest view.

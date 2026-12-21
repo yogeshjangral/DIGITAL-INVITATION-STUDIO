@@ -138,6 +138,19 @@ CREATE TABLE invitation_views (
   event TEXT PRIMARY KEY REFERENCES events(id) ON DELETE CASCADE,
   enabled INTEGER NOT NULL CHECK (enabled IN (0,1)), total BIGINT NOT NULL DEFAULT 0
 );
+CREATE TABLE refund_steps (
+  order_id TEXT NOT NULL REFERENCES simulated_checkouts(order_id) ON DELETE CASCADE,
+  revision INTEGER NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL,
+  reason TEXT NOT NULL, created BIGINT NOT NULL, PRIMARY KEY(order_id,revision)
+);
+CREATE TABLE pricing_history (
+  revision INTEGER PRIMARY KEY, actor TEXT NOT NULL, action TEXT NOT NULL,
+  active TEXT, proposal TEXT, reason TEXT NOT NULL, created BIGINT NOT NULL
+);
+CREATE TABLE order_pricing (
+  order_id TEXT PRIMARY KEY REFERENCES simulated_checkouts(order_id) ON DELETE CASCADE,
+  revision INTEGER NOT NULL REFERENCES pricing_history(revision)
+);
 CREATE TABLE studio_audit (
   id TEXT PRIMARY KEY, actor TEXT NOT NULL, target TEXT NOT NULL,
   request_id TEXT, action TEXT NOT NULL, result TEXT NOT NULL, reason TEXT NOT NULL, created BIGINT NOT NULL

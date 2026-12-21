@@ -1,12 +1,12 @@
-.studio-page { max-width:42rem; color:#41272c }
-h1 { margin:.4rem 0 1.4rem }
+.studio-page { max-width:68rem; color:#41272c }
+h1 { margin:.4rem 0 1.4rem;text-align:center;color:#581329 }
 h2,legend { font:600 clamp(1.5rem,4vw,2rem)/1.15 var(--font-heading); color:#621f35 }
 header { display:flex; gap:1.25rem; align-items:center; margin-bottom:1rem }
 app-venue { width:34%; flex:none; border-radius:50% 50% .5rem .5rem }
 fieldset { min-width:0; padding:0; margin:1.25rem 0 0; border:0 }
 legend { padding:0 0 .65rem }
 p, label { line-height:1.55 }
-.summary { padding:1rem 0; border-block:1px solid #d6bc89; margin-bottom:1rem }
+.summary { padding-bottom:1rem; border-bottom:1px solid #d6bc89; margin-bottom:1rem }
 .summary div { display:flex; justify-content:space-between; gap:1rem; padding:.35rem 0 }
 .summary div > :last-child { text-align:right }
 .summary div:last-child { color:#621f35; font-size:1.1rem }
@@ -17,3 +17,25 @@ p, label { line-height:1.55 }
   app-venue { width:65% }
   .summary div { font-size:.92rem; gap:.5rem }
 }
+
+.review {display:grid;grid-template-columns:1.14fr 1fr;align-items:start;gap:clamp(1rem,3vw,2.25rem)}
+.review .panel {min-width:0;border-radius:1.15rem;border:1px solid #d8c8ae}
+.review .payment {border:1px solid #68182b;box-shadow:0 0 0 4px #d5b57544}
+.review .details {background:#fffaf1}
+.review .details fieldset {border-top:1px solid #d8c8ae;padding-top:.75rem}
+.review legend {padding-right:1rem}
+.review input[name=months] {max-width:9rem;display:block;background:white;font-variant-numeric:tabular-nums}
+.summary h2 {margin-bottom:1.2rem}
+.estimate {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;margin:.85rem 0 .65rem;padding:.9rem;background:#f6e8ce;border-radius:.65rem;color:#581329;font-size:1.12rem}
+.estimate span {width:100%;font-size:.94rem}
+.summary div {font-variant-numeric:tabular-nums}
+.summary p {font-size:.9rem;color:#71594b;margin:.5rem 0}
+.payment fieldset {margin:0}
+.payment button {width:100%;min-height:48px}
+.payment fieldset label:has(input[type=checkbox]) {display:flex;align-items:flex-start;font-size:.94rem}
+.payment input[type=checkbox] {flex:none;margin-top:.2rem}
+@media(max-width:49rem){.review {grid-template-columns:100%}.studio-page {max-width:36rem}}
+
+.payment a.button-primary {background:#68182b;color:white}
+.payment a.button-primary:hover {background:#510f21}
+.payment > [role=status]:empty {margin:0}

@@ -4,7 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { vi } from 'vitest';
 import { routes } from './app.routes';
 import { sample } from './core/invitations';
-import { Order } from './core/checkout';
+import { Order, simulationReceipt } from './core/checkout';
 import { OrderPanelComponent } from './features/dashboard/order-panel';
 import { countdown, draftReview } from './features/dashboard/dashboard';
 import { ReferralsComponent } from './features/dashboard/referrals';
@@ -17,6 +17,70 @@ function order(eventId:string): Order {
 
 describe('Customer dashboard',()=>{
   afterEach(()=>vi.restoreAllMocks());
+
+  it('offers an invoice for a priced order and a credit note only after a full return',async()=>{
+    const row=order('documents');
+    const fixture=TestBed.createComponent(OrderPanelComponent);
+    const root=fixture.nativeElement as HTMLElement;
+    const show=(value:Order)=>{
+      fixture.componentRef.setInput('order',value);
+      fixture.detectChanges();
+      return root.querySelectorAll<HTMLButtonElement>('app-order-document button');
+    };
+    expect(show(row)).toHaveLength(0);
+    const priced={...row,selection:{...row.selection,total:120,
+      quote:{currency:'INR' as const,base:100,hosting:20,total:120}}};
+    expect(show({...priced,refund:{action:'endorse',revision:2}})).toHaveLength(1);
+    const buttons=show({...priced,refund:{action:'refund',revision:3}});
+    expect(buttons).toHaveLength(2);
+    const api=vi.spyOn(globalThis,'fetch').mockResolvedValue(Response.json({error:'Order unavailable.'},{status:404}));
+    buttons[1].click();
+    expect(api.mock.calls[0][0]).toBe('/api/order-document');
+    expect(JSON.parse(String(api.mock.calls[0][1]?.body))).toEqual({kind:'credit',orderId:row.orderId});
+    await vi.waitFor(()=>{fixture.detectChanges();expect(root.textContent).toContain('Order unavailable.');});
+    expect(show({...priced,selection:{...priced.selection,total:500}})).toHaveLength(0);
+  });
+
+  it('requires a specific issue and explicit confirmation before requesting a refund',async()=>{
+    const api=vi.spyOn(globalThis,'fetch').mockResolvedValue(Response.json({revision:1}));
+    const fixture=TestBed.createComponent(OrderPanelComponent);
+    fixture.componentRef.setInput('order',order('review'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const form=fixture.nativeElement.querySelector('details details') as HTMLElement;
+    const submit=form.querySelector('button')!;
+    const select=form.querySelector('select')!;
+    select.value='Duplicate order';
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(select.value).toBe('Duplicate order');
+    expect(form.querySelector('input')!.disabled).toBe(false);
+    expect(submit.disabled).toBe(true);
+    form.querySelector('input')!.click();
+    fixture.detectChanges();
+    expect(submit.disabled).toBe(false);
+    submit.click();
+    expect(api.mock.calls[0][0]).toBe('/api/refunds');
+    expect(JSON.parse(String(api.mock.calls[0][1]?.body))).toEqual({
+      orderId:'order-review',revision:0,reason:'Duplicate order',confirmed:true,action:'request'
+    });
+  });
+
+  it('keeps original hosting on the simulated receipt and blocks inconsistent totals',()=>{
+    const row=order('receipt');
+    expect(simulationReceipt(row)).toContain('Test price pending');
+    row.selection.quote={currency:'INR',base:10001,hosting:666,total:10667};
+    row.selection.total=10667;
+    row.hosting.months=10;
+    const text=simulationReceipt(row);
+    expect(text).toContain('No payment collected');
+    expect(text).toContain('2 extra hosting months');
+    expect(text).toContain('₹106.67');
+    expect(text).not.toContain('10 extra');
+    row.selection.total=10500;
+    expect(()=>simulationReceipt(row)).toThrow();
+  });
 
   it('checks the versioned sample and counts only embedded draft media',()=>{
     const card=sample('moonlit-regatta');
@@ -57,6 +121,70 @@ describe('Customer dashboard',()=>{
     await vi.waitFor(()=>{fixture.detectChanges();expect(root.textContent).toContain('Pending checkout');});
     expect(root.querySelector('form')).toBeNull();
     expect(writes).toEqual([{action:'apply',code:'0123456789ABCDEF',confirmed:true}]);
+  });
+
+  it('keeps inactive integrated orders out of live links and simulation controls',async()=>{
+    const states=['active','revoked','preparationExpired','expired'] as const;
+    vi.spyOn(globalThis,'fetch').mockImplementation(async url=>{
+      if (url==='/api/me') return Response.json({name:'Host'});
+      if (url==='/api/events') return Response.json([...states,'unpaid'].map(id=>({
+        id,updated:1,card:sample(),published:id==='unpaid'?0:1,replies:[],requiresOrder:true
+      })));
+      if (url==='/api/orders') return Response.json(states.map(state=>({
+        ...order(state),integrated:true,hosting:{state,months:2,lifetime:false}
+      })));
+      return Response.json([]);
+    });
+    TestBed.configureTestingModule({providers:[provideRouter(routes,withComponentInputBinding())]});
+    const h=await RouterTestingHarness.create('/dashboard');
+    const root=h.routeNativeElement!;
+    await vi.waitFor(()=>{h.detectChanges();expect(root.textContent).toContain('Hosting revoked');});
+    expect(root.querySelectorAll('.guest-link')).toHaveLength(1);
+    expect(root.querySelector('.guest-link')?.getAttribute('href')).toBe('/i/active');
+    expect(root.querySelector('app-order-panel')).toBeNull();
+    expect(root.textContent).not.toContain('Simulated orders');
+    expect(root.textContent).not.toContain('Publish guest link');
+    expect(root.textContent).toContain('Order required');
+    expect(root.textContent).toContain('Preparation expired');
+    expect(root.querySelector('.overview dd:nth-of-type(1)')).toBeTruthy();
+    const filter=root.querySelector('select[name=filter]') as HTMLSelectElement;
+    filter.value='Live';
+    filter.dispatchEvent(new Event('change'));
+    h.detectChanges();
+    expect(root.querySelectorAll('.event')).toHaveLength(1);
+  });
+
+  it.each([false,true])('confirms guest impact before unpublishing (scheduled %s)',async scheduled=>{
+    const writes:unknown[]=[];
+    const row={id:'garden',updated:17,card:{...sample(),names:'Garden celebration'},published:1,replies:[],
+      schedule:scheduled?{due:Date.now()+86400000,zone:'Asia/Calcutta'}:undefined};
+    vi.spyOn(globalThis,'fetch').mockImplementation(async(url,init)=>{
+      if (url==='/api/me') return Response.json({name:'Host'});
+      if (url==='/api/events' && init?.method==='POST') {
+        writes.push(JSON.parse(String(init.body)));
+        return Response.json({});
+      }
+      return Response.json(url==='/api/events'?[row]:[]);
+    });
+    TestBed.configureTestingModule({providers:[provideRouter(routes,withComponentInputBinding())]});
+    const h=await RouterTestingHarness.create('/dashboard');
+    const root=h.routeNativeElement!;
+    await vi.waitFor(()=>{h.detectChanges();expect(root.querySelector('.event dialog')).toBeTruthy();});
+    const dialog=root.querySelector<HTMLDialogElement>('.event dialog')!;
+    dialog.showModal=()=>dialog.open=true;
+    dialog.close=()=>dialog.open=false;
+    const trigger=Array.from(root.querySelectorAll('button')).find(b=>b.textContent.trim()==='Unpublish')!;
+    trigger.click();
+    expect(dialog.open).toBe(true);
+    expect(dialog.textContent).toContain('Garden celebration');
+    expect(dialog.textContent?.includes('cancels the scheduled release')).toBe(scheduled);
+    dialog.querySelector<HTMLButtonElement>('button[autofocus]')!.click();
+    expect(dialog.open).toBe(false);
+    expect(writes).toEqual([]);
+    trigger.click();
+    dialog.querySelector<HTMLButtonElement>('button.studio-link')!.click();
+    await vi.waitFor(()=>expect(writes).toEqual([expect.objectContaining({id:'garden',updated:17,published:false,remove:false})]));
+    await h.fixture.whenStable();
   });
 
   it('enables aggregate loads on the selected invitation only',async()=>{
@@ -132,6 +260,31 @@ describe('Customer dashboard',()=>{
     expect(card.textContent).toContain('order-two');
     expect(card.textContent).not.toContain('order-one');
     expect(card.querySelector('a[href*="edit=two"]')).toBeTruthy();
+  });
+
+  it('separates editing and hosting dates and previews a simulated extension without ordering',async()=>{
+    const api=vi.spyOn(globalThis,'fetch').mockResolvedValue(Response.json({expiresAt:Date.UTC(2027,4,1)}));
+    const fixture=TestBed.createComponent(OrderPanelComponent);
+    const row=order('time');
+    Object.assign(row.hosting,{state:'active',expiring:true,editingClosed:true,
+      editUntil:Date.UTC(2027,2,1),expiresAt:Date.UTC(2027,3,1)});
+    fixture.componentRef.setInput('order',row);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const el:HTMLElement=fixture.nativeElement;
+    expect(el.textContent).toContain('Editing closed');
+    expect(el.textContent).toContain('Simulated hosting expires');
+    const select=el.querySelector('select')!;
+    select.value='extend';
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    el.querySelector('button')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(api).toHaveBeenCalledOnce();
+    expect(api.mock.calls[0][0]).toBe('/api/orders/preview');
+    expect(el.textContent).toContain('May 1, 2027');
+    expect(el.textContent).toContain('No payment will be taken');
   });
 
   it('requires review before an extension and sends only the selected order revision',async()=>{

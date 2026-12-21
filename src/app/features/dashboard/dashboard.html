@@ -11,27 +11,7 @@
       }
       <button class="studio-link" (click)="logout()">Log out</button>
     </div>
-    <details class="panel" #access (toggle)="access.open && showSessions()">
-      <summary>Active sessions</summary>
-      @for (session of sessions(); track $index) {
-        <p>{{ session.current ? 'This browser' : 'Other session' }} · Expires {{ session.expires | date:'medium' }}</p>
-      }
-      @if (sessions().length > 1) {
-        <button class="studio-link" [disabled]="sessionBusy()" (click)="showSessions(true)">Log out all other sessions</button>
-      }
-      <p aria-live="polite">{{ sessionBusy() ? 'Checking sessions…' : sessionStatus() }}</p>
-    </details>
-    <p role="status">{{ notice() }}</p>
-    <app-notifications (ticket)="showTicket($event)" />
-    @if (admin()) {
-      @if (user.admin) {
-        <app-operations (ticket)="showTicket($event)" />
-        <app-rights-panel />
-        <app-inbox />
-        <h2 class="mt-10">Newsletter subscribers</h2>
-        @for (subscriber of subscriptions(); track subscriber.email) { <p>{{ subscriber.email }}</p> }
-      } @else { <p>Studio administrator access is required.</p> }
-    } @else {
+    @if (!admin()) {
       <div class="overview">
         <div>
           <p class="eyebrow">My celebrations</p>
@@ -49,7 +29,6 @@
           <div><dt>Scheduled</dt><dd>{{ planned() }}</dd></div>
         </dl>
       </div>
-      <app-referrals />
       <div class="tools studio-form">
         <label>Find an invitation
           <input type="search" name="find" placeholder="Name, date, design or order ID" [ngModel]="search()" (ngModelChange)="search.set($event)">
@@ -63,20 +42,54 @@
         </label>
         <button class="studio-link" [disabled]="busy()" (click)="load()">Refresh studio</button>
       </div>
+    }
+    <details class="panel" #access (toggle)="access.open && showSessions()">
+      <summary>Active sessions</summary>
+      @for (session of sessions(); track $index) {
+        <p>{{ session.current ? 'This browser' : 'Other session' }} · Expires {{ session.expires | date:'medium' }}</p>
+      }
+      @if (sessions().length > 1) {
+        <button class="studio-link" [disabled]="sessionBusy()" (click)="showSessions(true)">Log out all other sessions</button>
+      }
+      <p aria-live="polite">{{ sessionBusy() ? 'Checking sessions…' : sessionStatus() }}</p>
+    </details>
+    <p role="status">{{ notice() }}</p>
+    <app-notifications (ticket)="showTicket($event)" />
+    @if (admin()) {
+      @if (user.admin) {
+        <app-operations [integrated]="!!user.integrated" (ticket)="showTicket($event)" />
+        @if (!user.integrated) { <app-rights-panel /> }
+        <app-inbox />
+        <h2 class="mt-10">Newsletter subscribers</h2>
+        @for (subscriber of subscriptions(); track subscriber.email) { <p>{{ subscriber.email }}</p> }
+      } @else { <p>Studio administrator access is required.</p> }
+    } @else {
       @if (orders().length) {
         <details class="panel">
-          <summary>Simulated orders ({{ orders().length }})</summary>
+          <summary>{{ orders()[0].integrated ? 'Orders' : 'Simulated orders' }} ({{ orders().length }})</summary>
           @for (order of orders(); track order.orderId) {
             <article class="mt-6">
               <h2>{{ names.get(order.selection.template) }} &middot; {{ order.selection.tier }}</h2>
               <p>{{ order.created | date:'medium' }} &middot; {{ order.orderId }}</p>
+              @if (order.integrated) {
+                @if (order.hosting.state==='revoked') { <p>Hosting revoked</p> }
+                @else if (order.hosting.state==='preparationExpired') { <p>Preparation expired</p> }
+                @else if (order.hosting.state==='waiting') { <p>Prepare by {{ order.hosting.prepareUntil | date:'medium':'UTC' }} UTC</p> }
+                @else if (order.hosting.lifetime) { <p>Lifetime hosting</p> }
+                @else { <p>{{ order.hosting.state==='expired'?'Hosting expired':'Hosting expires' }} {{ order.hosting.expiresAt | date:'medium':'UTC' }} UTC</p> }
+                @if (order.hosting.editUntil) { <p>Editing deadline {{ order.hosting.editUntil | date:'medium':'UTC' }} UTC</p> }
+                <a class="studio-link" routerLink="/contact">Contact the studio</a>
+              } @else {
               <p>{{ order.selection.included }}</p>
               <p>Current simulation &middot; {{ order.hosting.lifetime ? 'Lifetime hosting' : order.hosting.months ? order.hosting.months+' extra hosting months' : 'Base hosting' }} &middot; No charge</p>
+              }
               @if (hasInvitation(order.eventId)) {
-                <a class="studio-link" [routerLink]="['/editor',order.selection.template]" [queryParams]="{edit:order.eventId}">Edit this invitation</a>
+                @if (canEdit(order)) {
+                  <a class="studio-link" [routerLink]="['/editor',order.selection.template]" [queryParams]="{edit:order.eventId}">Edit this invitation</a>
+                }
               } @else {
                 <p>Invitation removed &middot; Order history retained</p>
-                @for (update of order.activity; track update.revision) {
+                @for (update of order.integrated ? [] : order.activity; track update.revision) {
                   <p>{{ update.created | date:'medium' }} &middot; {{ labels[update.kind] }} {{ update.months || '' }} {{ update.status }}</p>
                 }
               }
@@ -94,9 +107,11 @@
           } @else { <app-card-face [card]="item.card" /> }
           <div>
             @let order=orderMap().get(item.id);
+            @let issue=accessIssue(item);
+            @let expired=!!issue;
             <div class="context">
               <span class="eyebrow">{{ names.get(item.card.template) }} &middot; {{ order ? order.selection.tier : 'Saved preview' }}</span>
-              <span class="state" [class.live]="item.published">{{ item.blocked ? 'Restricted' : item.published ? 'Live' : 'Private draft' }}</span>
+              <span class="state" [class.live]="item.published && !item.blocked && !expired">{{ item.blocked ? 'Restricted' : expired ? issue : item.published ? 'Live' : 'Private draft' }}</span>
             </div>
             <h2>{{ item.card.names }}</h2>
             <p>{{ item.card.date | date:'longDate' }} &middot; {{ item.card.time }}</p>
@@ -134,30 +149,43 @@
             @if (!item.blocked) {
               <a class="studio-link" [routerLink]="['/publish',item.id]">Publishing and version history</a>
             }
-            @if (item.hasDraft) { <p>Private changes saved. Guests still see the last confirmed invitation.</p> }
+            @if (item.hasDraft) { <p>Private changes saved. @if (!expired && !item.blocked) { Guests still see the last confirmed invitation. }</p> }
             @if (item.blocked) {
               <p>Publication is disabled during copyright review. <a routerLink="/contact" class="studio-link">Contact the studio</a> with ID {{ item.id }}.</p>
             }
-            <label class="mt-3 text-sm" [hidden]="!!item.published || !!item.blocked || !!item.schedule">
+            <label class="mt-3 text-sm" [hidden]="!!item.published || !!item.blocked || !!item.schedule || expired">
               <input type="checkbox" [checked]="!!item.confirmed" #rights (change)="item.confirmed = rights.checked"> I own or have permission to publish and share all content I added, including photos and text. I accept the <a class="studio-link" routerLink="/terms" target="_blank" rel="noopener">terms</a>.
             </label>
             <div class="studio-actions">
-              <a appSecondaryButton [routerLink]="['/editor',item.card.template]" [queryParams]="{edit:item.id}">Edit</a>
-              @if (!item.schedule || item.published) {
-              <button appPrimaryButton [disabled]="busy() || !!item.blocked || (!item.published && !item.confirmed)" (click)="change(item,false,!!item.confirmed)">
-                {{ item.published ? 'Unpublish' : 'Publish guest link' }}
-              </button>
+              @if (canEdit(order)) {
+                <a appSecondaryButton [routerLink]="['/editor',item.card.template]" [queryParams]="{edit:item.id}">Edit</a>
+              }
+              @if (item.published) {
+                <button class="studio-link" [disabled]="busy() || !!item.blocked" (click)="unpublish.showModal()">Unpublish</button>
+                <dialog #unpublish [attr.aria-labelledby]="'unpublish-'+item.id" [attr.aria-describedby]="'impact-'+item.id">
+                  <h2 [id]="'unpublish-'+item.id">Unpublish {{ item.card.names }}?</h2>
+                  <p [id]="'impact-'+item.id">Guests will lose access to this invitation immediately.
+                    @if (item.schedule) { This also cancels the scheduled release. }
+                  </p>
+                  <div class="studio-actions">
+                    <button appSecondaryButton type="button" autofocus (click)="unpublish.close()">Cancel</button>
+                    <button type="button" class="studio-link" [disabled]="busy() || !!item.blocked"
+                      (click)="unpublish.close(); change(item)">Unpublish invitation</button>
+                  </div>
+                </dialog>
+              } @else if (!item.schedule && !expired) {
+                <button appPrimaryButton [disabled]="busy() || !!item.blocked || !item.confirmed" (click)="change(item,false,!!item.confirmed)">Publish guest link</button>
               }
               @if (!item.card.site) { <button class="studio-link" (click)="download(item.card)">Download PNG</button> }
               <button class="studio-link" [disabled]="busy()" (click)="change(item,true)">Delete</button>
             </div>
-            @if (item.restricted) {
+            @if (item.restricted && isLive(item)) {
               <p>Personal links only. Manage access from the guest list.</p>
-            } @else if (item.published) {
+            } @else if (isLive(item)) {
               <a class="guest-link" [routerLink]="['/i',item.id]">{{ link(item) }}</a>
               @if (local) { <p class="text-sm">Local preview only. Deploy the studio before sending links to other devices.</p> }
               <div class="studio-actions">
-                <button appSecondaryButton (click)="copy(item)">Copy link</button>
+                <button appPrimaryButton (click)="copy(item)">Copy link</button>
                 @if (!local) { <a appSecondaryButton [href]="whatsapp(item)" target="_blank" rel="noopener">WhatsApp</a> }
                 <button class="studio-link" (click)="load()">Refresh replies</button>
               </div>
@@ -171,7 +199,7 @@
                 @if (item.replies.length) { <button class="studio-link" (click)="export(item)">Export CSV</button> }
               </details>
             }
-            @if (order) {
+            @if (order && !order.integrated) {
               <app-order-panel [order]="order" [blocked]="!!item.blocked" (saved)="refreshOrders()" (showTicket)="showTicket($event)" />
             }
           </div>
@@ -194,6 +222,7 @@
           </div>
         </section>
       }
+      @if (!user.integrated) { <app-referrals /> }
       <div class="studio-actions">
         <a class="studio-link" routerLink="/contact">General support</a>
         <a class="studio-link" routerLink="/privacy">Privacy and data</a>

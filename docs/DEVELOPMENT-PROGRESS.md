@@ -1,6 +1,140 @@
 # Current status and handoff
 
+## December 22, 2026 - Remaining critique items
+
+Implemented the [catalogue, editor, guest and readability follow-up](team/2026-12-22-Raghav-remaining-critique.md) for F3–F14 from the second review. These are local changes. No new critique score or commercial approval.
+
+## December 21, 2026 - Dashboard and editor follow-up
+
+Both major findings from the second critique were addressed locally. See the [verification and handoff](team/2026-12-21-Raghav-preview-return.md). No fresh score. Eight minor and four polish findings remain outside this pass.
+
+## December 21, 2026 - Second usability review
+
+The [follow-up](team/2026-12-21-Raghav-review-followup.md) covers work on the 11 remaining findings. The independent retest scored 26/40. Unpublish confirmation and mobile access to Preview remain the highest priorities.
+
+## December 21, 2026 - Six major usability fixes
+
+The [follow-up](team/2026-12-21-Raghav-mobile-fixes.md) covers the mobile catalogue, card customization, early account guidance, collapsible editor preview, checkout amounts and dashboard contrast. The critique below is the baseline. No new score or release approval.
+
+## December 21, 2026 - Website critique
+
+The [local review](team/2026-12-21-Raghav-critique.md) scored 26/40. Six major usability findings remain open. This review introduced no UI changes.
+
+## December 21, 2026 - Shared Codex skills
+
+The [shared setup](team/2026-12-21-Raghav-shared-skills.md) includes Impeccable in this checkout. Other machines need the updated files. No website changes.
+
+## December 21, 2026 - Package selection and checkout
+
+The [pricing handoff](team/2026-12-21-Raghav-22-pricing.md) covers the local package estimates, comparison and checkout. Premium has visual emphasis. Exclusive remains a private enquiry. The displayed estimates are separate from the simulator amounts. No live checkout was enabled.
+
+## December 21, 2026 - Homepage opening
+
+The [studio intro](team/2026-12-21-Raghav-22-home-intro.md) types the brand on a direct home visit and slides up. The homepage remains usable without animation. Other routes and the invitation renderer are unchanged.
+
+## December 21, 2026 - Milestone 22 local recovery
+
+The [recovery handoff](team/2026-12-21-Raghav-22-recovery.md) covers 69 previously missing edits restored locally over 20f9124. The [founder decisions](LAUNCH-DECISIONS.md) include a 60-day publication period and editing through the original two or four months of hosting. All eleven hosted designs passed private base, extension and expiry checks. Commercial permissions and production integration remain open.
+
+**December 19, 2026.** [Price rehearsal and keyboard checks](team/2026-12-19-Raghav-22-policy-keyboard.md) passed the combined offline suite. All eleven hosted designs passed separate base-price checks using founder inputs. The [decision sheet](LAUNCH-DECISIONS.md) records remaining terms. Commercial evidence, physical acceptance and the production API remain incomplete.
+
+**December 19, 2026.** The [interactive Chrome retest](team/2026-12-19-Raghav-22-rights-manual.md) covered Premium editing, scheduled publishing, rollback, guest privacy, photo moderation and simulated refunds. The [rights review](../rights/2026-12-19-release-evidence.md) matched the 41 files and four font notices in the local build. All 63 approval checks remain open, including official name checks. Physical accessibility testing and commercial release are outstanding.
+
 **Joining the project?** Read the [developer walkthrough](README.md) for local setup, a worked example and debugging tips. The walkthrough follows the source at 6495a0c. It does not establish runtime test results.
+
+## 2026-12-19 - milestone 21 and local preparation for 22
+
+[Offline fulfillment and dashboard safeguards](team/2026-12-19-Raghav-22-fulfillment.md) passed all 12 local stages. The private worker matches fictional captures to reserved terms and commits each receipt with the hosting change. Integrated checkout stays disabled. The [policy template](hosting-policy.example.json) now includes durations but omits prices and activation fields. Owner decisions, evidence, physical testing, production integrations and deployment remain open.
+
+[Hosting access and publication](team/2026-12-19-Raghav-22-hosting-access.md) separates integrated hosting orders from simulated checkout. Private drafts are allowed before purchase. Publication and guest access require a matching order. All 12 local stages passed. The fixtures use invented terms and dates. Commercial verification remains blocked. No real provider is connected. See [commercial and manual checks](PRODUCTION-PREPARATION.md#work-that-can-proceed-before-connections).
+
+[Integrated site and administrator rehearsal](team/2026-12-19-Raghav-22-site-integration.md) brings account, invitation, guest and administrator routes together with two restricted PostgreSQL roles. All 12 stages of the final local batch passed. The default local preview stays separate. See [pre-launch work](PRODUCTION-PREPARATION.md#work-that-can-proceed-before-connections) for the remaining commercial, engineering and manual checks. Public launch is on hold.
+
+[Offline account integration](team/2026-12-19-Raghav-21-offline-accounts.md) passed all 12 local stages. Two listeners share verification state and limits. An isolated test joins account sessions to invitation publication and guest responses. The local preview continues to use terminal codes. Raghav reserved [all real connections for launch](PRODUCTION-PREPARATION.md#launch-boundary). Production routing, commercial clearance and manual acceptance are open.
+
+[Browser account recovery](team/2026-12-19-Raghav-21-browser-recovery.md) passed all 12 stages of the combined local batch. Chrome verified that recovery in a second profile ends the first session. SQLite and PostgreSQL verified restricted invitations after restoring a release. The runner now filters mixed-case local settings. Hosted integration, manual reviews and commercial clearance remain open.
+
+[Personal guest links after recovery](team/2026-12-19-Raghav-21-guest-revocation.md) passed all 28 API tests on each of SQLite and PostgreSQL. The account rehearsal now covers replacing and removing links, reply preservation and revoked URLs after public access resumes. Test coverage only.
+
+[Customer isolation and recovery](team/2026-12-19-Raghav-21-customer-isolation.md) passed all 12 local stages on rerun. Shared verification state and the customer route rehearsal were present locally. Extended tests confirm a second customer cannot change another owner's invitation and private edits survive account recovery without changing the guest page. Live services and commercial clearance remain pending.
+
+[Production preparation batch](team/2026-12-19-Raghav-21-production-preparation.md) passed all 12 local stages. Added a customer account service candidate, email relay adapter, encrypted backup tooling, restricted PostgreSQL grants, change history and fictional hosting deadlines and renewal previews. The [operator guide](PRODUCTION-PREPARATION.md) describes the scope. Live provider testing, complete site integration, permanent storage and commercial clearance remain open. No deployment occurred.
+
+[Combined local batch](team/2026-12-19-Raghav-21-local-batch.md) passed all 12 local stages in one run, including the new recovery journal, PostgreSQL restores and Chrome journey. Repeat with `npm.cmd run test:local`. The commercial gate remains blocked. The run had no configured rights evidence, 41 unverified assets, 63 unverified reviews and no production API launcher.
+
+[Post-backup conflicts](team/2026-12-19-Raghav-21-recovery-conflicts.md) passed seven conflict trials in an isolated PostgreSQL restore. The rehearsal rolled back conflicting batches, resumed a partial replay and kept a cancelled invitation private after scheduler restart. Durable change tracking outside the backup remains open.
+
+[Offline startup and commit response loss](team/2026-12-19-Raghav-21-startup-commit.md) passed against the disposable cluster. Startup retries transient schema reads. A client socket closed after a confirmed database commit and before the driver read the response. A subsequent queue scan found no duplicate work.
+
+[Temporary PostgreSQL outage](team/2026-12-19-Raghav-21-database-outage.md) passed after adding idle pool error handling. One running scheduler encountered a refused connection and published the overdue copy once after the disposable cluster restarted.
+
+[Lost scheduler confirmation](team/2026-12-19-Raghav-21-lost-confirmation.md) passed after a real local commit. The next worker left the release, acceptance and notification unchanged.
+
+[Interrupted and concurrent recovery](team/2026-12-19-Raghav-21-concurrent-recovery.md) passed on a fresh PostgreSQL restore. A worker exited before commit, two workers competed for the retained job and a subsequent restart found one publication.
+
+The earlier [restored scheduler](team/2026-12-19-Raghav-21-restored-clock.md) check covered two sequential process starts. The due invitation published once and later edits stayed private.
+
+[Scheduled expiry and private renewal](team/2026-12-19-Raghav-21-scheduled-expiry.md) fixes a delayed scheduler publishing a queued change after a lapse in hosting. The simulation checks eligibility at the scheduled time and at activation.
+
+[Local hosting expiry](team/2026-12-19-Raghav-21-hosting-clock.md) now covers opt-in fictional orders, guest access, republication and renewal. Commercial terms, editing limits and dashboard expiry displays remain open.
+
+[Verification delivery](team/2026-12-19-Raghav-21-verification-delivery.md) now separates code validation from local delivery. Failed resends preserve an unused code and early retries preserve the delivery quota. The terminal remains the only configured delivery method.
+
+[Fresh cluster recovery](team/2026-12-19-Raghav-21-fresh-cluster.md) passed with a new application login and one fictional deletion replayed before access. A durable production change record remains open.
+
+The [PostgreSQL recovery rehearsal](team/2026-12-19-Raghav-21-postgres-recovery.md) now verifies session exclusion, restored grants and guest visibility with fictional records. PostgreSQL and SQLite each passed 17 API tests and all five runtime tests passed. Production recovery remains open.
+
+[Touch checks and rights preparation](team/2026-12-19-Raghav-21-touch-rights.md) passed locally. Chrome emulated mobile checkout and RSVP rotation. Physical-device and screen-reader checks remain open. Readiness now shows review counts. The fingerprint includes four distributed font licenses. The owner deferred the final design and UX audit.
+
+[Interrupted checkout](team/2026-12-19-Raghav-21-checkout-retry.md) now retains the pending reference across refresh of the same checkout when history state is available. The Chrome test verified one order after retry. New checkouts and other tabs are separate.
+
+[Private save recovery](team/2026-12-19-Raghav-21-save-recovery.md) passed 124 Angular tests and the isolated Chrome walkthrough. An interrupted response can be reconciled while the editor stays open. A different saved draft still requires conflict resolution.
+
+The [automated regression run](team/2026-12-19-Raghav-21-regression.md) covered the remaining proposed testing areas, including independent refund approval. Ordinary admin sign-in now opens Studio operations. A running beta retains its existing build.
+
+Raghav reported [06 catalogue](team/2026-12-19-Raghav-21-manual-06.md), [07 comparison](team/2026-12-19-Raghav-21-manual-07.md) and [08 first Standard checkout](team/2026-12-19-Raghav-21-manual-08.md) passed. Raghav [reported completing 09–30](team/2026-12-19-Raghav-21-manual-30.md) with no issues mentioned. Raghav [reported completing 31–49](team/2026-12-19-Raghav-21-manual-49.md). Chrome verified check 50 with fictional reviewers.
+
+[Beta login instructions](team/2026-12-19-Raghav-21-login-terminal.md) now distinguish the running beta terminal from a separate development shell. Registration and login passed in a disposable terminal test.
+
+[Chrome accessibility checks](team/2026-12-19-Raghav-21-accessible-names.md) passed in the local authenticated journey. Physical devices, screen readers, browser zoom and partner acceptance remain open.
+
+The [staged brand check](team/2026-12-19-Raghav-21-brand-review.md) now reviews the current site title even when only src/index.html is staged. All 26 rights and API tests passed locally. Commercial clearance remains pending.
+
+[The local rights audit](team/2026-12-19-Raghav-21-rights.md) matched all 41 hashes and the recordings embedded in five films. Commercial release remains blocked. Existing evidence was unavailable to the local process and no files were approved. Review the shared mark, fonts and contributor records first.
+
+The [authenticated browser walkthrough](team/2026-12-19-Raghav-21-browser-journey.md) passed locally using the application API, two fictional buyers, a signed-out guest and two independently authenticated reviewers. Manual partner signoff, physical-device testing, rights clearance and hosted acceptance remain open.
+
+[All 23 designs](team/2026-12-19-Raghav-21-template-audit.md) passed local guest checks. Fixed reduced-motion editor switching and local media seeking. Physical-device playback, design clearance and commercial reviews remain open.
+
+[Keyboard navigation](team/2026-12-19-Raghav-21-keyboard.md) now restores focus after comparison removal and RSVP completion. Studio operations supports manual tab activation. Screen reader, physical device and actual browser zoom checks remain open.
+
+[Website audit](team/2026-12-19-Raghav-21-website-audit.md) verified the local review build at three widths and fixed website filters hiding videos and cards. Browser checks used fictional responses. Manual partner acceptance and commercial readiness remain open.
+
+[Admin settlement dashboard](team/2026-12-19-Raghav-21-settlement-dashboard.md) now shows the same four fixed examples as the terminal. Day and status controls only change the local view. Website testing, commercial clearance and provider decisions remain open.
+
+[Fictional settlement batches](MILESTONE-21.md#fictional-settlements) passed local checks including a delayed credit after restore. The demo runs in the terminal. Finish the website and remaining testing first. Notify Raghav and obtain approval before any Razorpay connection, including test mode.
+
+[Full refund recovery](team/2026-12-19-Raghav-21-refund-recovery.md) passed in the automated beta. A delayed gateway entry produced one discrepancy. After replay and restore, three movements matched and both documents were unchanged. Live provider validation remains open.
+
+## 2026-12-18 - milestone 21 in progress
+
+The [local gateway rehearsal](team/2026-12-18-Raghav-21-gateway.md) passed with duplicate and conflicting events, a lost response, recovery and matching statements. This is automated test tooling. Browser checkout and production configuration remain unchanged.
+
+Current stage is **21 of 22, Pricing and real payments**. [Local statement comparison](team/2026-12-18-Raghav-21-reconciliation.md) now checks fictional INR movements against catalogue orders and completed refunds. Retail prices, terms, provider approval and real transaction verification remain open.
+
+Yogesh continues milestone 20 manual testing from 06. Hosted staging, invited testing and commercial rights review are still pending. Milestone 22 production and launch has not started.
+
+[Printable simulation documents](team/2026-12-18-Raghav-21-documents.md) are available for priced catalogue orders and completed returns. Full browser acceptance and provider reconciliation remain open.
+
+[Financials and CSV](team/2026-12-18-Raghav-21-financials.md) adds simulated package and monthly totals. New orders retain the pricing revision when an admin plan applies. Missing costs remain unknown. Browser checks are pending with Yogesh.
+
+[Catalogue refund review](team/2026-12-18-Raghav-21-refunds.md) now connects customer requests, independent decisions, private updates and simulated net totals. Manual partner checks and commercial decisions remain open.
+
+[Transaction review and simulated receipts](team/2026-12-18-Raghav-21-transactions.md) are available locally. Yogesh owns browser acceptance. Provider verification and invoicing remain open.
+
+[Admin test pricing and direct costs](team/2026-12-18-Raghav-21-admin.md) now support proposals, independent decisions and audited resets. Two-browser manual review remains open.
+
+[Optional test pricing](MILESTONE-21.md) works locally for catalogue checkout and order history. Retail prices remain undecided. Yogesh continues the manual walkthrough from 06. See [verification and handoff](team/2026-12-18-Raghav-21-pricing.md).
 
 ## 2026-12-18 - milestone 20 internal rehearsal passed
 

@@ -28,6 +28,7 @@ export const catalogue = library.map(item=>{
   const [style,color]=traits[item.id];
   const features=tier ? ['Gallery','Seal',...(tier==='Premium'?['3D','Hindi','Teaser','Host music']:[])] : [];
   const keywords=[item.name,item.category,item.alt,style,color,tier,format+'s',...features,
+    item.category==='Greeting Card'?'sending wishes':'',
     item.id==='eight-stars-at-dusk'?'nikah niqah walima':''].join(' ').toLowerCase();
   return {...item,tier,format,style,color,features,keywords};
 });

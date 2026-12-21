@@ -1,5 +1,11 @@
 # Digital Invitation Studio
 
+The [offline fulfillment guide](docs/PRODUCTION-PREPARATION.md#offline-fulfillment-and-reconciliation) covers the private purchase worker and pricing worksheet. Integrated checkout remains disabled. Use npm.cmd run test:local for the complete local rehearsal.
+
+See [production preparation](docs/PRODUCTION-PREPARATION.md) for the integrated site rehearsal with separate database roles, the isolated customer account listener, verification relay contract, protected PostgreSQL backups and change history. The local site still uses terminal codes and fictional checkout. No production service is deployed.
+
+Run `npm.cmd run test:local` for the [combined local checks](docs/TESTING-STRATEGY.md#combined-local-checks). This runs the database, Angular, checkout, beta and Chrome tests and reports release blockers separately. It uses fictional data. It does not stage, package or publish the site.
+
 Run `npm.cmd run test:beta` for the [Milestone 20 local rehearsal](docs/MILESTONE-20.md). Use `npm.cmd run beta:local` for a disposable, fictional review session.
 
 [Milestone 19 release review](docs/MILESTONE-19.md) covers the local checks and open blockers. Use the review build privately. Commercial clearance and deployment approval remain pending.

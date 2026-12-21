@@ -70,16 +70,33 @@ export default class DashboardComponent implements OnInit {
       const fields=[item.card.names,item.card.date,this.names.get(item.card.template),order?.selection.tier,order?.orderId];
       if (query && !fields.join(' ').toLowerCase().includes(query)) return false;
       switch (filter) {
-        case 'Live': return !!item.published;
-        case 'Private': return !item.published;
+        case 'Live': return this.isLive(item);
+        case 'Private': return !this.isLive(item);
         case 'Scheduled': return !!item.schedule && !item.schedule.failed;
-        case 'Needs attention': return !!(item.blocked||item.unavailable||item.schedule?.failed||item.hasDraft);
+        case 'Needs attention': return !!(item.blocked||item.unavailable||item.schedule?.failed||item.hasDraft||this.accessIssue(item));
         case 'With orders': return !!order;
         default: return true;
       }
     });
   });
-  protected readonly live=computed(()=>this.events().filter(row=>row.published).length);
+  protected accessIssue(item:SavedEvent) {
+    const order=this.orderMap().get(item.id);
+    if (item.requiresOrder && !order?.integrated) return 'Order required';
+    switch (order?.hosting.state) {
+      case 'revoked': return 'Hosting revoked';
+      case 'preparationExpired': return 'Preparation expired';
+      case 'expired': return 'Hosting expired';
+      case 'waiting': return item.published?'Hosting pending':'';
+      default: return '';
+    }
+  }
+  protected isLive(item:SavedEvent) {
+    return !!item.published && !item.blocked && !item.unavailable && !this.accessIssue(item);
+  }
+  protected canEdit(order?:Order) {
+    return !order?.hosting.editingClosed && !['revoked','preparationExpired'].includes(order?.hosting.state??'');
+  }
+  protected readonly live=computed(()=>this.events().filter(row=>this.isLive(row)).length);
   protected readonly planned=computed(()=>this.events().filter(row=>row.schedule&&!row.schedule.failed).length);
   protected readonly now=signal(new Date());
   protected readonly countdown=countdown;
@@ -92,6 +109,13 @@ export default class DashboardComponent implements OnInit {
   }
   protected next(item:SavedEvent) {
     if (item.blocked) return 'Contact the studio about this restriction.';
+    const order=this.orderMap().get(item.id);
+    const hosting=order?.hosting;
+    if (item.requiresOrder && !order) return 'Save your draft privately until an order is confirmed.';
+    if (order?.integrated && this.accessIssue(item)) return 'Contact the studio with your order reference.';
+    if (order?.integrated && hosting?.expiring) return 'Contact the studio to review renewal.';
+    if (hosting?.state==='expired') return 'Simulated hosting expired. Open Hosting and support to review renewal.';
+    if (hosting?.expiring) return 'Simulated hosting expires soon. Review your options under Hosting and support.';
     if (item.schedule?.failed) return 'Review the paused publication.';
     if (item.schedule) return 'Check the scheduled copy before it goes live.';
     if (item.hasDraft) return 'Compare your changes with the live invitation.';
@@ -102,7 +126,7 @@ export default class DashboardComponent implements OnInit {
     try {
       this.orders.set(await request<Order[]>('orders'));
       await this.inbox()?.refresh();
-    } catch (err) { this.notice.set(message(err)); }
+    } catch (err) { this.orders.set([]); this.notice.set(message(err)); }
   }
   protected async showTicket(id:string) {
     const inbox=this.inbox();
@@ -187,12 +211,12 @@ export default class DashboardComponent implements OnInit {
     catch { this.notice.set('Select the displayed link and copy it manually.'); }
   }
   protected async change(item:SavedEvent, remove=false, rightsConfirmed=false) {
-    if (!remove && item.published && item.schedule && !confirm('Unpublish the guest link and cancel its scheduled release?')) return;
     if (remove && !confirm('Delete this invitation and all its replies?')) return;
     this.busy.set(true);
     try {
       await request('events',{id:item.id,updated:item.updated,card:item.card,remove,published:!remove && !item.published,rightsConfirmed,terms:termsVersion});
       await this.loadEvents();
+      if (item.requiresOrder) this.orders.set(await request<Order[]>('orders'));
       this.notice.set(remove?'Invitation deleted.':item.published?'Guest link disabled.':'Guest link created.');
     } catch (err) { this.notice.set(message(err)); }
     finally { this.busy.set(false); }

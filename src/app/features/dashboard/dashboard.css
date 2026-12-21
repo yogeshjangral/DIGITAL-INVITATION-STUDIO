@@ -2,6 +2,11 @@
 .overview {margin-top:1.5rem;background:#50172a;color:#fff9ef;border-radius:var(--radius-card);padding:clamp(1.2rem,3vw,2.3rem)}
 .overview h2 {color:inherit;margin:.5rem 0;font-size:clamp(2rem,4vw,3rem);line-height:1.12}
 .overview .eyebrow {color:#f6d99d}
+.overview p:not(.eyebrow) {color:inherit}
+dialog {margin:auto;width:min(28rem,92vw);padding:1.5rem;background:#fffaf0;color:#50172a;border-radius:1rem;overflow-wrap:anywhere}
+dialog::backdrop {background:#260916a8}
+dialog h2 {font-size:1.6rem;line-height:1.2}
+.event dialog p {margin:1rem 0}
 .overview>div {flex:1 1 19rem;min-width:0}
 dl {gap:clamp(.8rem,2vw,1.75rem);font-size:.88rem}
 dl div {display:flex;flex-direction:column-reverse}

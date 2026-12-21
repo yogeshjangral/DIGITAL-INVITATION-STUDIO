@@ -25,6 +25,7 @@ import { DetailsComponent } from '../../shared/experience/details';
         }
       } @else { <p role="status">{{ status() }}</p>
         @if (failed()) {
+          <p>Check with your host for the latest invitation link. If you already have it, try again.</p>
           <button (click)="load()">Retry</button>
           <a class="studio-link" routerLink="/contact">Contact the studio</a>
         } }

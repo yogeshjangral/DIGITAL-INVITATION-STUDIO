@@ -1,3 +1,4 @@
+import { estimate, hostedPlans, extraMonths } from '../../core/package-guide';
 import { Market } from '../templates/market';
 import { HostedComponent } from '../../shared/experience/websites/hosted';
 import { tierFor } from '../../core/template-engine';
@@ -19,6 +20,9 @@ import { requestedMaster } from '../../core/template-engine';
         <div class="intro">
           <p class="eyebrow">{{ item.category }} · {{ tier(id()) || (video() ? 'Video invitation' : title()) }}</p>
           <h1>{{ item.name }}</h1>
+          @if (!card().site && !video()) {
+            <a appPrimaryButton class="customize" [routerLink]="['/editor',item.id]" [queryParams]="{version:version()}">Customize {{ item.name }}</a>
+          }
         </div>
         <div class="actions">
           @if (card().site) {
@@ -28,7 +32,10 @@ import { requestedMaster } from '../../core/template-engine';
             } @else {
               <p>Includes a {{ item.id==='moonlit-regatta'?'folding 3D boat':'turning 3D ornament' }}, two palettes, a Hindi message, custom RSVP question and teaser. Add your own cleared MP3.</p>
             }
-            <a appPrimaryButton [routerLink]="['/checkout',item.id]" [queryParams]="{version:card().templateVersion}">Simulate checkout</a>
+            @if (tier(id()); as plan) {
+              <p><strong>{{ estimate(plan,months()) }}</strong> · {{ plans[plan].months + months() }} months of hosting · {{ plans[plan].months }} months to edit</p>
+            }
+            <a appPrimaryButton [routerLink]="['/checkout',item.id]" [queryParams]="{version:card().templateVersion,extra:months() || null}">Simulate checkout</a>
             <a appSecondaryButton [routerLink]="['/editor',item.id]" [queryParams]="{version:version()}">Try {{ tier(id()) }}</a>
           } @else {
           @if (!video()) {
@@ -45,7 +52,6 @@ import { requestedMaster } from '../../core/template-engine';
             <p class="meta">Sample MP4 · 18 seconds · Portrait · Music included</p>
           } @else {
             <p>Watch the sample or make it yours with your names, date and venue.</p>
-            <a appPrimaryButton [routerLink]="['/editor',item.id]" [queryParams]="{version:version()}">Customize {{ item.name }}</a>
             <app-video-download [card]="card()" />
           }
           }
@@ -110,7 +116,7 @@ import { requestedMaster } from '../../core/template-engine';
       .preview { grid-template-columns:min(100%,20rem); padding-top:1rem; }
       .viewer { grid-area:2/1; width:min(100%,35svh); margin:1rem auto 0; }
       .source,.ornament{display:none;}
-      .eyebrow { font-size:.68rem; }
+
     }
   `,
 })
@@ -118,6 +124,10 @@ export default class InvitationPreviewComponent {
   protected readonly market=inject(Market);
   protected readonly tier=tierFor;
   readonly id = input('royal-wedding', {transform: designId});
+  readonly extra=input('');
+  protected readonly months=computed(()=>extraMonths(this.extra()));
+  protected readonly estimate=estimate;
+  protected readonly plans=hostedPlans;
   readonly version = input<string>();
   readonly title = input('Invitation Preview');
   protected readonly video = computed(()=>isVideoTemplate(this.id()));

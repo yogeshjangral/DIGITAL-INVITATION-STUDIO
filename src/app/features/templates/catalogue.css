@@ -20,8 +20,8 @@ select {width:100%;min-height:44px;margin-top:.2rem;padding:6px;background:#fffd
 .actions button:hover,.tray button:hover {text-decoration:underline}
 button:disabled {opacity:.5;cursor:default}
 :focus-visible {outline:3px solid #a76519;outline-offset:2px}
-.tray {position:sticky;top:96px;z-index:4;background:#fff5de;box-shadow:0 4px 18px #48142021;margin:12px auto;padding:6px;font-size:.9rem;color:#65152b}
-.review {background:#65152b;color:white;padding-inline:16px;border-radius:5px}
+.tray {position:sticky;top:96px;z-index:4;background:#fffaf0;box-shadow:0 4px 18px #48142021;margin:12px auto;padding:.6rem 1rem;font-size:.9rem;color:#65152b;border:1px solid #d8c8ae;border-radius:1rem}
+.review {background:#65152b;color:white;padding-inline:1rem;border-radius:.6rem}
 @media(max-width:48rem){
   .choices label {width:44%}
   .refine:has(details[open]) {padding-bottom:11rem}
@@ -70,15 +70,23 @@ h2::before,h2::after { content:''; height:1px; background:#decab4; flex:1; }
 .caption a { flex-shrink:0; display:grid; place-items:center; border:1px solid #e3c9a7; color:#68162b; border-radius:50%; width:44px; height:44px; }
 .caption a:hover { background:#f5e8da; }
 .edit { width:100%; }
+.occasion-picker {width:min(24rem,100%)}
 .occasions a { border:1px solid var(--color-beige); border-radius:2rem; padding:0.6rem 1rem; font-size:0.85rem; }
 .occasions a:hover,.occasions a[aria-current] { color:white; background:#702138; }
 input { width:min(24rem,100%); margin:0; border-radius:2rem; padding-inline:1.25rem; background:#fffdf8; }
 @media (max-width:48rem) {
-  .occasions { flex-wrap:wrap;justify-content:center; padding:4px 2px; }
-  .occasions a {padding-inline:.55rem}
-  .collection { margin-top:1.45rem; }
-  h2 { margin-bottom:1rem; }
+  .occasions a {display:none}
+  .finder {margin:.75rem 0 .5rem;gap:.5rem}
+  .refine {margin-top:.25rem;gap:0 .75rem}
+  .feedback {margin-top:0}
+  .collection {margin-top:1rem}
+  h2 {margin-bottom:.5rem}
 }
 img { aspect-ratio:1; object-fit:cover; width:100%; border-radius:10px; margin-bottom:1.25rem; }
 .illustration { padding:10%; background:#f9f4ec; object-fit:contain; background-blend-mode:multiply; }
 .button { padding-inline:0.8rem; }
+
+.websites article {border:1px solid #ded0bc;display:flex;flex-direction:column}
+.websites .rate {font:600 .95rem/1.5 sans-serif;color:#68182b;margin:.6rem auto}
+.websites a.select-plan {background:#68182b;color:white;padding:.8rem;margin:auto .9rem .9rem;border-radius:.6rem;min-height:44px}
+.websites a.select-plan:hover {background:#510f21}

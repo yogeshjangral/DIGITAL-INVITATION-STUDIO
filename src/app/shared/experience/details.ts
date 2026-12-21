@@ -1,5 +1,5 @@
 import { soundtrack } from './soundtrack';
-import { Component, computed, DestroyRef, inject, input, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, input, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CardComponent } from './card';
@@ -26,7 +26,7 @@ import { saveFile } from './files';
       }
       <p class="note" [lang]="hindi() && event.site?.hindi ? 'hi':'en'">{{ hindi() && event.site?.hindi ? event.site?.hindi : event.message }}</p>
       @if (event.site; as site) {
-        @if (site.extraTitle && site.extraText) { <h3>{{ site.extraTitle }}</h3><p>{{ site.extraText }}</p> }
+        @if (site.extraTitle && site.extraText) { <h2>{{ site.extraTitle }}</h2><p>{{ site.extraText }}</p> }
         @if (site.gallery.length) {
           <div class="gallery" #gallery tabindex="0" role="region" aria-label="Photo gallery">
             @for (image of site.gallery; track $index) {
@@ -43,7 +43,7 @@ import { saveFile } from './files';
       }
       @if (event.photo) { <img [src]="event.photo" alt="Photo from the host"> }
       @if (event.occasion !== 'Greeting Card') {
-        <h3>{{ hindi() ? 'समय और स्थान' : 'When & where' }}</h3>
+        <h2>{{ hindi() ? 'समय और स्थान' : 'When & where' }}</h2>
         @if (event.date && event.time) {
           <p>{{ event.date + 'T' + event.time | date:'EEEE, d MMMM yyyy · h:mm a' }}</p>
         }
@@ -55,10 +55,10 @@ import { saveFile } from './files';
         </div>
       }
       @for (item of [['Schedule',event.schedule], ['Dress code',event.dress], ['Good to know',event.faq], ['Wishlist',event.wishlist]]; track item[0]) {
-        @if (item[1]) { <h3>{{ item[0] }}</h3><p>{{ item[1] }}</p> }
+        @if (item[1]) { <h2>{{ item[0] }}</h2><p>{{ item[1] }}</p> }
       }
       @if (event.guestInfo?.gallery?.length) {
-        <h3>Guest photos</h3>
+        <h2>Guest photos</h2>
         <div class="gallery" tabindex="0" role="region" aria-label="Approved guest photos">
           @for (image of event.guestInfo!.gallery; track $index) {
             <img [src]="image" loading="lazy" [alt]="'Guest photo '+($index+1)">
@@ -66,14 +66,14 @@ import { saveFile } from './files';
         </div>
       }
       @if (event.rsvp) {
-        <h3>RSVP</h3>
+        <h2>RSVP</h2>
         @if (event.guestInfo?.deadline; as by) {
           <p>Reply by {{ by | date:'medium' }} (your local time)</p>
         }
         @if (event.guestInfo?.closed) {
           <p role="status">RSVP is closed. Please contact the host for changes.</p>
         } @else if (sent()) {
-          <p role="status">{{ guestId() ? 'Thank you. Your reply has been sent to the host.' : 'Preview complete. No reply was sent.' }}</p>
+          <p #confirmation tabindex="-1" role="status">{{ guestId() ? 'Thank you. Your reply has been sent to the host.' : 'Preview complete. No reply was sent.' }}</p>
         } @else {
           <form (ngSubmit)="reply()" ngNativeValidate>
             @if (!guestId()) { <p>{{ context()==='demo' ? 'Demo only' : 'Private preview' }} · Replies stay in this preview.</p> }
@@ -118,7 +118,7 @@ import { saveFile } from './files';
     app-card-face { margin:auto; max-width:27rem; }
     .hosted { background:var(--paper);color:var(--text);font-family:sans-serif }
     .hosted p,.hosted label {color:var(--text)}
-    .hosted h3 {font:1.6rem serif;color:var(--accent)}
+    .hosted h2 {font:1.6rem serif;color:var(--accent)}
     .hosted .note {font:italic 1.4rem/1.42 serif}
     .hosted .button,.language {background:var(--accent);color:var(--paper);min-height:44px;border-radius:6px;padding:10px 15px}
     .hosted :is(input,textarea,select) {color:#222;background:white}
@@ -132,7 +132,7 @@ import { saveFile } from './files';
     .note { font:italic 500 1.45em/1.2 var(--font-invitation); color:inherit; }
     p { margin:0.6em auto; white-space:pre-line; font-size:0.93em; }
     img { margin:1.5em auto; width:100%; border-radius:8px; }
-    h3 { margin-top:1.55em; font-size:1.5em; }
+    h2 { margin-top:1.55em; font-size:1.5em; }
     .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:0.6rem; margin-top:1.1rem; }
     .button { padding:0.7rem 0.85rem; font-size:0.85rem; }
     form { text-align:left; display:grid; gap:1rem; }
@@ -153,6 +153,8 @@ export class DetailsComponent {
   protected plusOne = false;
   protected note = '';
   protected readonly sent = signal(false);
+  private readonly confirmation=viewChild<ElementRef<HTMLElement>>('confirmation');
+  private readonly injector=inject(Injector);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly sounding = signal(false);
@@ -228,6 +230,10 @@ export class DetailsComponent {
         answer:this.attending && this.card().site?.question?.trim() ? this.answer : '', name:this.name, attending:this.attending, plusOne:this.plusOne, note:this.note,
       });
       this.sent.set(true);
+      afterNextRender(()=>{
+        // A delayed reply must not interrupt someone who has moved on.
+        if (document.activeElement===document.body) this.confirmation()?.nativeElement.focus();
+      },{injector:this.injector});
     } catch (err) { this.error.set(message(err)); }
     finally { this.busy.set(false); }
   }

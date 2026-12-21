@@ -85,7 +85,7 @@ The [fulfillment module](../server/fulfillment.mjs) consumes trusted records ins
 
 ### Policy inputs
 
-Copy the [blank policy](hosting-policy.example.json) outside the checkout and run `npm.cmd run check:policy -- "C:\private\hosting-policy.json"` with the chosen path. The example has no approved prices or durations. Running the command without a filename should fail on that blank example. Invalid fields are identified by name. A valid structure triggers a rehearsal of both tiers through the worker price function. The default output omits amounts. Append `--preview` after the path to print draft paise totals privately. See the [founder worksheet](LAUNCH-DECISIONS.md) for scenarios and limitations. It does not approve terms, verify a signature, load deployment settings or activate payments.
+Copy the [policy template](hosting-policy.example.json) outside the checkout and run `npm.cmd run check:policy -- "C:\private\hosting-policy.json"` with the chosen path. The example has the selected preparation and editing periods. Prices and activation fields remain empty. Running the command without a filename should fail on that incomplete example. Invalid fields are identified by name. A valid structure triggers a rehearsal of both tiers through the worker price function. The default output omits amounts. Append `--preview` after the path to print draft paise totals privately. See the [founder worksheet](LAUNCH-DECISIONS.md) for scenarios and limitations. It does not approve terms, verify a signature, load deployment settings or activate payments.
 
 | Field | Meaning |
 | --- | --- |
@@ -93,14 +93,16 @@ Copy the [blank policy](hosting-policy.example.json) outside the checkout and ru
 | effectiveFrom, validUntil | Positive UTC epoch milliseconds. The offer must start in the policy window and expire no later than its end |
 | basePaise, monthlyPaise, lifetimePaise | Positive safe integers in INR paise. Premium lifetime pricing can remain null to disable the upgrade |
 | includedMonths | Base hosting months. The initial order records total months. The monthly rate applies to additional months |
-| prepareDays, editDays | Whole days. The candidate measures preparation from reservation creation and editing from first publication |
+| prepareDays | New reservations give the buyer 60 days from confirmed capture. Older reservations without a day count keep their recorded deadline |
+| editMonths | Two calendar months for Standard and four for Premium, matching includedMonths. Leave editDays null. Hosting extensions never change this value |
+| editDays | Historical fixed-day policies only. Do not combine a day count and a month count |
 | reminderDays | Whole days before expiry or null for no reminder flag |
 
-These calculations cover package and hosting amounts only. Confirm preparation timing, refund and renewal rules, tax and invoicing requirements, Exclusive agreements and record retention with the founders before use. Do not assume the test formula represents an approved retail offer.
+These calculations cover package and hosting amounts only. Confirm refund and renewal rules, tax and invoicing requirements, Exclusive agreements and record retention with the founders before use. Do not assume the test formula represents an approved retail offer.
 
 ### Transaction sequence
 
-1. The worker receives a server-issued offer and a separate policy. It verifies the tier, amount, time window, hosting dates, terms identifier and acceptance time. reservePurchase checks ownership and the current invitation or renewal revision and reserves a unique attempt and payment reference. Concurrent offers for the same event revision cannot overlap. Retain independent evidence of acceptance and the original policy.
+1. For first purchases, preparePurchase reads the owned draft, resolves the hosted design and checks the recorded choice, accepted version and price. It generates fresh references. Retain that exact offer for retries and bind its independently obtained payment reference before reservation. It verifies the tier, amount, time window, hosting dates, terms identifier and acceptance time. reservePurchase checks ownership and the current invitation or renewal revision and reserves a unique attempt and payment reference. Concurrent offers for the same event revision cannot overlap. Retain independent evidence of acceptance and the original policy.
 2. After an independent provider adapter authenticates a capture, fulfillCapture checks the stored account, attempt, payment, amount, INR currency and capture time. A late delivery can succeed when the actual capture was inside the reservation window. An authorization alone cannot create an order. The receipt and hosting change commit together. An identical retry returns the original result. A conflicting retry fails.
 3. For a complete independent list of captures, call reconcileCaptures with an inclusive start and exclusive end in UTC milliseconds. It reports duplicate references, mismatches, missing captures, missing receipts and missing hosting records. It sums integer paise and returns totals as decimal strings. Treat identifiers in the result as private. It makes no corrections, grants, charges or refunds. Investigate unresolved records before taking action.
 4. Keep the [worker grants](../server/postgres/fulfillment-grants.sql) separate from both listener roles. Only the disposable rehearsal provisions this login. The role needs event row locking, so the test grant includes update access to the event revision column. It cannot change invitation content, read credentials or erase receipts. Review the role, archive retention and independent statement recovery before launch.

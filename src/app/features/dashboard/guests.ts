@@ -9,6 +9,10 @@ import { guestNames } from './guest-import';
 
 interface Person { id:string; name:string; token?:string }
 interface ResponseRow extends Person { attending:number; plusOne:number; note:string; image:string|null; approved:number|null }
+type Answer='yes'|'plus'|'no'|'pending';
+interface Correction { guest:string; name:string; before:Answer; updated:number }
+const answer=(reply?:ResponseRow):Answer=>!reply?'pending':!reply.attending?'no':reply.plusOne?'plus':'yes';
+const labels={pending:'Pending',yes:'Attending',plus:'Attending +1',no:'Declined'};
 interface Directory {
   names:string; date:string; premium:boolean; published:boolean; rsvp:boolean; plusOne:boolean;
   rules:{deadline:number|null; restricted:number; photos:number; updated:number};
@@ -39,6 +43,9 @@ export default class GuestsComponent {
   protected readonly busy=signal(false);
   protected readonly status=signal('');
   protected readonly error=signal('');
+  protected readonly affected=signal('');
+  protected readonly undo=signal<Correction|null>(null);
+  protected readonly labels=labels;
   protected readonly search=signal('');
   protected readonly filter=signal('All');
   protected readonly imports=signal<string[]>([]);
@@ -65,6 +72,8 @@ export default class GuestsComponent {
   private revision=0;
 
   ngOnChanges() {
+    this.undo.set(null);
+    this.affected.set('');
     this.data.set(null);
     this.imports.set([]);
     this.permission=false;
@@ -75,6 +84,7 @@ export default class GuestsComponent {
   }
 
   protected async load(notice='') {
+    if (!notice) this.affected.set('');
     const revision=++this.revision;
     this.busy.set(true);
     this.error.set('');
@@ -86,27 +96,59 @@ export default class GuestsComponent {
       this.deadline=by?new Date(by-new Date(by).getTimezoneOffset()*60000).toISOString().slice(0,16):'';
       this.restricted=!!data.rules.restricted;
       this.photos=!!data.rules.photos;
+      if (this.undo()?.updated!==data.rules.updated) this.undo.set(null);
       this.data.set(data);
     } catch(err) {
       if (revision===this.revision) this.error.set(message(err));
     } finally { if (revision===this.revision) this.busy.set(false); }
   }
 
-  protected async change(action:string,params:object={},prompt='') {
+  protected clearFilters() {
+    this.filter.set('All');
+    this.search.set('');
+  }
+
+  protected restore() {
+    const last=this.undo();
+    if (!last || last.updated!==this.data()?.rules.updated) return;
+    // A previously unanswered personal invitation acquired a new, empty host reply.
+    // Only reset it while the server revision still matches that exact correction.
+    const {guest,before}=last;
+    if (before==='pending') return this.change('reset',{guest},'',true);
+    return this.change('correct',{guest,response:before},'',true);
+  }
+
+  protected async change(action:string,params:{guest?:string;response?:Answer;[key:string]:unknown}={},prompt='',restoring=false) {
     const data=this.data(),revision=this.revision;
     if (!data||this.busy()||(prompt && !window.confirm(prompt))) return;
+    const row=this.rows().find(person=>person.id===params.guest);
+    const before=answer(row?.reply);
+    if (action==='correct' && before===params.response) return;
+    if (action==='correct' && before==='plus' && !data.plusOne &&
+        !window.confirm('Plus-ones are now disabled. You cannot undo this correction to restore the extra guest. Continue?')) return;
+    this.affected.set(params.guest??'');
     this.busy.set(true);
     this.error.set('');
     this.status.set('');
     try {
-      await request('guests',{action,id:this.id(),updated:data.rules.updated,...params});
+      const result=await request<{updated:number}>('guests',{action,id:this.id(),updated:data.rules.updated,...params});
       if (revision!==this.revision) return;
+      this.undo.set(null);
+      let notice=row ? row.name+' · Guest record updated.' : 'Guest records updated.';
+      if (restoring && row) {
+        notice=row.name+' · Restored '+labels[params.response??'pending']+'.';
+      } else if (action==='correct' && row && params.response) {
+        notice=row.name+' · Changed from '+labels[before]+' to '+labels[params.response]+'.';
+        if (before!=='plus' || data.plusOne) {
+          this.undo.set({guest:row.id,name:row.name,before,updated:result.updated});
+        }
+      }
       if (action==='add'||action==='import') {
         this.permission=false;
         this.name='';
         this.imports.set([]);
       }
-      await this.load('Guest records updated.');
+      await this.load(notice);
     } catch (err) {
       if (revision===this.revision) this.error.set(message(err));
     } finally { if (revision===this.revision) this.busy.set(false); }
@@ -139,10 +181,14 @@ export default class GuestsComponent {
     } finally { if (revision===this.revision) this.busy.set(false); }
   }
 
-  protected async copy(token:string) {
+  protected async copy(token:string,guest:string) {
     const url=location.origin+'/i/'+this.id()+'/'+token;
+    const revision=this.revision;
     try {
       await navigator.clipboard.writeText(url);
+      if (revision!==this.revision) return;
+      this.affected.set(guest);
+      this.error.set('');
       this.status.set('Personal link copied. Share only with this guest.');
     } catch { window.prompt('Copy this private guest link',url); }
   }
