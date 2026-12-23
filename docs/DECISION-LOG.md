@@ -1,5 +1,9 @@
 # Decision log
 
+## December 23, 2026 - Standalone invitation development
+
+Both founders and contributors start every new design in PRODUCT-DRAFTS. Only Raghav's explicit permission for the reviewed version allows integration. The existing eleven IDs form the initial inclusion list. A hidden listing is still integrated. Use the independent preview until approval.
+
 ## December 23, 2026 - One Git repository for the site and products
 
 The founder chose one repository for both founders. INVITATION-WEBSITE-PRODUCTS remains a dedicated folder in DIGITAL-INVITATION-STUDIO. This supersedes the nested Git workflow. The studio reads the in-tree library directly and shares the generated release alongside the editable originals.

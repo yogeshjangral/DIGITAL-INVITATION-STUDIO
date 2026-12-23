@@ -1,0 +1,9 @@
+# Start each new invitation here
+
+Both founders and all contributors use this workflow, including for design revisions. Keep one Git repository. Each draft is its own standalone website.
+
+1. Create a new folder with a unique lowercase hyphenated name. For example, use `PRODUCT-DRAFTS/garden-evening/public/index.html`. Put only browser-ready files and local assets in public. Keep source, tests, the brief and asset provenance beside public in that draft folder.
+2. Work from the brief using original or cleared assets and fictional data. Follow the design consultation and rights rules in AGENTS.md. Keep the studio, existing products, shared renderer, customer files, API and payment systems out of the draft. Simulate forms locally. Use draft-local dependencies and builds if needed.
+3. From the main directory, run `node PRODUCT-DRAFTS/preview.mjs garden-evening`, replacing the example name. Open the printed local address. Each run uses its own port and serves just that draft's public folder. Stop it with Ctrl+C. Test only the draft while iterating. Do not run the main app or its product sync for a draft.
+4. Show Raghav the standalone preview. Keep it here until he explicitly authorizes adding this specific version to the main website. Feedback, liking the design or another person's approval does not authorize integration. Record the decision, date and reviewed revision in the handoff. Keep drafts free of sensitive information because anyone with repository access can read committed files.
+5. Only after permission, follow [the integration guide](../docs/TEMPLATE-SYSTEM.md#maintain-products). Adapt the approved work to a dedicated product folder, add its ID to the inclusion list, then verify the website and offline experience against the preview. Preserve earlier versions. Publication, rights clearance and GitHub updates remain separate decisions.

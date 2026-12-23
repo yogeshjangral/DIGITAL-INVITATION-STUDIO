@@ -1,5 +1,11 @@
 # Digital Invitation Studio
 
+## New invitation websites for all contributors
+
+Applies to both founders, collaborators and their agents. Start each new product or design revision as a separate website in `PRODUCT-DRAFTS/<unique-slug>/`. Follow [the standalone workflow](PRODUCT-DRAFTS/README.md). Keep its source, assets, rights notes and tests there. Use only that draft's preview and targeted checks. Do not start, build, import or modify the studio, catalogue or active products for draft work. Read only relevant context. Preserve the shared design consultation and rights rules.
+
+Only Raghav's explicit permission to add that specific version to the main website authorizes integration. A preview request, positive feedback, another contributor's approval or a hidden listing does not qualify. Until then keep the draft out of the website, generated release, offline catalogue and included product list. Record the permission and version in the handoff before integration. Integration does not authorize publishing, pushing, or commercial clearance.
+
 ## Shared development tools
 
 Default to repository scope for new portable project skills and reusable tool settings so both founders receive them in the same checkout. Put Codex skills in `.agents/skills/<name>/`. Verify the source, version and redistribution terms, include required notices and document setup in docs/README.md. Keep personal configuration, credentials, sign-ins, downloaded engines and caches local. Document separate setup for account-bound plugins and machine-specific integrations. Prefer the repository copy if a personal skill has the same name.
