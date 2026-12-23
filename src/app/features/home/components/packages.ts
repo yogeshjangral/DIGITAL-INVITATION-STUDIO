@@ -1,3 +1,4 @@
+import { products } from '../../../core/product-release.mjs';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { estimate, exclusiveRange, hostedPlans, monthlyExtension } from '../../../core/package-guide';
@@ -16,9 +17,9 @@ export class PackagesComponent {
   protected readonly monthly=monthlyExtension;
   protected readonly exclusive=exclusiveRange;
   protected readonly offers=[
-    {tier:'Standard', intro:'A ready-made design with your details.', demo:'marigold-veranda',
+    {tier:'Standard', intro:'A ready-made design with your details.', demo:products.find(p=>p.listed && p.tier==='Standard')?.id,
       features:['Personalised opening seal','Gallery for up to 3 photos','Venue map, schedule and RSVPs']},
-    {tier:'Premium', intro:'More ways to tell your story.', demo:'moonlit-regatta',
+    {tier:'Premium', intro:'More ways to tell your story.', demo:products.find(p=>p.listed && p.tier==='Premium')?.id,
       features:['Animated 3D opening and teaser','6 photos, two palettes and two layouts','Hindi greeting, music and custom RSVP']}
   ] as const;
   protected readonly rows=[

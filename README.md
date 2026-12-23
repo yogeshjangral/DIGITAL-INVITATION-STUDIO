@@ -58,7 +58,7 @@ Use the same hostname throughout. Previous sessions require a new login. Expand 
 
 1. Open [Invitation websites](http://127.0.0.1:4200/templates) and select [Marigold Veranda](http://127.0.0.1:4200/preview/marigold-veranda).
 2. Choose Customize. Enter names, date, venue and RSVP settings. Add only photos you have permission to use.
-3. Open the preview and check your details. Demo replies are simulated. For offline samples see the [product library guide](docs/TEMPLATE-SYSTEM.md#offline-product-library).
+3. Open the preview and check your details. Demo replies are simulated. For original product folders, offline demos and sync instructions see the [product library guide](docs/TEMPLATE-SYSTEM.md#offline-product-library).
 4. Register or log in from the editor to save. The draft stays in memory while you sign in within the app. Reloading before saving discards unsaved changes.
 5. Confirm content rights, accept the terms and publish in [My Studio](http://127.0.0.1:4200/dashboard). Anyone who has the guest URL can open the event and RSVP. Responses on sample previews are demonstrations only.
 6. Open the guest link in another browser window on this computer. Reply to the invitation, then refresh the dashboard replies to see attendance, plus-ones and notes. CSV export is available after the first response. Multiple submissions are separate responses.

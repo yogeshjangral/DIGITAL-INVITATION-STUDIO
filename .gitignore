@@ -9,3 +9,6 @@
 /.vscode
 /.verify
 /.private-chats/
+
+# Keep obsolete machine-specific paths out of shared history.
+.product-library.local

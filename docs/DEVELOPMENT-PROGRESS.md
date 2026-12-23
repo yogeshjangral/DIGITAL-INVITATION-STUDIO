@@ -3,6 +3,17 @@
 ## December 23, 2026 - Local merge check
 
 Yogesh's [merge handoff](team/2026-12-23-yogesh-merge-check.md) covers the package scripts and local verification command. All 48 rights and API tests passed. Commercial clearance remains open.
+## December 23, 2026 - Single repository workflow
+
+The product folders are now eligible for inclusion in the main repository. No separate remote or local path is required. See the [handoff](team/2026-12-23-Raghav-single-repository.md).
+
+## December 23, 2026 - Nested product repository
+
+Moved the independent library under the studio root. All 280 file hashes matched during relocation and the connected release stayed unchanged. See the [handoff](team/2026-12-23-Raghav-nested-library.md).
+
+## December 23, 2026 - Connected product library
+
+Imported all eleven products from the independent private library. Verified the generated release, artwork equivalence, Angular, API, browser and import tests. No deployment or commercial clearance. See the [handoff](team/2026-12-23-Raghav-connected-products.md).
 
 ## December 22, 2026 - Website catalogue and offline library
 

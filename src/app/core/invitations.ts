@@ -1,3 +1,4 @@
+import { products } from './product-release.mjs';
 import { type Website, websiteDraft, websiteOptions, currentMaster, designId, resolveMaster, resolveStyle, unavailable } from './template-engine';
 export { designId } from './template-engine';
 import publication from './publication.json';
@@ -40,22 +41,13 @@ export function videoSource(id: string) {
   return 'assets/videos/' + id + '.mp4';
 }
 
-export const websites = [
-  { id: 'marigold-veranda', name: 'Marigold Veranda', category: 'Wedding', alt: 'A courtyard framed by bright garlands' },
-  { id: 'moonlit-regatta', name: 'Moonlit Regatta', category: 'Birthday', alt: 'A folded sailboat on a lake under the moon' },
-  { id: 'amber-stepwell', name: 'Amber Stepwell', category: 'Wedding', alt: 'Golden arches above a stepped pool at dusk' },
-  { id: 'kite-picnic', name: 'Kite Picnic', category: 'Birthday', alt: 'Patchwork diamond kites over a hilltop picnic' },
-  { id: 'citrus-arcade', name: 'Citrus Arcade', category: 'Engagement', alt: 'Orange branches around two linked rings in a sunlit arch' },
-  { id: 'jazz-atrium', name: 'Jazz Atrium', category: 'Reception', alt: 'A brass fan above a grand piano and a tiled dance floor' },
-  { id: 'orbit-of-roses', name: 'Orbit of Roses', category: 'Anniversary', alt: 'A pair of orbiting gold bands surrounded by crimson roses' },
-  { id: 'cloud-cradle', name: 'Cloud Cradle', category: 'Baby Shower', alt: 'A crescent cradle suspended above soft banks of clouds' },
-  { id: 'evening-lamps', name: 'Evening Lamps', category: 'Religious', alt: 'Three glowing oil lamps framed by a lotus pattern' },
-  { id: 'summit-lines', name: 'Summit Lines', category: 'Corporate', alt: 'An angular city skyline rising behind a glass conference hall' },
-  { id: 'harvest-table', name: 'Harvest Table', category: 'Other Celebrations', alt: 'A long supper table with pears, candles and leafy boughs' },
-] as const;
+const websiteLibrary = products.map(({id,name,alt,style,color,listed,draft})=>({
+  id,name,alt,style,color,listed,category:draft.occasion
+}));
+export const websites = websiteLibrary.filter(item=>item.listed);
 
 export const library = [
-  ...websites,
+  ...websiteLibrary,
   ...invitations,
   ...videoTemplates,
   { id: 'anniversary', name: 'Golden Toast', category: 'Anniversary', alt: 'Champagne flutes' },

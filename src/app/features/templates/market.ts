@@ -3,23 +3,10 @@ import { websites } from '../../core/invitations';
 import { tierFor } from '../../core/template-engine';
 import { Studio, request, message } from '../../core/studio';
 
-const traits: Record<typeof websites[number]['id'], [string,string]> = {
-  'marigold-veranda':['Garden','Gold'], 'moonlit-regatta':['Lakeside','Blue'],
-  'amber-stepwell':['Architectural','Amber'],
-  'kite-picnic':['Playful','Coral'],
-  'citrus-arcade':['Botanical','Orange'],
-  'jazz-atrium':['Art Deco','Gold'],
-  'orbit-of-roses':['Floral','Rose'],
-  'cloud-cradle':['Dreamscape','Blue'],
-  'evening-lamps':['Lotus','Amber'],
-  'summit-lines':['Geometric','Blue'],
-  'harvest-table':['Botanical','Sage'],
-};
-
 export const catalogue = websites.map(item=>{
   const tier=tierFor(item.id);
   const format='website' as const;
-  const [style,color]=traits[item.id];
+  const {style,color}=item;
   const features=tier ? ['Gallery','Seal',...(tier==='Premium'?['3D','Hindi','Teaser','Host music']:[])] : [];
   const keywords=[item.name,item.category,item.alt,style,color,tier,format+'s',...features,
   ].join(' ').toLowerCase();
