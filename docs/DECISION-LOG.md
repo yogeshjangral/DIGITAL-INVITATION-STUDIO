@@ -1,5 +1,17 @@
 # Decision log
 
+## December 23, 2026 - One Git repository for the site and products
+
+The founder chose one repository for both founders. INVITATION-WEBSITE-PRODUCTS remains a dedicated folder in DIGITAL-INVITATION-STUDIO. This supersedes the nested Git workflow. The studio reads the in-tree library directly and shares the generated release alongside the editable originals.
+
+## December 23, 2026 - Keep products inside the studio root
+
+Use INVITATION-WEBSITE-PRODUCTS directly under DIGITAL-INVITATION-STUDIO. The studio ignores the nested repository in Git and detects it by a relative path. Preserve independent versioning and backups.
+
+## December 23, 2026 - Connect the independent product library
+
+Keep DIGITAL-INVITATION-STUDIO as root. Use a machine-local link to a trusted private package and generate a portable application release. Each product owns its illustration, demo details and listing. Keep shared application and offline runtimes separate. Retire listings without removing IDs. Preserve visual revisions with new IDs. This supersedes the independent snapshot workflow.
+
 ## December 22, 2026 - Invitation websites only
 
 Offer six Standard and five Premium invitation websites. Keep Exclusive enquiries separate, preserve existing guest links and keep standalone films and cards out of shopping and customization. Retain the optional Premium teaser. Maintain independent offline demonstration folders outside the website with no automatic publishing or private customer files.

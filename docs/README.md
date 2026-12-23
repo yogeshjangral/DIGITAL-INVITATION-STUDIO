@@ -1,5 +1,7 @@
 # Digital Invitation Studio — project handbook
 
+See [the private product library](TEMPLATE-SYSTEM.md#offline-product-library) to verify the shared checkout, add or retire a design and refresh the studio release.
+
 For package selection, start with src/app/core/package-guide.ts and the home packages component. Follow the extra query parameter through the catalogue, comparison dialog and invitation preview to checkout. See the [pricing handoff](team/2026-12-21-Raghav-22-pricing.md). Server quotes and saved order records still use the checkout contract.
 
 ## Mobile browsing and editor

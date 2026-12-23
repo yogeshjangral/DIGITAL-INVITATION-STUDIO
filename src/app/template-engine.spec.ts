@@ -73,8 +73,8 @@ describe('invitation isolation',()=>{
   it('keeps the hosted products separate from legacy card and video formats',async()=>{
     const harness=await RouterTestingHarness.create('/templates?format=website');
     const root=harness.routeNativeElement!;
-    expect(root.querySelectorAll('.websites a[href^="/preview/"]')).toHaveLength(11);
-    expect(root.querySelectorAll('.websites a[href^="/checkout/"]')).toHaveLength(11);
+    expect(root.querySelectorAll('.websites a[href^="/preview/"]')).toHaveLength(websites.length);
+    expect(root.querySelectorAll('.websites a[href^="/checkout/"]')).toHaveLength(websites.length);
     expect(root.querySelector('.films,.card-grid')).toBeNull();
     await harness.navigateByUrl('/templates?format=website&category=birthday');
     expect(root.querySelectorAll('.websites a[href^="/preview/"]')).toHaveLength(2);

@@ -2,7 +2,7 @@ import { estimate, hostedPlans, monthlyExtension } from '../../core/package-guid
 import { Component, computed, inject, input, signal, ElementRef, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { library } from '../../core/invitations';
+import { websites } from '../../core/invitations';
 import { requestedMaster, currentMaster } from '../../core/template-engine';
 import { checkoutTerms, includedFor, Outcome, Receipt, TestRates, testAmount, testQuote } from '../../core/checkout';
 import { Studio, request, message } from '../../core/studio';
@@ -44,7 +44,7 @@ export default class CheckoutComponent {
   protected readonly design=computed(()=>{
     const master=requestedMaster(this.id(),this.version());
     if (!master?.tier || master!==currentMaster(this.id()) || master.id!==this.id()) return;
-    const item=library.find(row=>row.id===master.id);
+    const item=websites.find(row=>row.id===master.id);
     return item && {...item,tier:master.tier,version:master.version};
   });
   protected readonly unavailable=signal(false);

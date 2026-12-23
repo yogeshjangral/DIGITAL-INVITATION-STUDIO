@@ -8,3 +8,6 @@ docs/review/royal-system.* text eol=lf
 
 # Preserve the verified upstream skill bytes across platforms.
 .agents/skills/impeccable/** -text
+
+# Keep the portable demo files byte-identical to the recorded checksums.
+INVITATION-WEBSITE-PRODUCTS/** -text

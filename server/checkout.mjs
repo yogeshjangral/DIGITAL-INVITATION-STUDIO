@@ -2,7 +2,7 @@ import { confirmReferral } from './referrals.mjs';
 import { checkDuration, firstRelease, hostingWindow, testBaseMonths, testDays } from './hosting.mjs';
 import { notifyOwner } from './notifications.mjs';
 import { randomUUID } from 'node:crypto';
-import { currentMaster, websiteDraft } from '../src/app/core/template-engine.ts';
+import { currentMaster, listedWebsite, websiteDraft } from '../src/app/core/template-engine.ts';
 import { checkoutTerms, includedFor, orderActions, testQuote } from '../src/app/core/checkout.ts';
 
 async function pricingAtCheckout(db) {
@@ -139,6 +139,7 @@ export async function simulate(store,owner,data,validate) {
     const lookup=()=>get('SELECT * FROM simulated_checkouts WHERE owner=? AND attempt=?',owner,attempt);
     const existing=await lookup();
     if (existing) return replay(existing);
+    check(listedWebsite(template),'Choose a current website design.',422);
     const {rates,revision}=await pricingAtCheckout(tx);
     const quote=rates ? testQuote(rates,design.tier,months,lifetime) : undefined;
     check(quote!==null,'Choose fewer hosting months or check the test rates.',422);

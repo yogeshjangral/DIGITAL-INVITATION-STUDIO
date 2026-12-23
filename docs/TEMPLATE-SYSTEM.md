@@ -13,11 +13,29 @@ The twelve older formats are unavailable for new storefront previews and editing
 
 ## Offline product library
 
-Open `../INVITATION-WEBSITE-PRODUCTS/index.html` from the website project root on the founder's computer. This is an independent local repository. Copy a complete `products/<slug>/` directory for an offline demonstration. Each contains editable product.js, artwork.js, compiled renderer.js, source, a README and notices. External maps need a connection. Replies are simulated. The studio handles live publishing and replies.
+DIGITAL-INVITATION-STUDIO is the Git root for both the website and INVITATION-WEBSITE-PRODUCTS. Open the library index.html to browse or products/<id>/index.html inside the library to demonstrate one invitation. Copy the complete individual folder for offline use. Replies are simulated and maps can require internet.
 
-For a variant, duplicate a folder under products. Give it a new lowercase hyphenated folder name, match draft.template in product.js, change the display name, sample details and artwork and run `node catalogue.mjs` from the product repository. Preserve the rendering family and tier. Follow the product README to rebuild modified renderer source. Verify rights before distributing anything. Never include private orders, uploads, credentials or commissioned designs. The initial hashes describe the original snapshot only. Version and back up this repository independently.
+### One checkout for both founders
 
-Adding a folder does not publish a product. To add a live website, register its ID, version, package, sample, artwork and marketplace traits in the application, then verify preview, editor, checkout and guest rendering.
+Once the changes are committed and shared, a normal clone or pull of the branch includes the editable product folders. If you previously kept a separate checkout at this path, back it up outside the project before pulling and reconcile any local work. Never initialize Git inside the product folder.
+
+Run these commands from the studio root after installing dependencies.
+
+    npm.cmd run products:check
+    npm.cmd start
+
+The importer reads the bundled library directly. After editing, run npm.cmd run products:sync and include the original files and generated src/app/core/product-release.mjs in the same commit. Review product code and artwork before sharing. Everyone with repository access can read the editable files, including unlisted designs.
+
+### Maintain products
+
+1. Copy a product of the correct tier and rendering family into a new lowercase hyphenated folder under products. Use only fictional information and original cleared artwork. Change draft.template in product.js to the folder name and keep templateVersion 1. Update the name, occasion and sample fields. Match collection.alt to storefront.json when applicable.
+2. Edit artwork.js for the illustration and storefront.json for listed, position, style, color and alt. Keep listed false for a private preview. Unlisted products remain in the generated release and are not confidential. Never place customer or Exclusive work here.
+3. Run node catalogue.mjs in the library to refresh the offline menu. Run npm.cmd run products:sync in the studio and restart the frontend and API. npm.cmd start and the npm build, build:review and build:journey scripts refresh a configured library automatically. Direct ng serve uses the last import.
+4. Test preview, editor, checkout, publication, RSVP and the separate demo. Run npm.cmd run test:products and npm.cmd run products:check. Local import does not deploy or approve assets.
+
+Keep imported folders. Hide a product with listed false. The server can replay a prior checkout and resolve old guest links. For changes to a pinned illustration, collection, theme, scene, occasion or tier, keep the old folder and use a new ID such as marigold-veranda-v2. The version field stays 1 for that new ID. Names and fictional sample text can change in place. Existing customer details stay in the studio database.
+
+The importer reads product.js, artwork.js and storefront.json. Shared layout, motion, editing, checkout and RSVP logic are studio code. Offline renderer changes require a separate rebuild and do not update the shared studio renderer. The product package includes STUDIO-CONNECTION.md and the initial TypeScript drawing sources in origin-v1.
 
 ## Private editor
 

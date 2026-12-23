@@ -22,12 +22,12 @@ describe('Marketplace',()=>{
     await harness.navigateByUrl('/templates?package=Standard&feature=Hindi');
     expect(root.textContent).toContain('No matching designs');
     await harness.navigateByUrl('/templates');
-    expect(root.querySelectorAll('.collection article')).toHaveLength(11);
+    expect(root.querySelectorAll('.collection article')).toHaveLength(catalogue.length);
   });
 
   it.each(['video','card'])('ignores old %s format links and offers only websites',async format=>{
     const h=await RouterTestingHarness.create('/templates?format='+format);
-    expect(h.routeNativeElement!.querySelectorAll('.websites article')).toHaveLength(11);
+    expect(h.routeNativeElement!.querySelectorAll('.websites article')).toHaveLength(catalogue.length);
     expect(h.routeNativeElement!.querySelector('.formats,video,.card-grid,[download]')).toBeNull();
   });
 
