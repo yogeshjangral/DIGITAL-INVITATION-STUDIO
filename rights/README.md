@@ -34,6 +34,17 @@ For both, document synchronization, streaming, paid templates, customization, pu
 4. Review the motion and complete event flow against known references. Replace close matches. Have counsel assess publication history and eligibility **before disclosure**. [IP India’s design guidance](https://ipindia.gov.in/writereaddata/Portal/Images/pdf/General-Info-Reg-of-Industrial-Designs.pdf) lists greeting cards among exclusions. Discuss software, artwork, recordings and other eligible copyright applications with the [Copyright Office](https://copyright.gov.in/). Record applications, receipts or counsel’s reason that a filing is inapplicable. Obtain an IP lawyer’s review of the release and customer terms.
 5. Provision a monitored address under the operator’s control. Test inbound mail, name the responsible person and backup, and retain a dated log. Set `STUDIO_COPYRIGHT_EMAIL` to the same address on the build and API hosts. The app displays the address on Terms. It does not provision or monitor email. Reports from the form go to the local admin inbox.
 
+## Standalone media
+
+Keep new invitation artwork in `PRODUCT-DRAFTS/<slug>/public/`. A recovered standalone preview such as [Lotus at Dusk](../INVITATION-WEBSITE-PRODUCTS/lotus-at-dusk/asset-register.json) uses its existing `art/` directory. Place `asset-register.json` directly in the draft folder, outside the served files. Keep the record specific to that design.
+
+- Document the creator and inputs in `origin`, describe known ownership or uncertainties in `holder` and record restrictions in `terms`.
+- List the draft-relative provenance and supporting files in `sources`. Map each media path relative to the draft folder to its `sha256` in `files`. The Lotus register shows the format. A new draft uses paths such as `public/illustration.svg`.
+- Stage media, sources and the register together. Run `npm.cmd run rights:status` and `npm.cmd run rights:staged`. Missing or inconsistent inputs, changed bytes, retired files and recorded restrictions block the commit.
+- Standalone records remain unverified. The private keys `assets/<draft-folder>` and `image-search/<repository-relative-file>` can record restrictions. A blocked or expired review still stops development use. Only the normal studio register and commercial process can cover eventual distribution.
+
+The draft register does not add an invitation to the studio or to its packaged media. Follow the [standalone workflow](../PRODUCT-DRAFTS/README.md) for integration authority. The studio review form reads both the original title definitions and the JSON section of the generated product release.
+
 ## Copyright alerts
 
 Staging src/index.html alone triggers the current brand review. The hook and commercial form use the same trimmed page title. Pending review produces a development warning. Denied or expired permission, an unreadable title or a mismatch between staged and working titles blocks the check.

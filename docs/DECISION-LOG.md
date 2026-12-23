@@ -1,5 +1,9 @@
 # Decision log
 
+## December 24, 2026 - Separate garden invitation preview
+
+Yogesh requested an independent design outside the main website. Keep Lotus at Dusk beside the imported products directory and serve it separately. This request covers a local prototype only.
+
 ## December 23, 2026 - Standalone invitation development
 
 Both founders and contributors start every new design in PRODUCT-DRAFTS. Only Raghav's explicit permission for the reviewed version allows integration. The existing eleven IDs form the initial inclusion list. A hidden listing is still integrated. Use the independent preview until approval.

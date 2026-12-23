@@ -15,6 +15,10 @@ The twelve older formats are unavailable for new storefront previews and editing
 
 DIGITAL-INVITATION-STUDIO is the Git root for both the website and INVITATION-WEBSITE-PRODUCTS. Open the library index.html to browse or products/<id>/index.html inside the library to demonstrate one invitation. Copy the complete individual folder for offline use. Replies are simulated and maps can require internet.
 
+### Independent design preview
+
+The [Lotus at Dusk prototype](../INVITATION-WEBSITE-PRODUCTS/lotus-at-dusk/README.md) sits beside `products/`. This recovered preview is outside the shared inclusion list. Start new designs in [PRODUCT-DRAFTS](../PRODUCT-DRAFTS/README.md). To run the separate preview, use `node INVITATION-WEBSITE-PRODUCTS/lotus-at-dusk/serve.mjs` from the studio root and open [port 4327](http://127.0.0.1:4327/).
+
 ### One checkout for both founders
 
 Once the changes are committed and shared, a normal clone or pull of the branch includes the editable product folders. If you previously kept a separate checkout at this path, back it up outside the project before pulling and reconcile any local work. Never initialize Git inside the product folder.

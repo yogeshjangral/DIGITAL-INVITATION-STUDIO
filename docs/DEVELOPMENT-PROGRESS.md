@@ -1,5 +1,21 @@
 # Current status and handoff
 
+## December 24, 2026 - Standalone rights checks
+
+The [rights handoff](team/2026-12-24-yogesh-standalone-rights.md) records the local asset register for Lotus at Dusk and restored name checks for the eleven connected websites. Standalone artwork remains outside the studio release. Commercial clearance is pending.
+
+## December 24, 2026 - Lotus at Dusk restored
+
+[Recovery handoff](team/2026-12-24-yogesh-lotus-recovery.md) records the restored local preview and retained merge.
+
+## December 24, 2026 - Snow and invitation animation
+
+[Lotus at Dusk motion update](team/2026-12-24-yogesh-lotus-motion.md) adds optional snowfall, an illustrated opening sequence and RSVP feedback to the independent preview. The same local-only and rights restrictions apply.
+
+## December 24, 2026 - Independent garden invitation
+
+[Lotus at Dusk](team/2026-12-24-yogesh-lotus-at-dusk.md) runs separately on port 4327 with a simulated RSVP. Six browser sizes and three importer tests passed. The eleven connected products are unchanged. The staged rights check blocked the five standalone art files. The work remains local and uncommitted. Open Design and rights reviews remain pending.
+
 ## December 23, 2026 - Local merge check
 
 Yogesh's [merge handoff](team/2026-12-23-yogesh-merge-check.md) covers the package scripts and local verification command. All 48 rights and API tests passed. Commercial clearance remains open.
