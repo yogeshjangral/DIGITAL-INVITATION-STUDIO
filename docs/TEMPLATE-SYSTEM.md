@@ -28,8 +28,8 @@ The importer reads the bundled library directly. After editing, run npm.cmd run 
 
 ### Maintain products
 
-1. Copy a product of the correct tier and rendering family into a new lowercase hyphenated folder under products. Use only fictional information and original cleared artwork. Change draft.template in product.js to the folder name and keep templateVersion 1. Update the name, occasion and sample fields. Match collection.alt to storefront.json when applicable.
-2. Edit artwork.js for the illustration and storefront.json for listed, position, style, color and alt. Keep listed false for a private preview. Unlisted products remain in the generated release and are not confidential. Never place customer or Exclusive work here.
+1. Start in [PRODUCT-DRAFTS](../PRODUCT-DRAFTS/README.md). Only after Raghav explicitly authorizes that version, adapt it to the correct tier and rendering family under INVITATION-WEBSITE-PRODUCTS/products/<id>. Match draft.template in product.js to the folder name and keep templateVersion 1. Use fictional information and cleared artwork. Match collection.alt to storefront.json when applicable.
+2. Set up artwork.js and storefront.json, then add the authorized ID to included.json in the library. Both catalogues use this list. Setting listed to false hides an integrated product from sale while retaining it in the generated release and offline menu. Never put customer or Exclusive work in this library.
 3. Run node catalogue.mjs in the library to refresh the offline menu. Run npm.cmd run products:sync in the studio and restart the frontend and API. npm.cmd start and the npm build, build:review and build:journey scripts refresh a configured library automatically. Direct ng serve uses the last import.
 4. Test preview, editor, checkout, publication, RSVP and the separate demo. Run npm.cmd run test:products and npm.cmd run products:check. Local import does not deploy or approve assets.
 

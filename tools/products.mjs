@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync, existsSync, readdirSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, renameSync } from 'node:fs';
+import { includedProducts } from '../INVITATION-WEBSITE-PRODUCTS/included.mjs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -53,7 +54,7 @@ export function compile(root,previous='') {
   const pkg=json(join(root,'package.json'));
   if(pkg.name!=='@studio/invitation-websites' || !pkg.private || pkg.version!=='1.0.0') throw Error('Expected the private studio product library v1');
   const base=join(root,'products');
-  const rows=readdirSync(base,{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>product(join(base,e.name),e.name));
+  const rows=includedProducts(root).map(id=>product(join(base,id),id));
   rows.sort((a,b)=>a.data.position-b.data.position || (a.data.id<b.data.id?-1:1));
   const data=rows.map(row=>row.data);
   if(!data.length) throw Error('Empty product library');

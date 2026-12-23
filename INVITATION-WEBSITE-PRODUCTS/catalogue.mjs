@@ -1,12 +1,10 @@
-import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {includedProducts} from './included.mjs';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const cards=[];
-for(const folder of readdirSync('products',{withFileTypes:true})){
- if(!folder.isDirectory())continue;
- const id=folder.name;
- if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw Error('Use a lowercase folder name with hyphens: '+id);
+for(const id of includedProducts(process.cwd())){
  const path='products/'+id+'/';
  for(const file of ['index.html','artwork.js','renderer.js','THIRD-PARTY-NOTICES.txt'])readFileSync(path+file);
  const info=JSON.parse(readFileSync(path+'product.js','utf8').trim().replace(/^window[.]invitationProduct *= */,'').replace(/;$/,''));

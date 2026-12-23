@@ -1,5 +1,9 @@
 # Current status and handoff
 
+## December 23, 2026 - Standalone drafts
+
+Added a [draft-only preview](../PRODUCT-DRAFTS/README.md) and explicit product inclusion for the studio and offline catalogue. The existing release is unchanged. See the [handoff](team/2026-12-23-Raghav-standalone-drafts.md).
+
 ## December 23, 2026 - Single repository workflow
 
 The product folders are now eligible for inclusion in the main repository. No separate remote or local path is required. See the [handoff](team/2026-12-23-Raghav-single-repository.md).
