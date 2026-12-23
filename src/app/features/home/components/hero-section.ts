@@ -12,6 +12,7 @@ import { websites } from '../../../core/invitations';
   imports: [VenueComponent, PageContainerComponent, RouterLink, IconComponent, PrimaryButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    @if (designs.length) {
     <section aria-labelledby="hero-title">
       <app-page-container>
         <div class="copy">
@@ -40,14 +41,17 @@ import { websites } from '../../../core/invitations';
               }
             }
           </div>
+          @if (designs.length>1) {
           <div class="picker">
             <button type="button" aria-label="Previous illustration" (click)="step(-1)"><app-icon name="arrow" /></button>
             <span aria-live="polite" aria-atomic="true">{{ current().name }}</span>
             <button type="button" aria-label="Next illustration" (click)="step(1)"><app-icon name="arrow" /></button>
           </div>
+          }
         </div>
       </app-page-container>
     </section>
+    }
   `,
   styleUrl: './hero-section.css',
 })

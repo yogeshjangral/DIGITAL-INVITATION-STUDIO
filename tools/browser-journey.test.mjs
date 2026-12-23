@@ -1,5 +1,6 @@
 // Optional end-to-end test. Uses only a disposable local beta store.
 import '../server/local-runtime.mjs';
+import { products } from '../src/app/core/product-release.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { spawn } from 'node:child_process';
@@ -197,7 +198,7 @@ test('mobile discovery, customization and draft preview preserve input',{timeout
   t.diagnostic('First website at '+Math.round(artwork)+'px');
   assert.ok(artwork<650);
   assert.equal(await evaluate("document.body.innerText.includes('Clear all filters')"),false);
-  assert.equal(await evaluate("document.querySelectorAll('.websites article').length"),11);
+  assert.equal(await evaluate("document.querySelectorAll('.websites article').length"),products.filter(p=>p.listed).length);
   await fill('.occasion-picker','wedding');
   await until("location.search.includes('category=wedding')",'occasion filter');
   await chrome.text('Clear all filters');

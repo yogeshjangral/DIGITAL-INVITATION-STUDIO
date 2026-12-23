@@ -1,4 +1,4 @@
-// Shared by Angular and the Node API. Keep this module dependency-free and erasable.
+import { products } from './product-release.mjs';
 const profile = Object.freeze({
   renderer: 'invitation-v1',
   languages: Object.freeze(['en']),
@@ -34,72 +34,13 @@ export interface Website {
   audioRights?: boolean;
 }
 
-// Original hosted collections. Keep v1 copy and art pinned together.
-export const collections = [
-  {
-    id:'amber-stepwell',tier:'Premium',occasion:'Wedding',names:'Ira & Neel',
-    kicker:'A wedding at twilight',alt:'Golden arches above a stepped pool at dusk',
-    venue:'Stepwell Court',address:'Jaipur',date:'2028-01-12',time:'18:00',
-    message:'Meet us by the water as we exchange vows under the first stars.',
-    schedule:'6 pm - Wedding vows\n7 pm - Dinner on the terrace'
-  },
-  {
-    id:'kite-picnic',tier:'Standard',occasion:'Birthday',names:'Ravi turns eight',
-    kicker:'A birthday in the sky',alt:'Patchwork diamond kites over a hilltop picnic',
-    venue:'Meadow Park',address:'Pune',date:'2028-02-12',time:'15:00',
-    message:'Bring a kite or help us make one. There will be cake under the big tree.',
-    schedule:'3 pm - Kite workshop\n4 pm - Cake and games'
-  },
-  {
-    id:'citrus-arcade',tier:'Standard',occasion:'Engagement',names:'Diya & Karan',
-    kicker:'We are engaged',alt:'Orange branches around two linked rings in a sunlit arch',
-    venue:'Orchard House',address:'Nagpur',date:'2028-03-12',time:'18:00',
-    message:'Share a glass of fresh lime and a few stories as our families meet.',
-    schedule:'6 pm - Exchange of rings\n7 pm - Garden supper'
-  },
-  {
-    id:'jazz-atrium',tier:'Premium',occasion:'Reception',names:'Zoya & Aman',
-    kicker:'Our wedding reception',alt:'A brass fan above a grand piano and a tiled dance floor',
-    venue:'Atrium Ballroom',address:'Mumbai',date:'2028-04-12',time:'18:00',
-    message:'We saved you a place at dinner and a song on the dance floor.',
-    schedule:'6 pm - Welcome toast\n7 pm - Live jazz and dinner'
-  },
-  {
-    id:'orbit-of-roses',tier:'Premium',occasion:'Anniversary',names:'Anu & Rishi',
-    kicker:'Twenty years together',alt:'A pair of orbiting gold bands surrounded by crimson roses',
-    venue:'Rose Observatory',address:'Bengaluru',date:'2028-05-12',time:'18:00',
-    message:'Twenty years ago we danced until dawn. Join us for another turn under the stars.',
-    schedule:'6 pm - Family photographs\n7 pm - Dinner and dancing'
-  },
-  {
-    id:'cloud-cradle',tier:'Standard',occasion:'Baby Shower',names:'A little one is on the way',
-    kicker:'Join us for a baby shower',alt:'A crescent cradle suspended above soft banks of clouds',
-    venue:'Cottonwood Room',address:'Kochi',date:'2028-06-12',time:'15:00',
-    message:'Come for tea and leave a little wish for the newest member of our family.',
-    schedule:'3 pm - Tea and stories\n4 pm - A book of wishes'
-  },
-  {
-    id:'evening-lamps',tier:'Standard',occasion:'Religious',names:'An evening of prayer',
-    kicker:'A gathering by lamplight',alt:'Three glowing oil lamps framed by a lotus pattern',
-    venue:'Lotus Hall',address:'Varanasi',date:'2028-07-12',time:'18:00',
-    message:'Please join our family for prayer, music and a shared meal.',
-    schedule:'6 pm - Lighting the lamps\n7 pm - Prayer and supper'
-  },
-  {
-    id:'summit-lines',tier:'Premium',occasion:'Corporate',names:'Design Forum',
-    kicker:'An evening of ideas',alt:'An angular city skyline rising behind a glass conference hall',
-    venue:'North Exchange',address:'Hyderabad',date:'2028-08-12',time:'18:00',
-    message:'Meet the teams behind this season\u2019s projects and bring a question for the open forum.',
-    schedule:'6 pm - Opening talk\n7 pm - Roundtable and dinner'
-  },
-  {
-    id:'harvest-table',tier:'Standard',occasion:'Other Celebrations',names:'The neighbourhood supper',
-    kicker:'A seat at our table',alt:'A long supper table with pears, candles and leafy boughs',
-    venue:'Community Garden',address:'Chandigarh',date:'2028-09-12',time:'18:00',
-    message:'Bring a dish you love and the story behind it. We will take care of the rest.',
-    schedule:'6 pm - Meet the neighbours\n7 pm - Shared supper'
-  },
-] as const;
+// Unlisted releases still resolve for existing drafts and published invitations.
+export function listedWebsite(id:string) {
+  return products.some(product=>product.id===id && product.listed);
+}
+
+export const collections = products.flatMap(({collection,draft,id,tier})=>
+  collection ? [{...draft,...collection,id,tier}] : []);
 
 export function collectionFor(id:string) {
   return collections.find(row=>row.id===id);
@@ -113,15 +54,13 @@ function master(id:string, version:number, names:string, theme:Theme, scene:Scen
     themes:Object.freeze([theme]), scenes:Object.freeze([scene]),
     sections:Object.freeze([...profile.sections,'gallery',...(premium ? ['extra','question','audio'] : [])]),
   });
-  const occasion=collectionFor(id)?.occasion ?? (id==='moonlit-regatta'?'Birthday':id==='marigold-veranda'?'Wedding':undefined);
+  const occasion=products.find(product=>product.id===id)?.draft.occasion;
   return Object.freeze({id,version,names,theme,scene,music,profile:rules,tier,occasion});
 }
 
 // Preserve old entries when adding a new version. A missing version on stored data always means v1.
 export const masters = Object.freeze([
-  master('marigold-veranda',1,'Asha & Dev','garden','dance',false,'Standard'),
-  master('moonlit-regatta',1,'Mira','coast','cake',false,'Premium'),
-  ...collections.map(row=>master(row.id,1,row.names,'linen','dance',false,row.tier)),
+  ...products.map(({id,tier,draft})=>master(id,draft.templateVersion,draft.names,draft.theme,draft.scene,false,tier)),
   master('royal-wedding',1,'Ananya & Vihaan','palace','dance'),
   master('modern-minimal',1,'Alex & Sara','linen','dance'),
   master('luxury-floral',1,'Nina & Kabir','garden','dance'),
@@ -233,20 +172,7 @@ export function websiteOptions(id:string, version:number, site:Website|undefined
 }
 
 export function websiteDraft(definition:ReturnType<typeof master>) {
-  if (!definition.tier) throw Error(unavailable);
-  const design=collectionFor(definition.id);
-  const premium = definition.tier==='Premium';
-  return {
-    template:definition.id,templateVersion:definition.version,names:definition.names,occasion:definition.occasion!,
-    theme:definition.theme,scene:definition.scene,date:premium?'2027-06-08':'2027-12-12',time:'18:00',
-    venue:premium?'Lake Pavilion':'Garden Hall',address:premium?'Lake Road, Udaipur':'Garden Lane, Jaipur',
-    message:premium?'A little boat, a big wish and a birthday under the stars. Come celebrate with me.':
-      'With our families beside us, we invite you to join us as we exchange vows in the garden.',
-    schedule:premium?'6 pm · Lakeside gathering\n7 pm · Cake and wishes':'6 pm · Wedding ceremony\n8 pm · Dinner in the courtyard',
-    ...(design && {date:design.date,time:design.time,venue:design.venue,address:design.address,message:design.message,schedule:design.schedule}),
-    dress:'',faq:'',wishlist:'',photo:'',music:false,rsvp:true,plusOne:true,
-    site:(premium ? {gallery:[],palette:'midnight',layout:'names-first',type:'serif',monogram:'',
-      hindi:design?'':'झील के किनारे, तारों के नीचे, मेरे जन्मदिन की खुशियों में शामिल हों।',
-      question:design?'Is there anything we should know before you arrive?':'Which song would bring you to the dance floor?',extraTitle:'',extraText:'',audio:'',audioRights:false} : {gallery:[]}) satisfies Website
-  };
+  const product=products.find(p=>p.id===definition.id && p.draft.templateVersion===definition.version);
+  if (!product || product.tier!==definition.tier) throw Error(unavailable);
+  return structuredClone(product.draft);
 }

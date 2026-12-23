@@ -1,0 +1,8 @@
+{
+  "name": "@studio/invitation-websites",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "catalogue": "node catalogue.mjs"
+  }
+}

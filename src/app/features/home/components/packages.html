@@ -25,7 +25,7 @@
           <p>{{ plans[plan.tier].months + extra() }} months of hosting · {{ plans[plan.tier].months }} months to edit</p>
           <ul>@for (feature of plan.features; track feature) { <li>{{ feature }}</li> }</ul>
           <a class="choose" routerLink="/templates" [queryParams]="{format:'website',package:plan.tier,extra:extra() || null}">Browse {{ plan.tier }} designs</a>
-          <a class="demo" [routerLink]="['/preview',plan.demo]" [queryParams]="{extra:extra() || null}">Try the {{ plan.tier }} demo</a>
+          @if (plan.demo) { <a class="demo" [routerLink]="['/preview',plan.demo]" [queryParams]="{extra:extra() || null}">Try the {{ plan.tier }} demo</a> }
         </article>
       }
       <article id="exclusive">

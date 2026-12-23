@@ -1,8 +1,12 @@
 # Commercial rights and design review
 
+## December 23, 2026 - Linked product release
+
+Product artwork.js files derive from studio TypeScript drawings now preserved under origin-v1 in the private library. The generated product-release.mjs records each artwork SHA-256 after normalizing newlines and trimming wrapper whitespace. No new visual designs were introduced. The release hash and command comparisons are technical records only. Check the original authorship, notices, distribution rights and paid-site reuse of every design and shared dependency separately. The asset monitor does not cover the product library.
+
 ## December 22, 2026 - Independent product copies
 
-The adjacent INVITATION-WEBSITE-PRODUCTS repository contains eleven locally packaged demos derived from studio website renderers and drawings. Each includes notices and editable source. Its SHA256SUMS inventory verifies the initial snapshot. Review every drawing, dependency, notice, sample and distribution right separately before commercial use. Website checks do not scan this repository.
+The INVITATION-WEBSITE-PRODUCTS folder contains eleven locally packaged demos derived from studio website renderers and drawings. Each includes notices and editable source. Its SHA256SUMS inventory covers the original demo files and the updated README. Review every drawing, dependency, notice, sample and distribution right separately before commercial use. Website checks do not establish clearance for this folder.
 
 December 22. Codex wrote new interface wording, structure and styling with text advice from Local Codex. Paper and scene controls invoke existing preview components. Guest headings and the hosted subtitle use existing typography. The catalogue label does not change invitation data or downloadable artwork. No new media, fonts, dependencies or exported samples. Existing contributor and commercial asset approvals remain outstanding.
 
