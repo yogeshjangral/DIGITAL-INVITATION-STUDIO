@@ -1,5 +1,7 @@
 # Digital Invitation Studio
 
+**Creating an invitation?** Start with the [standalone product workflow](PRODUCT-DRAFTS/README.md). Keep each new design separate until Raghav explicitly approves adding it to the website.
+
 The [offline fulfillment guide](docs/PRODUCTION-PREPARATION.md#offline-fulfillment-and-reconciliation) covers the private purchase worker and pricing worksheet. Integrated checkout remains disabled. Use npm.cmd run test:local for the complete local rehearsal.
 
 See [production preparation](docs/PRODUCTION-PREPARATION.md) for the integrated site rehearsal with separate database roles, the isolated customer account listener, verification relay contract, protected PostgreSQL backups and change history. The local site still uses terminal codes and fictional checkout. No production service is deployed.

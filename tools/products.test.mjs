@@ -25,7 +25,9 @@ function fixture(t) {
   const root=mkdtempSync(join(tmpdir(),'studio-catalogue-'));
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   writeFileSync(join(root,'package.json'),JSON.stringify({name:'@studio/invitation-websites',private:true,version:'1.0.0'}));
-  return {root,add(id,listed=true,color='red',name='Sample'){
+  const include=(...ids)=>writeFileSync(join(root,'included.json'),JSON.stringify(ids));
+  include('one');
+  return {root,include,add(id,listed=true,color='red',name='Sample'){
     const folder=join(root,'products',id);
     mkdirSync(folder,{recursive:true});
     const {draft,tier,collection,alt}=structuredClone(products[0]);
@@ -36,11 +38,13 @@ function fixture(t) {
   }};
 }
 
-test('a new folder appears, a retired design keeps its artwork and listing edits are picked up',async t=>{
-  const {root,add}=fixture(t);
+test('only explicitly included designs enter the release and retired artwork stays available',async t=>{
+  const {root,add,include}=fixture(t);
   add('one');
   const first=compile(root);
   add('two');
+  assert.equal(compile(root,first),first);
+  include('one','two');
   add('one',false,'red','Updated name');
   const second=compile(root,first);
   assert.equal(compile(root,second),second);
@@ -60,6 +64,7 @@ test('reject deletion, overwriting pinned artwork and private media',t=>{
   assert.throws(()=>compile(root,first),/Protected design/);
   const other=fixture(t);
   other.add('two');
+  other.include('two');
   assert.throws(()=>compile(other.root,first),/Missing one/);
   const {draft,tier,collection}=structuredClone(products[0]);
   draft.template='one';

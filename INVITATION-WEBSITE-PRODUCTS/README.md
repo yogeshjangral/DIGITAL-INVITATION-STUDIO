@@ -4,7 +4,7 @@ Open index.html to browse. Each subfolder of products is a self-contained demons
 
 ## Adding a product
 
-Copy an existing product folder within products using a unique lowercase name with hyphens. Change the name and draft.template in product.js, plus sample details and artwork. Use the same tier and rendering family for a variant. Run node catalogue.mjs here to validate the folder names and rebuild the local index. Run npm.cmd run products:sync at the studio root to refresh the website release. Adding an entry here never publishes it. Never add personal details, uploaded assets, credentials or customer work.
+Begin every new design in [PRODUCT-DRAFTS](../PRODUCT-DRAFTS/README.md) and run it independently. Only after Raghav explicitly authorizes that version, follow [the integration guide](../docs/TEMPLATE-SYSTEM.md#maintain-products). Both the studio and this offline menu read included.json. Keep private work outside this library.
 
 ## Origin and review
 
