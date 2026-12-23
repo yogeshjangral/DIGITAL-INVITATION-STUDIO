@@ -103,11 +103,12 @@ export default class AccountComponent {
         return;
       }
       const pending = this.studio.pending;
-      if (pending && pending.template === this.resume()) {
+      const resumeDraft = pending && pending.template === this.resume();
+      if (resumeDraft) {
         await request('events',{card:pending,published:false});
         this.studio.pending=undefined;
       }
-      await this.router.navigate(['/dashboard']);
+      await this.router.navigate([user.admin && !resumeDraft ? '/admin' : '/dashboard']);
     } catch (err) { this.error.set(message(err)); }
     finally { this.busy.set(false); }
   }

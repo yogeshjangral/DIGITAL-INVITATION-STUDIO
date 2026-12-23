@@ -1,5 +1,15 @@
 # Commercial release file · 17 December 2026
 
+The [pricing handoff](../docs/team/2026-12-21-Raghav-22-pricing.md) records the latest source changes and updated release fingerprint. The original December 19 schedule remains a historical snapshot.
+
+The [December 21 homepage intro](../docs/team/2026-12-21-Raghav-22-home-intro.md) adds original CSS motion and reuses the existing header mark. Review it with the inline artwork, brand and motion checks. No permissions have been granted.
+
+[December 21 verification](../docs/team/2026-12-21-Raghav-22-recovery.md) supersedes the earlier working tree fingerprint. The recovered sources still require supporting documents.
+
+The [follow-up evidence report](2026-12-19-release-evidence.md) includes public name leads, four packaged font notices and the [source hashes](2026-12-19-source-evidence.csv). No approvals were granted.
+
+See the [December 19 audit](2026-12-19-asset-audit.md) and its [41-file schedule](2026-12-19-asset-audit.csv) for current coverage. The font group now requires explicit owner approval in addition to redistribution and lettering evidence. The new field defaults to false. Keep private evidence outside version control.
+
 **Commercial clearance is pending.** The working name is Digital Invitation Studio. No ownership certificate, trademark clearance, legal opinion or executed agreement has been obtained through this project audit.
 
 ## What the files establish
@@ -19,12 +29,14 @@ For both, document synchronization, streaming, paid templates, customization, pu
 ## Outstanding decisions
 
 1. Identify the legal operator and each contributor. Complete private copies of the [license](../LICENSE.md) or [assignment](CONTRIBUTOR-ASSIGNMENT.md), as appropriate. Include the code and both musical works and recordings. Keep originals, tool terms, contracts, source revisions and credits with the release.
-2. Search the brand, device and all 12 titles in [IP India](https://tmrsearch.ipindia.gov.in/tmrpublicsearch/). The portal requested CAPTCHA and OTP and the [alternate portal](https://tmsearch.ipindia.gov.in/) required login. Check similar spellings, sounds and relevant goods and services with counsel. The release form lists all names. Trademark clearance for Digital Invitation Studio remains pending.
+2. Search the brand, device and all 23 titles in [IP India](https://tmrsearch.ipindia.gov.in/tmrpublicsearch/). The portal requested CAPTCHA and OTP and the [alternate portal](https://tmsearch.ipindia.gov.in/) required login. Check similar spellings, sounds and relevant goods and services with counsel. The release form lists all names. Trademark clearance for Digital Invitation Studio remains pending.
 3. Complete reverse-image review of each current illustration, texture, paper, poster, mark, inline icon and ornament. Keep dated results, queries, links, close matches and decisions. Only submit authorized public artwork. Keep private uploads, contracts and references out of public searches. Previously attempted searches did not produce usable clearance for these final files.
 4. Review the motion and complete event flow against known references. Replace close matches. Have counsel assess publication history and eligibility **before disclosure**. [IP India’s design guidance](https://ipindia.gov.in/writereaddata/Portal/Images/pdf/General-Info-Reg-of-Industrial-Designs.pdf) lists greeting cards among exclusions. Discuss software, artwork, recordings and other eligible copyright applications with the [Copyright Office](https://copyright.gov.in/). Record applications, receipts or counsel’s reason that a filing is inapplicable. Obtain an IP lawyer’s review of the release and customer terms.
 5. Provision a monitored address under the operator’s control. Test inbound mail, name the responsible person and backup, and retain a dated log. Set `STUDIO_COPYRIGHT_EMAIL` to the same address on the build and API hosts. The app displays the address on Terms. It does not provision or monitor email. Reports from the form go to the local admin inbox.
 
 ## Copyright alerts
+
+Staging src/index.html alone triggers the current brand review. The hook and commercial form use the same trimmed page title. Pending review produces a development warning. Denied or expired permission, an unreadable title or a mismatch between staged and working titles blocks the check.
 
 Run commands at the project root. No media is uploaded for comparison. The checker verifies recorded evidence and detects file changes. It cannot determine authorship, find every copied design, interpret a contract or decide infringement.
 
@@ -48,7 +60,11 @@ The local Git hook checks staged media and font changes, selected template and i
 
 ## Using the gate
 
-Run `npm.cmd run rights:template` after reviewing the final code and register. Copy `out-tsc/review-template.json` to **reviews.json** in a private directory outside the checkout. Set `STUDIO_EVIDENCE_DIR` to that directory. Regenerating the blank template leaves the private copy alone.
+Run `npm.cmd run rights:template` after reviewing the final code and register. It replaces two blank local files. Copy `out-tsc/review-template.json` to **reviews.json** in a private directory outside the checkout. Set `STUDIO_EVIDENCE_DIR` to that directory. Keep the completed worksheet there too. Regenerating the blanks leaves the private copies alone.
+
+The companion `out-tsc/review-worksheet.md` groups required evidence by source, claimed holder, terms, requested permissions and file hashes. Use its review keys to find the matching JSON entries. Start with the shared mark and fonts. A checked box grants no permission. The fingerprint now includes the exact bytes of every LICENSE copied by the Angular asset configuration. Earlier fingerprints require renewed review. Run the checks again after a dependency reinstall.
+
+`npm.cmd run check:readiness` shows counts for asset groups, names, image checks and studio-wide reviews even when the commercial command stops early. The counts exclude private document names, paths and reviewers. A readable evidence file alone does not clear a release.
 
 - Use the real licensee and monitored mailbox. Leave an entry unapproved until a reviewer has inspected proof covering the full scope. Each approved entry needs the reviewer, UTC date (YYYY-MM-DD), validThrough (inclusive UTC date or `perpetual` only where justified), and each required permission set to true.
 - Store the nonempty supporting file in that same private directory. Use a simple filename in `document` and its lowercase SHA-256 in `sha256`. One supporting dossier may cover multiple items when it explicitly identifies each. Record territories, dates, usage limits and obligations in it. Use `(Get-FileHash -Algorithm SHA256 -LiteralPath 'path-to-document').Hash.ToLowerInvariant()` to obtain the digest.

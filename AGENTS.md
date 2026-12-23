@@ -1,5 +1,9 @@
 # Digital Invitation Studio
 
+## Shared development tools
+
+Default to repository scope for new portable project skills and reusable tool settings so both founders receive them in the same checkout. Put Codex skills in `.agents/skills/<name>/`. Verify the source, version and redistribution terms, include required notices and document setup in docs/README.md. Keep personal configuration, credentials, sign-ins, downloaded engines and caches local. Document separate setup for account-bound plugins and machine-specific integrations. Prefer the repository copy if a personal skill has the same name.
+
 ## Local work only
 
 Keep changes and commits local. Never push to any GitHub branch or publish changes through a GitHub tool. The owner handles all GitHub updates personally. Do not ask to push. Read-only checks and requested fetches remain available.

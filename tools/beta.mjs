@@ -1,3 +1,4 @@
+import '../server/local-runtime.mjs';
 import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -5,7 +6,6 @@ import { Worker } from 'node:worker_threads';
 import { once } from 'node:events';
 import { createInterface } from 'node:readline';
 
-if (process.env.NODE_ENV === 'production') throw Error('The beta is for local simulations only.');
 const parent = resolve(tmpdir());
 const root = mkdtempSync(join(parent, 'studio-beta-'));
 const restore = join(root, 'restore');
@@ -21,6 +21,8 @@ async function run(mode, data, fixture) {
   const worker = new Worker(new URL('./beta-server.mjs', import.meta.url), {
     workerData: { mode, restore, fixture },
     env: { ...process.env, STUDIO_DATA: data, STUDIO_AUTH_DIR: data, STUDIO_DATABASE: 'sqlite',
+      STUDIO_TEST_RATES: mode==='serve' ? process.env.STUDIO_TEST_RATES || ''
+        : mode==='exercise' ? '10001,20002,333,4444' : '11111,20002,333,4444',
       STUDIO_BETA: '1', STUDIO_LOCAL_CODES: '1', STUDIO_COPYRIGHT_EMAIL: '' }
   });
   const stop = () => worker.postMessage('stop');
@@ -65,7 +67,7 @@ try {
     mkdirSync(restore);
     const fixture = await run('exercise', root);
     await run('verify', restore, fixture);
-    console.log('Passed simulated checkout, publication, account isolation and recovery.');
+    console.log('Passed simulated gateway recovery, checkout, publication, account isolation and statement comparison after restore.');
   }
 } finally {
   if (dirname(root) === parent && /^studio-beta-[a-zA-Z0-9]{6}$/.test(basename(root))) {

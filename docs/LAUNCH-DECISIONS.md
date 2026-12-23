@@ -1,16 +1,16 @@
 # Launch decisions for founder review
 
-Working draft, 19 December 2026. Raghav supplied base prices for both hosted tiers and an assisted Exclusive quote range for private rehearsal. All eleven hosted base calculations matched. These figures remain outside shared documentation. No customer offers, policy dates or live connections were activated. The [decision log](DECISION-LOG.md) records settled product direction. Use this sheet to identify the remaining choices without reopening that direction.
+Updated 21 December 2026. Raghav supplied base prices for both hosted tiers and an assisted Exclusive quote range for private rehearsal. All eleven hosted base calculations matched. The local storefront now displays estimates using the supplied figures. They are visible in the browser bundle. Review them before publication. No customer offers, policy dates or live connections were activated. The [decision log](DECISION-LOG.md) records settled product direction. Use this sheet to identify the remaining choices without reopening that direction.
 
 ## Recommended first release
 
 | Area | Proposed operation | Required before accepting real orders |
 | --- | --- | --- |
 | Packages | Offer cleared hosted designs only. Keep Exclusive work on an assisted quote. | Confirm the sellable designs, inclusions, final payable totals and effective window for each tier. Confirm taxes and invoice contents with the business reviewer. |
-| Hosting | Quote the base package and optional extra months separately. Count paid hosting and editing from first publication. Preserve the edit cutoff after renewal. | Choose included months, monthly rate, maximum extensions, preparation start and days, edit days, reminder lead time and late renewal terms. Decide how to treat preparation expiry. |
+| Hosting | Quote the base package and optional extra months separately. Count paid hosting and editing from first publication. Preserve the edit cutoff after renewal. | Standard includes two months and Premium four. First publication is due within 60 days of confirmed purchase. Editing ends with the original included period. The monthly rate is recorded privately. Confirm extension limits, reminder lead time and late renewal terms. Decide how to treat preparation expiry. |
 | Lifetime | Leave the Premium lifetime price null until the service duration, storage obligations, prior-month credits and exit terms are settled. Never offer it on Standard. | If offered, approve the price and wording. Cover any Exclusive lifetime option in its own agreement. |
 | Cancellation | Keep abandoned or declined checkouts out of fulfillment. Reconcile an uncertain payment before offering another attempt. | Define cancellation after capture, eligibility before and after publication, response times and escalation. |
-| Refunds | Keep duplicate and service cases separate. Require a second administrator for full refunds. Keep refund recording and guest access changes separate. | Approve eligibility, deadlines, partial amounts, original payment route, disputes, credit notes and effects on hosting. Confirm whether and when to revoke access. |
+| Refunds | Explicitly undecided. The two-administrator workflow remains a simulation. | Approve eligibility, deadlines, partial amounts, original payment route, disputes, credit notes and effects on hosting. Confirm whether and when to revoke access. |
 | Data | Keep optimized invitation content for renewal subject to deletion. Keep private uploads out of the template library. Respect the agreed 30-day account recovery period. | Set package-specific original removal, guest reply and photo retention, audit and invoice retention, backup expiry and deletion exceptions. Verify purge and restore together. |
 
 ## Price rehearsal

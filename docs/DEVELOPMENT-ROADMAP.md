@@ -23,9 +23,9 @@ The [audit](MILESTONE-01.md), approved [brand proof](MILESTONE-02.md) and [local
 | 17 | Additional features | [Local analytics, referrals and supporting features](team/2026-12-18-Raghav-17.md) |
 | 18 | Remaining collections | [Provisional inventory, demos and asset evidence](team/2026-12-18-Raghav-18.md) |
 | 19 | Release checks | [Local review and outstanding release blockers](MILESTONE-19.md) |
-| 20 | Staging and testing | [Local checks and recovery passed](MILESTONE-20.md). Partner review, hosted staging and invited simulations pending |
-| 21 | Pricing and real payments | Separate approval, terms, provider testing, refunds and reconciliation |
-| 22 | Production and launch | Owner signoff before real orders, monitored soft launch, public launch approval |
+| 20 | Staging and testing | [Local authenticated Chrome walkthrough and recovery passed](MILESTONE-20.md). Partner review, hosted staging and invited simulations pending |
+| 21 | Pricing and real payments | [Fictional checkout, refund recovery, reports and settlement batches](MILESTONE-21.md) implemented locally. Retail approval, commercial invoices, terms and real reconciliation pending. Defer provider connection until website completion and owner approval |
+| 22 | Production and launch | [Shared account state, local customer and administrator integration and recovery preparation](PRODUCTION-PREPARATION.md) tested. All real connections reserved for launch. [Verified fulfillment and commercial terms](PRODUCTION-PREPARATION.md#order-and-hosting-checks), infrastructure, owner signoff before real orders, monitored soft launch and public launch approval remain open |
 
 ## Milestone review
 

@@ -65,7 +65,7 @@ import { PrimaryButtonComponent } from '../../shared/ui/buttons';
             <p>{{ terms.complaints }}</p>
             <h2>Software notices</h2>
             <p><a href="assets/notices/software.txt">Read third-party licenses and copyright notices</a>.</p>
-            <p>Video export uses Mediabunny under the Mozilla Public License 2.0.
+            <p>The studio includes Mediabunny under the Mozilla Public License 2.0.
               <a href="assets/notices/mediabunny-source.tar.gz" download>Download the matching Mediabunny source code and license</a>.</p>
             <h2>Font licenses</h2>
             <p>Download the copyright notice and SIL Open Font License for each font.</p>
@@ -80,7 +80,7 @@ import { PrimaryButtonComponent } from '../../shared/ui/buttons';
             <h2>Choose a design</h2>
             <p>Filter the <a routerLink="/templates">collection</a> by occasion. Choose Preview to play the animated opening and try the guest page.</p>
             <h2>Personalize the details</h2>
-            <p>Choose Customize. Change the paper, scene and names. Open the photo and music settings for a photo, a melody and RSVP options. Download a PNG for a static card or download an 18-second film with optional music in a supported browser.</p>
+            <p>Choose Customize to enter names, dates and venue details. Add photos, set up RSVP and preview the website before publishing your invitation link.</p>
             <h2>Invite your guests</h2>
             <p>Save the design to your account. Choose Publish guest link in My Studio. Local links work on the host computer. A public server is required for guests on other devices.</p>
             <h2>Manage replies</h2>

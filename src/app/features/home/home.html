@@ -1,3 +1,6 @@
+@if (showIntro()) {
+  <app-studio-intro (finished)="showIntro.set(false)" />
+}
 <section class="hero">
   <div class="wrap">
     <div class="intro">
@@ -35,30 +38,7 @@
   </ol>
 </section>
 
-<section id="pricing">
-  <div class="wrap block">
-    <span class="label">Packages</span>
-    <h2>How much would you like to customize?</h2>
-    <p>Compare the planned packages. You can try designs now. Checkout is not open yet.</p>
-    <div class="columns">
-      <article>
-        <h3>Standard</h3>
-        <p>Keep the layout you see in the demo. Add your details, a personal seal, gallery, map and RSVP.</p>
-        <a routerLink="/preview/marigold-veranda">Try the Standard demo →</a>
-      </article>
-      <article>
-        <h3>Premium</h3>
-        <p>Start with a 3D introduction. Choose available colours and sections and add music you have permission to use.</p>
-        <a routerLink="/preview/moonlit-regatta">Try the Premium demo →</a>
-      </article>
-      <article id="exclusive">
-        <h3>Exclusive</h3>
-        <p>Commission a private invitation with the studio, from your first design brief through revisions and assisted publication.</p>
-        <a routerLink="/contact" [queryParams]="{custom:'yes'}">Discuss a custom design →</a>
-      </article>
-    </div>
-  </div>
-</section>
+<app-packages id="pricing" />
 
 <app-faq-section />
 <div class="wrap questions">

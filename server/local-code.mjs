@@ -11,7 +11,7 @@ if (process.argv.length !== 3 || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$
   } catch {
     console.error('No current local code in this terminal. Request a fresh code and copy the newest command.');
     console.error('For port 4200, use a project terminal with the same STUDIO_AUTH_DIR setting as the API.');
-    console.error('For beta:local, paste the command into the running beta terminal showing your browser address.');
+    console.error('For beta:local, paste the latest command into the same terminal running the beta and press Enter.');
     process.exitCode = 1;
   }
 }

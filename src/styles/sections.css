@@ -12,8 +12,8 @@
     align-items: center;
     gap: 1rem;
     color: var(--color-gold-ink);
-    font: 600 clamp(0.625rem, 0.79vw, 0.75rem)/1.4 var(--font-sans);
-    letter-spacing: 0.22em;
+    font: 600 0.75rem/1.4 var(--font-sans);
+    letter-spacing: 0.15em;
     text-transform: uppercase;
     margin-bottom: 1rem;
   }

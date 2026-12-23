@@ -12,6 +12,7 @@ const labels={
   failed:'Publication paused. Check the draft and confirm a new schedule.',
   published:'Scheduled invitation published',
   order:'Simulated order created',
+  refund:'Refund review updated. Check the order panel.',
   reset:'Account password reset',
   commission:'Your Exclusive project has an update',
   reply:'The studio updated your conversation'

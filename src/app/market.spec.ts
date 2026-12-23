@@ -7,11 +7,10 @@ import { catalogue, Market, matches } from './features/templates/market';
 describe('Marketplace',()=>{
   beforeEach(()=>{TestBed.configureTestingModule({providers:[provideRouter(routes,withComponentInputBinding())]});});
 
-  it('supports misspellings and preserves occasion synonyms',()=>{
+  it('supports misspellings of website names and occasions',()=>{
     const find=(q:string)=>catalogue.filter(d=>matches(d,q)).map(d=>d.id);
     expect(find('weddng standarD')).toEqual(['marigold-veranda']);
     expect(find('moonlyt regtata')).toEqual(['moonlit-regatta']);
-    expect(find('nikah')).toEqual(['eight-stars-at-dusk']);
     expect(find('missingxyz')).toEqual([]);
   });
 
@@ -23,7 +22,13 @@ describe('Marketplace',()=>{
     await harness.navigateByUrl('/templates?package=Standard&feature=Hindi');
     expect(root.textContent).toContain('No matching designs');
     await harness.navigateByUrl('/templates');
-    expect(root.querySelectorAll('.collection article')).toHaveLength(23);
+    expect(root.querySelectorAll('.collection article')).toHaveLength(11);
+  });
+
+  it.each(['video','card'])('ignores old %s format links and offers only websites',async format=>{
+    const h=await RouterTestingHarness.create('/templates?format='+format);
+    expect(h.routeNativeElement!.querySelectorAll('.websites article')).toHaveLength(11);
+    expect(h.routeNativeElement!.querySelector('.formats,video,.card-grid,[download]')).toBeNull();
   });
 
   it('limits comparison and retains a shortlist across demo navigation',async()=>{
@@ -38,6 +43,30 @@ describe('Marketplace',()=>{
     await harness.navigateByUrl('/templates?list=recent');
     expect(harness.routeNativeElement!.querySelectorAll('.collection article')).toHaveLength(1);
     expect(market.comparison()).toHaveLength(3);
+  });
+
+  it('keeps focus in the shortlist then returns to Compare or search when empty',async()=>{
+    const h=await RouterTestingHarness.create('/templates?format=website');
+    const root=h.routeNativeElement!;
+    const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-compare]'));
+    const remove=(index:number)=>{
+      const button=root.querySelectorAll<HTMLButtonElement>('[data-remove]')[index];
+      button.focus();
+      button.click();
+      h.detectChanges();
+    };
+    for (const button of buttons.slice(0,3)) button.click();
+    h.detectChanges();
+    remove(1);
+    expect(document.activeElement).toBe(root.querySelectorAll('[data-remove]')[1]);
+    remove(1);
+    expect(document.activeElement).toBe(root.querySelector('[data-remove]'));
+    remove(0);
+    expect(document.activeElement).toBe(buttons[0]);
+    buttons[0].click();
+    await h.navigateByUrl('/templates?category=none');
+    remove(0);
+    expect(document.activeElement).toBe(root.querySelector('input[type=search]'));
   });
 
   it('toggles guest favorites independently of search',async()=>{

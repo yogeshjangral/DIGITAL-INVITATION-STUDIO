@@ -3,7 +3,7 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { vi } from 'vitest';
 import { routes } from './app.routes';
-import { library, restoreCard, sample } from './core/invitations';
+import { library, restoreCard, sample, websites } from './core/invitations';
 import { collections, masters, resolveMaster } from './core/template-engine';
 import { renderCard } from './shared/experience/files';
 
@@ -33,7 +33,7 @@ it('rejects unknown versions before attempting an export', async ()=>{
 describe('invitation isolation',()=>{
   beforeEach(()=>{
     TestBed.configureTestingModule({providers:[provideRouter(routes,withComponentInputBinding())]});
-    vi.stubGlobal('matchMedia',()=>({matches:true,addEventListener:vi.fn(),removeEventListener:vi.fn()}));
+    vi.stubGlobal('matchMedia',(query:string)=>({matches:query.includes('prefers-reduced-motion'),addEventListener:vi.fn(),removeEventListener:vi.fn()}));
   });
   afterEach(()=>{ vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
@@ -73,10 +73,12 @@ describe('invitation isolation',()=>{
   it('keeps the hosted products separate from legacy card and video formats',async()=>{
     const harness=await RouterTestingHarness.create('/templates?format=website');
     const root=harness.routeNativeElement!;
-    expect(root.querySelectorAll('.websites a')).toHaveLength(11);
+    expect(root.querySelectorAll('.websites a[href^="/preview/"]')).toHaveLength(11);
+    expect(root.querySelectorAll('.websites a[href^="/checkout/"]')).toHaveLength(11);
     expect(root.querySelector('.films,.card-grid')).toBeNull();
     await harness.navigateByUrl('/templates?format=website&category=birthday');
-    expect(root.querySelectorAll('.websites a')).toHaveLength(2);
+    expect(root.querySelectorAll('.websites a[href^="/preview/"]')).toHaveLength(2);
+    expect(root.querySelectorAll('.websites a[href^="/checkout/"]')).toHaveLength(2);
     expect(root.querySelector('.websites a')?.getAttribute('href')).toBe('/preview/moonlit-regatta');
     await expect(renderCard(sample('marigold-veranda'))).rejects.toThrow('hosted');
   });
@@ -106,28 +108,63 @@ describe('invitation isolation',()=>{
       throw Error('Unexpected request');
     });
     const harness=await RouterTestingHarness.create();
-    for (const [url,label] of [['/preview/royal-wedding?version=1','Demo only'],['/editor/royal-wedding','Private preview'],['/i/wedding','Send RSVP']]) {
+    for (const [url,label] of [['/preview/marigold-veranda?version=1','Demo only'],['/editor/marigold-veranda','Private preview'],['/i/wedding','Send RSVP']]) {
       await harness.navigateByUrl(url);
       await vi.waitFor(()=>{
         harness.detectChanges();
         expect(harness.routeNativeElement!.querySelector('app-event-details')?.textContent).toContain(label);
       });
       const root=harness.routeNativeElement!;
-      expect(root.querySelector('app-card-face h2')?.textContent).toBe(sample().names);
+      expect(root.querySelector('app-hosted h1,app-card-face h2')?.textContent).toContain(url.startsWith('/i/')?sample().names:sample('marigold-veranda').names);
       expect(root.querySelector('app-opening')).toBeNull();
       const form=root.querySelector('app-event-details form')!;
       const input=form.querySelector('input')!;
       expect(input.value).toBe('');
       input.value='Sample guest';
+      input.focus();
       input.dispatchEvent(new Event('input'));
       form.dispatchEvent(new Event('submit',{cancelable:true}));
       await vi.waitFor(()=>{
         harness.detectChanges();
         expect(root.querySelector('app-event-details [role=status]')?.textContent)
           .toContain(url.startsWith('/i/')?'sent to the host':'No reply was sent');
+        expect(document.activeElement).toBe(root.querySelector('app-event-details [role=status]'));
       });
       expect(api.mock.calls.filter(([,options])=>options?.method==='POST')).toHaveLength(url.startsWith('/i/')?1:0);
     }
+  });
+
+  it('keeps event details visible when switching websites with reduced motion',async()=>{
+    const h=await RouterTestingHarness.create('/editor/marigold-veranda');
+    const root=h.routeNativeElement!;
+    const change=async (name:string,value:string)=>{
+      const select=root.querySelector<HTMLSelectElement>('select[name='+name+']')!;
+      select.value=value;
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+      h.detectChanges();
+      await h.fixture.whenStable();
+      expect(root.querySelector('app-opening')).toBeNull();
+      expect(root.querySelector('app-event-details')).toBeTruthy();
+    };
+    for (const design of websites) {
+      await change('design',design.id);
+      expect(root.querySelector('app-hosted')?.textContent).toContain(sample(design.id).names);
+    }
+  });
+
+  it.each(library)('shows the personalized guest details and configured RSVP for $id',async({id})=>{
+    const card={...sample(id),names:'Guest test '+id};
+    vi.spyOn(globalThis,'fetch').mockImplementation(async url=>
+      Response.json(url==='/api/guest/'+id?card:null));
+    const h=await RouterTestingHarness.create('/i/'+id);
+    const root=h.routeNativeElement!;
+    await vi.waitFor(()=>{
+      h.detectChanges();
+      expect(root.querySelector('app-hosted h1,app-card-face h2')?.textContent).toBe(card.names);
+    });
+    expect(root.querySelector('app-opening,.seal')).toBeNull();
+    expect(!!root.querySelector('app-event-details form')).toBe(card.rsvp);
+    expect(root.textContent).not.toContain('Private preview');
   });
 
   it('discards stale guest loads and resets RSVP data on link changes',async()=>{
@@ -159,8 +196,8 @@ describe('invitation isolation',()=>{
   });
 
   it('never substitutes the default design on an unavailable version',async()=>{
-    const harness=await RouterTestingHarness.create('/preview/birthday?version=999');
-    for (const path of ['/preview/birthday?version=999','/editor/birthday?version=999']) {
+    const harness=await RouterTestingHarness.create('/preview/marigold-veranda?version=999');
+    for (const path of ['/preview/marigold-veranda?version=999','/editor/marigold-veranda?version=999']) {
       await harness.navigateByUrl(path);
       const page=harness.routeNativeElement!;
       expect(page.textContent).toContain('unavailable');

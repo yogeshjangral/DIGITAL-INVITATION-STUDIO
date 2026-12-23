@@ -1,7 +1,8 @@
 const fs = require('node:fs');
 const {walk, digest} = require('./check-assets.cjs');
 const {files} = require('../asset-register.json');
-const dir = 'dist/studio/browser/';
+const outputRoot = process.argv[2]==='--journey' ? 'out-tsc/journey/' : 'dist/studio/';
+const dir = outputRoot+'browser/';
 const expected = new Map();
 const fonts = new Set();
 for(const [file,record] of Object.entries(files)) {
@@ -13,7 +14,7 @@ for(const entry of require('../angular.json').projects.studio.architect.build.op
 }
 const notices = 'out-tsc/notices/';
 expected.set('assets/notices/mediabunny-source.tar.gz',digest(notices+'mediabunny-source.tar.gz'));
-const licenses=fs.readFileSync('dist/studio/3rdpartylicenses.txt','utf8');
+const licenses=fs.readFileSync(outputRoot+'3rdpartylicenses.txt','utf8');
 const software='assets/notices/software.txt';
 expected.set(software,digest(notices+'software.txt'));
 
