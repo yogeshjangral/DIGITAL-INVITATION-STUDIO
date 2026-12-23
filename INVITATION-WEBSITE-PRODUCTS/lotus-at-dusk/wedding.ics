@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lotus at Dusk//Wedding Preview//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lotus-at-dusk-20270214@preview.invalid
+DTSTAMP:20261223T000000Z
+DTSTART:20270214T110000Z
+DTEND:20270214T163000Z
+SUMMARY:Noor & Zain - Wedding (sample)
+LOCATION:Rameshwar Ghat\, Lake Pichola\, Udaipur\, Rajasthan
+DESCRIPTION:Meet for the boat at 4:30 pm IST. Nikah at 5 pm IST.
+END:VEVENT
+END:VCALENDAR

@@ -1,6 +1,6 @@
 // A new process per scan keeps the register, lockfile and evidence fresh.
 // Only this public projection crosses the admin API or the editor process boundary.
-const {inventory}=require('./check-assets.cjs');
+const {inventory,draftInventory}=require('./check-assets.cjs');
 const {check}=require('./check-licenses.cjs');
 const {template,assess,prerequisites,readEvidence}=require('./check-commercial.cjs');
 const register=require('../asset-register.json');
@@ -57,9 +57,20 @@ function report() {
     issues.push('Dependency checks failed. Run npm run check:licenses and resolve the reported packages.');
     dependencies=null;
   }
+  // A standalone register never grants approval or contributes files to a release.
+  // Explicit restrictions and expired evidence still apply to development.
+  const drafts=draftInventory();
+  for (const draft of drafts) {
+    for (const item of draft.assets) {
+      for (const key of ['assets/'+draft.dir,'image-search/'+item.file]) {
+        const state=assess({permissions:{}},supplied?.reviews?.[key],process.env.STUDIO_EVIDENCE_DIR,today);
+        if (state.status==='blocked') Object.assign(item,state,{problem:true});
+      }
+    }
+  }
   const reviews=Object.entries(checks).map(([key,state])=>({key,...state}));
   const ready=!issues.length && [...reviews,...assets].every(item=>item.status==='approved');
-  return {checkedAt,ready,dependencies,issues,assets,reviews,alerts,evidenceUnreadable};
+  return {checkedAt,ready,dependencies,issues,assets,drafts,reviews,alerts,evidenceUnreadable};
 }
 
 if(require.main===module) process.stdout.write(JSON.stringify(report()));

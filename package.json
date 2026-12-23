@@ -10,7 +10,7 @@
     "prebuild:journey": "node tools/products.mjs auto",
     "prebuild:review": "node tools/products.mjs auto",
     "ng": "ng",
-    "start": "node server/dev.mjs",
+    "start": "node --experimental-strip-types server/dev.mjs",
     "check:readiness": "node tools/check-readiness.mjs",
     "check:policy": "node tools/check-policy.mjs",
     "test:local": "node tools/test-local.mjs",

@@ -1,4 +1,5 @@
 const fs=require('node:fs');
+const {draftRoots}=require('./check-assets.cjs');
 const path=require('node:path');
 const {execFile}=require('node:child_process');
 const {promisify}=require('node:util');
@@ -14,8 +15,9 @@ function notifications(report,previous,changed=[]) {
   const messages=[];
   const add=(file,text,level='warning')=>messages.push({file,text,level});
   const touched=new Set(changed);
-  const old=new Map(previous?.assets.map(row=>[row.file,row]));
-  for(const row of report.assets) {
+  const allAssets=data=>[...data.assets,...(data.drafts || []).flatMap(draft=>draft.assets)];
+  const old=new Map(previous && allAssets(previous).map(row=>[row.file,row]));
+  for(const row of allAssets(report)) {
     const before=old.get(row.file);
     const important=row.problem || row.status==='blocked' || touched.has(row.file) || (previous && before?.status!==row.status);
     if(!important || (!touched.has(row.file) && before && before.reason===row.reason && before.status===row.status)) continue;
@@ -95,7 +97,7 @@ function watch(send=print) {
     }
     catch { warn(); }
   }
-  const dirs=['src','tools','server','rights','public'];
+  const dirs=['src','tools','server','rights','public',...draftRoots];
   const nested=new Map();
   function attach(dir) {
     nested.get(dir)?.close();
@@ -122,7 +124,10 @@ if(require.main===module) {
     scan().then(result=>{
       print(notifications(result));
       for(const row of result.assets) console.log(row.status.toUpperCase(),row.file,row.reason);
-      if(!result.ready) process.exitCode=1;
+      for (const draft of result.drafts) {
+        for (const row of draft.assets) console.log(row.status.toUpperCase(),row.file,row.reason);
+      }
+      if(!result.ready || result.drafts.some(draft=>draft.assets.some(row=>row.problem))) process.exitCode=1;
     }).catch(()=>{console.error('Rights scan failed. Do not release.');process.exitCode=1;});
   } else {
     const close=watch();

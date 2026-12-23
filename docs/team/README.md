@@ -1,102 +1,18 @@
 # Founder handoff
 
-[Storefront pricing and comparison](2026-12-21-Raghav-22-pricing.md) covers the local package cards and handoff to checkout.
+[Draft recovery](2026-12-18-yogesh-save-recovery.md). Check 14 recovered both drafts. A lost response after a successful save incorrectly reports that changes were not saved.
 
-[Homepage opening animation](2026-12-21-Raghav-22-home-intro.md) covers the typewriter, upward reveal and skip behavior.
+[Interrupted loading](2026-12-18-yogesh-loading.md). Check 13 passed slow catalogue loading and guest retry. A dropped preview script silently leaves the buyer on the catalogue. A second click opens the preview.
 
-[December 21 recovery and hosting terms](2026-12-21-Raghav-22-recovery.md) records the restored working files, private price checks and remaining launch blockers.
+[Comparison results](2026-12-18-yogesh-comparison.md). Chrome passed check 07 at desktop and phone widths. [Two-buyer checkout](2026-12-18-yogesh-checkout.md). Check 08 passed in Chrome. [Guest checks](2026-12-18-yogesh-guest-check.md). Check 09 passed in Chrome. [Order notifications](2026-12-18-yogesh-notifications.md). Check 10 passed in Chrome. [Multi-account referrals](2026-12-18-yogesh-referrals.md). Check 11 passed for Standard and Premium in Chrome. [Browser checks](2026-12-18-yogesh-browser-widths.md). Check 12 passed in Chrome and Edge at four widths. Other browser engines, real devices and partner acceptance remain open. Registration and login testing remain skipped.
 
-[Price rehearsal and keyboard checks](2026-12-19-Raghav-22-policy-keyboard.md) covers the decision sheet, sample calculations, release fingerprint and Chrome checks.
+[Yogesh's latest browser checks](./2026-12-18-yogesh-package-walkthrough.md) covered the package filters. The [comparison follow-up](2026-12-18-yogesh-comparison.md) covers check 07.
 
-[Rights evidence and interactive testing](2026-12-19-Raghav-22-rights-manual.md) records the file and name checks, browser observations and outstanding independent reviews.
+[The login service handoff](./2026-12-18-yogesh-login-service.md) covers the earlier interruption. [Occasion checks](./2026-12-18-yogesh-website-filters.md) confirmed all three counts.
 
-[Offline fulfillment and dashboard safeguards](2026-12-19-Raghav-22-fulfillment.md) covers the pricing worksheet, separated worker, reconciliation checks and combined verification.
+[Yogesh's earlier retest](./2026-12-18-yogesh-catalogue-retest.md) passed 06b and the Wedding filter. See the [original report](./2026-12-18-yogesh-catalogue-06.md) for the first run.
 
-[Hosting access and publication](2026-12-19-Raghav-22-hosting-access.md) records the order requirement, renewal and revocation checks, recovery and remaining launch work.
-
-[Integrated site and administrator rehearsal](2026-12-19-Raghav-22-site-integration.md) covers the separated database roles, three browser profiles and launch decisions still outstanding.
-
-[Offline account integration](2026-12-19-Raghav-21-offline-accounts.md) covers shared challenges, the secure customer journey, the combined test results and the launch boundary.
-
-[Browser account recovery](2026-12-19-Raghav-21-browser-recovery.md) records the combined offline verification, session revocation in Chrome and restoring restricted invitations.
-
-[Guest link revocation](2026-12-19-Raghav-21-guest-revocation.md) covers replacing and removing individual guest links after account recovery.
-
-[Customer isolation](2026-12-19-Raghav-21-customer-isolation.md) covers shared verification codes, private drafts and recovery across two accounts.
-
-[Production preparation batch](2026-12-19-Raghav-21-production-preparation.md) records the isolated account service, database controls, hosting reminders and current release blockers.
-
-[Combined local batch](2026-12-19-Raghav-21-local-batch.md) records the one-command verification run and remaining release decisions.
-
-[Post-backup conflicts](2026-12-19-Raghav-21-recovery-conflicts.md) covers conflicting, partial and repeated recovery batches before scheduler restart.
-
-[Offline startup and commit response loss](2026-12-19-Raghav-21-startup-commit.md) covers bounded startup retries and a real socket disconnect after publication.
-
-[Temporary PostgreSQL outage](2026-12-19-Raghav-21-database-outage.md) records automatic scheduler reconnection and overdue publication.
-
-[Lost scheduler confirmation](2026-12-19-Raghav-21-lost-confirmation.md) covers a committed publication whose scheduler receives an error.
-
-[Interrupted and concurrent recovery](2026-12-19-Raghav-21-concurrent-recovery.md) covers rollback before commit and competing scheduler processes after restoration.
-
-[Restored scheduler](2026-12-19-Raghav-21-restored-clock.md) records the fresh-cluster restart test and remaining recovery work.
-
-[Scheduled expiry and private renewal](2026-12-19-Raghav-21-scheduled-expiry.md) covers late activation, early extensions and personal guest links.
-
-[Hosting expiry](2026-12-19-Raghav-21-hosting-clock.md) covers the optional local clock, renewal and guest access checks.
-
-[Verification delivery](2026-12-19-Raghav-21-verification-delivery.md) records local resend fixes and simulated mailbox coverage.
-
-[Fresh cluster recovery](2026-12-19-Raghav-21-fresh-cluster.md) covers scheduled drafts deleted after backup and a separately provisioned application role.
-
-[PostgreSQL recovery](2026-12-19-Raghav-21-postgres-recovery.md) covers session exclusion and restored application permissions.
-
-[Touch checks and rights preparation](2026-12-19-Raghav-21-touch-rights.md) records mobile emulation, the evidence worksheet and release blockers.
-
-[Checkout retry after refresh](2026-12-19-Raghav-21-checkout-retry.md) covers a duplicate simulated order reproduced and fixed in Chrome.
-
-[Interrupted private saves](2026-12-19-Raghav-21-save-recovery.md) covers retrying an edit after the server saved it but the browser lost confirmation.
-
-[Automated testing and admin login](2026-12-19-Raghav-21-regression.md) covers independent refund approval and follow-up checks after Raghav completed [09–30](2026-12-19-Raghav-21-manual-30.md) and [31–49](2026-12-19-Raghav-21-manual-49.md).
-
-[Beta login help](2026-12-19-Raghav-21-login-terminal.md) explains where to paste the verification command.
-
-[Chrome accessibility checks](2026-12-19-Raghav-21-accessible-names.md) cover control names, duplicate IDs and selected states.
-
-[Brand review](2026-12-19-Raghav-21-brand-review.md) covers staged changes to the browser title.
-
-[Asset audit](2026-12-19-Raghav-21-rights.md) covers the 41-file schedule, source checks and missing private evidence.
-
-[Authenticated Chrome walkthrough](2026-12-19-Raghav-21-browser-journey.md) covers both customer packages, guest privacy and independent admin refund decisions.
-
-[Template and guest audit](2026-12-19-Raghav-21-template-audit.md) covers all 23 designs, reduced motion, exports and local beta seeking.
-
-[Keyboard navigation](2026-12-19-Raghav-21-keyboard.md) covers comparison removal, reply confirmation and admin tabs.
-
-[Website audit and catalogue fix](2026-12-19-Raghav-21-website-audit.md) covers the browser checks and remaining manual review.
-
-[Admin settlement dashboard](2026-12-19-Raghav-21-settlement-dashboard.md) adds the read-only exercise to Studio operations.
-
-[Milestone 21 fictional settlements](2026-12-19-Raghav-21-settlements.md) records the terminal demo and the owner's decision to defer Razorpay.
-
-[Milestone 21 refund recovery](2026-12-19-Raghav-21-refund-recovery.md) covers delayed refunds, duplicate delivery and credit notes after restore.
-
-[Milestone 21 gateway rehearsal](2026-12-18-Raghav-21-gateway.md) covers fictional events, lost responses and statement comparison after recovery.
-
-[Milestone 21 local reconciliation](2026-12-18-Raghav-21-reconciliation.md) covers the fictional statement comparison and remaining milestones.
-
-[Milestone 21 simulation documents](2026-12-18-Raghav-21-documents.md) covers printable invoices and credit notes.
-
-[Milestone 21 financials](2026-12-18-Raghav-21-financials.md) covers monthly sales, estimated profit and CSV.
-
-[Milestone 21 refund review](2026-12-18-Raghav-21-refunds.md) covers the catalogue simulation and independent approvals.
-
-[Milestone 21 transactions](2026-12-18-Raghav-21-transactions.md) covers admin filters and downloadable customer simulation records.
-
-[Milestone 21 admin controls](2026-12-18-Raghav-21-admin.md) adds independent review of simulated prices and costs.
-
-[Milestone 21 pricing](2026-12-18-Raghav-21-pricing.md) adds optional test amounts. The ordinary beta keeps prices pending.
-
-[Original testing handoff to Yogesh](2026-12-18-Raghav-beta-handoff.md) records checks 01–05.
+[Yogesh's testing handoff](2026-12-18-Raghav-beta-handoff.md) resumes at catalogue search and filters.
 
 [Milestone 20](2026-12-18-Raghav-20.md) records the internal beta rehearsal and pending partner checks.
 

@@ -17,6 +17,7 @@ test('staged website renderers and registered sources trigger the relevant revie
     assert.ok(keys.has('contributors-and-software'));
   }
   assert.ok(sourceReviews(['src/app/core/template-engine.ts']).has('motion-and-layout-review'));
+  assert.ok(sourceReviews(['src/app/core/product-release.mjs']).has('motion-and-layout-review'));
   const music=sourceReviews(['src/app/shared/experience/soundtrack.ts']);
   for(const group of ['music','films','dance','cake']) assert.ok(music.has('assets/'+group));
   assert.ok(sourceReviews(['src/app/shared/ui/brand-logo.ts']).has('assets/icons'));
@@ -207,6 +208,68 @@ test('live detection, removal and staged checks use new bytes and fresh reviews'
   check();
   const status=()=>JSON.parse(cli('tools/rights-report.cjs'));
   assert.equal(status().ready,true);
+  await t.test('standalone media require matching staged records and never receive release approval',()=>{
+    const dir='PRODUCT-DRAFTS/garden';
+    const asset=dir+'/public/rose.png';
+    const manifest=dir+'/asset-register.json';
+    fs.mkdirSync(path.join(cwd,dir,'public'),{recursive:true});
+    write(asset,'test rose');
+    git('add',asset);
+    rejected('Missing source');
+    const draft={origin:'Fixture drawing',holder:'Pending',terms:'Private preview only',
+      sources:['ORIGINS.md'],files:{'public/rose.png':{sha256:digest(path.join(cwd,asset))}}};
+    function stageRegister() {
+      write(manifest,JSON.stringify(draft));
+      git('add',manifest);
+    }
+    stageRegister();
+    rejected('registered source is missing');
+    write(dir+'/ORIGINS.md','Fixture source');
+    rejected('stage the matching standalone review inputs');
+    git('add',dir);
+    const allowed=spawnSync(process.execPath,['tools/rights-staged.cjs'],opts);
+    assert.equal(allowed.status,0,allowed.stderr);
+    assert.ok(allowed.stderr.includes(asset));
+    assert.match(allowed.stderr,/Development commit allowed/);
+    const report=status();
+    assert.equal(report.drafts[0].assets[0].status,'unverified');
+    assert.ok(!report.assets.some(row=>row.file===asset));
+    assert.equal(report.ready,true,'A private draft cannot change the studio release');
+
+    write(manifest,'{}');
+    rejected('staged and checked versions differ');
+    stageRegister();
+    write(asset,'different');
+    git('add',asset);
+    rejected('File changed');
+    write(asset,'test rose');
+    git('add',asset);
+    draft.blocked=true;
+    stageRegister();
+    rejected('Use restricted');
+    delete draft.blocked;
+    stageRegister();
+    const key='image-search/'+asset;
+    review.reviews[key]={blocked:true};
+    save();
+    rejected('Permission denied');
+    review.reviews[key]={validThrough:'2020-01-01'};
+    save();
+    rejected('expired');
+    delete review.reviews[key];
+    save();
+    draft.sources=['../not-local.md'];
+    stageRegister();
+    rejected('Invalid local path');
+    draft.sources=['ORIGINS.md'];
+    stageRegister();
+    write(dir+'/public/extra.svg','test extra');
+    git('add',dir);
+    rejected('Missing source');
+    fs.unlinkSync(path.join(cwd,dir,'public','extra.svg'));
+    git('add',dir);
+    check();
+  });
   write(font+'/LICENSE','Changed fixture notice');
   assert.equal(status().ready,false,'Changed distributed license must invalidate the approved fingerprint');
   assert.throws(()=>cli('tools/check-commercial.cjs'),/stale release fingerprint/);

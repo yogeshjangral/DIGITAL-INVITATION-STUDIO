@@ -223,7 +223,8 @@ In Chrome, press **F12**, open **Network**, select **Fetch/XHR** and repeat the 
 
 | Symptom | First check |
 | --- | --- |
-| Pages open but saving fails | Confirm both services started via `npm.cmd start`. Running Angular alone leaves the API unavailable. |
+| Pages open but saving fails | Confirm both services started via `npm.cmd start`. If Angular is already running on 4200 and the API on 4317 is offline, run `npm.cmd start -- --api-only` and refresh. |
+| No current local code | Request a new code after a restart, resend or failed sign-in. Use the latest **Copy command**. For 4200, match the API's `STUDIO_AUTH_DIR` in a second terminal. For a temporary beta, paste into its running terminal. See [local accounts](../README.md#local-accounts). |
 | Save returns 401 | Check the signed-in session and whether you switched between localhost and 127.0.0.1. |
 | Preview shows a new venue but the guest page still shows the old one | Check the save response, then compare the saved event ID with the guest URL. Inspect the guest GET response before changing rendering code. |
 | Guest page returns 404 | Check the event ID, publication state and any administrative block. A private invitation is intentionally unavailable. |

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { hostingWindow } from './hosting.mjs';
 import { summarize } from './financials.mjs';
 import { localHealth } from '../tools/check-health.mjs';
@@ -76,6 +77,27 @@ test('host drafts, guest replies, messages and newsletter', async t => {
   const timed = await issue('timed@example.test','login',Date.now());
   const valid = {...timed,code:localMessage(timed.challenge).code};
   assert.throws(()=>consume('timed@example.test','login',valid,Date.now()+610000));
+  await t.test('local code command requires the issuing directory and a current challenge', async () => {
+    const cli = (args, root = privateDir) => spawnSync(process.execPath, ['server/local-code.mjs', ...args], {
+      env: { ...process.env, STUDIO_AUTH_DIR: root }, encoding: 'utf8', windowsHide: true
+    });
+    const email = 'cli@example.test';
+    const {challenge} = await issue(email, 'login', Date.now());
+    const missing = cli([]);
+    assert.equal(missing.status, 1);
+    assert.ok(missing.stderr.includes('Copy command'));
+    const wrong = cli([challenge], join(privateDir, 'other'));
+    assert.equal(wrong.status, 1);
+    assert.ok(!wrong.stdout && wrong.stderr.includes('4200') && wrong.stderr.includes('beta:local'));
+    const current = cli([challenge]);
+    assert.equal(current.status, 0);
+    const {code} = localMessage(challenge);
+    assert.ok(current.stdout.trim().endsWith('login code: ' + code));
+    consume(email, 'login', {challenge,code}, Date.now());
+    const used = cli([challenge]);
+    assert.equal(used.status, 1);
+    assert.ok(!used.stdout && used.stderr.includes('fresh code'));
+  });
   process.env.STUDIO_DATA = ':memory:';
   if (process.env.STUDIO_TEST_CLUSTER !== 'temporary') process.env.STUDIO_DATABASE='sqlite';
   const { api, startPublicationClock, siteRoutes } = await import('./api.mjs');

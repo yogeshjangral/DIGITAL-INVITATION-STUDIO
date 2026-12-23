@@ -39,6 +39,18 @@ function template() {
   add('monitored-mailbox');
   const designs=fs.readFileSync('src/app/core/invitations.ts','utf8');
   add(brandReviewKey());
+  // The website names moved out of invitations.ts. Read only the JSON emitted
+  // by tools/products.mjs, without loading or executing any artwork.
+  if (designs.includes('product-release.mjs')) {
+    const release=fs.readFileSync('src/app/core/product-release.mjs','utf8');
+    const data=release.match(/^export const products = (\[[\s\S]*?\]);\r?$/m);
+    const products=data && JSON.parse(data[1]);
+    if (!products?.length) throw Error('Missing website metadata in product-release.mjs.');
+    for (const {name} of products) {
+      if (typeof name!=='string' || !name.trim()) throw Error('Missing website title in product-release.mjs.');
+      add('ip-india/'+name);
+    }
+  }
   for(const [,title] of designs.matchAll(/name: '([^']+)', category:/g)) add('ip-india/'+title);
   for(const file of Object.keys(register.files)) if (/\.(?:webp|svgz?|png|gif|bmp|tiff?|ico|jpe?g|avif|heic)$/i.test(file)) add('image-search/'+file);
   add('image-search/inline-icons-and-ornaments');

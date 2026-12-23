@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T18:32:04.395Z",
+  "title": "Design System: Lotus at Dusk",
+  "extensions": {
+    "colorMeta": {
+      "wine": {
+        "role": "primary",
+        "displayName": "Garnet wine",
+        "canonical": "#69192b",
+        "tonalRamp": [
+          "oklch(15% 0.0360 12.2)",
+          "oklch(26% 0.0624 12.2)",
+          "oklch(38% 0.0912 12.2)",
+          "oklch(49% 0.1126 12.2)",
+          "oklch(61% 0.0936 12.2)",
+          "oklch(72% 0.0672 12.2)",
+          "oklch(84% 0.0384 12.2)",
+          "oklch(95% 0.0120 12.2)"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Antique gold",
+        "canonical": "#986322",
+        "tonalRamp": [
+          "oklch(15% 0.0360 67.3)",
+          "oklch(26% 0.0624 67.3)",
+          "oklch(38% 0.0912 67.3)",
+          "oklch(49% 0.1040 67.3)",
+          "oklch(61% 0.0936 67.3)",
+          "oklch(72% 0.0672 67.3)",
+          "oklch(84% 0.0384 67.3)",
+          "oklch(95% 0.0120 67.3)"
+        ]
+      },
+      "rule": {
+        "role": "secondary",
+        "displayName": "Light gold",
+        "canonical": "#ca9e5e",
+        "tonalRamp": [
+          "oklch(15% 0.0360 75.6)",
+          "oklch(26% 0.0624 75.6)",
+          "oklch(38% 0.0912 75.6)",
+          "oklch(49% 0.0971 75.6)",
+          "oklch(61% 0.0936 75.6)",
+          "oklch(72% 0.0672 75.6)",
+          "oklch(84% 0.0384 75.6)",
+          "oklch(95% 0.0120 75.6)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "canonical": "#fff6e3",
+        "tonalRamp": [
+          "oklch(15% 0.0268 85.7)",
+          "oklch(26% 0.0268 85.7)",
+          "oklch(38% 0.0268 85.7)",
+          "oklch(49% 0.0268 85.7)",
+          "oklch(61% 0.0268 85.7)",
+          "oklch(72% 0.0268 85.7)",
+          "oklch(84% 0.0268 85.7)",
+          "oklch(95% 0.0120 85.7)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Brown ink",
+        "canonical": "#452821",
+        "tonalRamp": [
+          "oklch(15% 0.0360 34.3)",
+          "oklch(26% 0.0457 34.3)",
+          "oklch(38% 0.0457 34.3)",
+          "oklch(49% 0.0457 34.3)",
+          "oklch(61% 0.0457 34.3)",
+          "oklch(72% 0.0457 34.3)",
+          "oklch(84% 0.0384 34.3)",
+          "oklch(95% 0.0120 34.3)"
+        ]
+      },
+      "peach": {
+        "role": "neutral",
+        "displayName": "Peach",
+        "canonical": "#ffdcbc",
+        "tonalRamp": [
+          "oklch(15% 0.0360 64.5)",
+          "oklch(26% 0.0574 64.5)",
+          "oklch(38% 0.0574 64.5)",
+          "oklch(49% 0.0574 64.5)",
+          "oklch(61% 0.0574 64.5)",
+          "oklch(72% 0.0574 64.5)",
+          "oklch(84% 0.0384 64.5)",
+          "oklch(95% 0.0120 64.5)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Jade",
+        "canonical": "#07554e",
+        "tonalRamp": [
+          "oklch(15% 0.0360 185.1)",
+          "oklch(26% 0.0624 185.1)",
+          "oklch(38% 0.0690 185.1)",
+          "oklch(49% 0.0690 185.1)",
+          "oklch(61% 0.0690 185.1)",
+          "oklch(72% 0.0672 185.1)",
+          "oklch(84% 0.0384 185.1)",
+          "oklch(95% 0.0120 185.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Letter",
+        "purpose": "Invitation text, labels and replies."
+      },
+      "date": {
+        "displayName": "Date",
+        "purpose": "Wedding date on the cover."
+      },
+      "count": {
+        "displayName": "Countdown",
+        "purpose": "Four columns of tabular figures."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Open invitation and Confirm reply."
+      }
+    },
+    "shadows": [
+      {
+        "name": "letter",
+        "value": "0 15px 48px #49280f4d",
+        "purpose": "The entire letter casts one shadow. Each section lies flat on the paper."
+      },
+      {
+        "name": "envelope",
+        "value": "drop-shadow(0 14px 14px #4c260e52) drop-shadow(0 3px 2px #452b1833)",
+        "purpose": "Follow the silhouette of the closed envelope."
+      },
+      {
+        "name": "seal",
+        "value": "inset 0 0 0 4px var(--wine), inset 0 0 0 5px #d9a258, 0 5px 12px #31100b40",
+        "purpose": "Draw a fine inset on the seal action."
+      },
+      {
+        "name": "music",
+        "value": "inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--rule), 0 3px 10px #39200e44",
+        "purpose": "Edge the idle music button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rise",
+        "value": "cubic-bezier(.19, 1, .22, 1)",
+        "purpose": "Ease the insert and letter into place."
+      },
+      {
+        "name": "flap",
+        "value": ".8s cubic-bezier(.4, 0, .22, 1)",
+        "purpose": "Pivot both faces around the fold."
+      },
+      {
+        "name": "insert",
+        "value": ".68s .58s var(--rise)",
+        "purpose": "Lift the insert by 64% of its height."
+      },
+      {
+        "name": "letter",
+        "value": ".85s var(--rise)",
+        "purpose": "Bring the opened sheet up from 10vh."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "portrait",
+        "value": "(max-aspect-ratio: 1/1)"
+      },
+      {
+        "name": "tall",
+        "value": "(max-aspect-ratio: 5/8)"
+      },
+      {
+        "name": "wide",
+        "value": "(min-aspect-ratio: 21/10)"
+      },
+      {
+        "name": "compact-letter",
+        "value": "(max-width: 52rem)"
+      },
+      {
+        "name": "narrow-letter",
+        "value": "(max-width: 23rem)"
+      },
+      {
+        "name": "short-landscape",
+        "value": "(max-height: 32rem) and (orientation: landscape)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Open invitation",
+      "kind": "button",
+      "refersTo": "seal-action",
+      "description": "Label below the envelope, sharing its button.",
+      "html": "<button class=\"ds-action\" type=\"button\"><svg aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path fill=\"currentColor\" d=\"M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0\"/></svg>Open invitation<svg aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path fill=\"currentColor\" d=\"M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0\"/></svg></button>",
+      "css": ".ds-action{display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;gap:1em;min-height:3.36rem;padding:.78em 1.55em;border:0;border-radius:50px;font:400 clamp(1.02rem,2.18svh,1.32rem)/1.4 var(--serif, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif);letter-spacing:.035em;color:#ffefcc;background:var(--wine,#69192b);box-shadow:inset 0 0 0 4px var(--wine,#69192b),inset 0 0 0 5px #d9a258,0 5px 12px #31100b40;cursor:pointer;transition:transform .35s var(--rise,cubic-bezier(.19,1,.22,1)),background-color .3s}.ds-action svg{width:.86em;height:.86em;color:#efc27e}@media(hover:hover){.ds-action:hover{background-color:#851f32}}.ds-action:focus-visible{outline:3px solid white;outline-offset:4px}.ds-action:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){.ds-action{transition:none}}"
+    },
+    {
+      "name": "Confirm reply",
+      "kind": "button",
+      "refersTo": "seal-action",
+      "description": "Centred reply action on the letter.",
+      "html": "<button class=\"ds-action\" type=\"button\">Confirm reply</button>",
+      "css": ".ds-action{display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;gap:1em;min-height:3.36rem;min-width:11em;padding:.78em 1.55em;border:0;border-radius:50px;font:400 clamp(1.02rem,2.18svh,1.32rem)/1.4 var(--serif, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif);letter-spacing:.035em;color:#ffefcc;background:var(--wine,#69192b);box-shadow:inset 0 0 0 4px var(--wine,#69192b),inset 0 0 0 5px #d9a258,0 5px 12px #31100b40;cursor:pointer;transition:transform .35s var(--rise,cubic-bezier(.19,1,.22,1)),background-color .3s}@media(hover:hover){.ds-action:hover{background-color:#851f32}}.ds-action:focus-visible{outline:3px solid #07554e;outline-offset:5px}.ds-action:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){.ds-action{transition:none}}"
+    },
+    {
+      "name": "Music",
+      "kind": "button",
+      "refersTo": "music",
+      "description": "The music button scrolls with the page at 52rem and below, within the 4.9rem space above the letter.",
+      "html": "<button type=\"button\" class=\"ds-music\" aria-label=\"Play music\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 32 32\" fill=\"currentColor\" width=\"23\" height=\"23\"><path d=\"M13 9v14.5M25 6v14\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M12 8L26 4V9L12 13Z\"/><ellipse cx=\"9\" cy=\"24\" rx=\"5\" ry=\"3.6\" transform=\"rotate(-22 9 24)\"/><ellipse cx=\"21\" cy=\"21\" rx=\"5\" ry=\"3.6\" transform=\"rotate(-22 21 21)\"/><path class=\"ds-mute\" d=\"M5 4L28 27\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>",
+      "css": ".ds-music{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;color:var(--wine,#69192b);background:var(--paper,#fff6e3);box-shadow:inset 0 0 0 3px var(--paper,#fff6e3),inset 0 0 0 4px var(--rule,#ca9e5e),0 3px 10px #39200e44}.ds-music[aria-pressed=true]{background:var(--wine,#69192b);color:var(--paper,#fff6e3);box-shadow:inset 0 0 0 3px var(--wine,#69192b),inset 0 0 0 4px var(--rule,#ca9e5e)}.ds-music[aria-pressed=true] .ds-mute{display:none}.ds-music:disabled{opacity:.7;cursor:default}.ds-music:focus-visible{outline:3px solid white;outline-offset:4px}@media(hover:hover){.ds-music:hover,.ds-music:active:hover{transform:scale(1.05)}}"
+    },
+    {
+      "name": "Lotus divider",
+      "kind": "custom",
+      "refersTo": "divider",
+      "description": "A lotus between two fine rules starts each section.",
+      "html": "<div class=\"ds-divider\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 44\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M40 37C24 23 36 10 40 5C44 10 56 23 40 37Z\"/><path d=\"M40 37Q18 36 18 12Q30 15 33 22M40 37Q62 36 62 12Q50 15 47 22\"/><path d=\"M22 26Q12 22 4 24Q16 43 40 37Q64 43 76 24Q68 22 58 26\"/></g><path fill=\"currentColor\" d=\"M40 33Q34 25 40 17Q46 25 40 33M27 17L25 9L31 13M53 17L55 9L49 13\"/></svg></div>",
+      "css": ".ds-divider{display:flex;align-items:center;justify-content:center;gap:.75em;color:var(--gold,#986322);margin:2.5em auto .9em;font:400 clamp(1.05rem, 2.2vw, 1.22rem)/1.5 var(--serif, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif)}.ds-divider svg{width:3rem;height:1.7rem}.ds-divider::before,.ds-divider::after{content:\"\";height:1px;width:17%;background:var(--rule,#ca9e5e)}"
+    },
+    {
+      "name": "Letter navigation",
+      "kind": "nav",
+      "refersTo": "link",
+      "description": "Three underlined anchors lead to guest details.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Wedding details\"><a href=\"#evening\">Schedule</a><a href=\"#arrival\">Directions</a><a href=\"#rsvp\">RSVP</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:center;gap:0 1.35em;flex-wrap:wrap;font:400 clamp(1.05rem, 2.2vw, 1.22rem)/1.5 var(--serif, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif)}.ds-nav a,.ds-nav a:active{display:inline-flex;align-items:center;min-height:44px;color:var(--wine,#69192b);font-size:.96em;text-decoration:underline;text-decoration-color:var(--rule,#ca9e5e);text-underline-offset:.26em}.ds-nav a:focus-visible{outline:3px solid #07554e;outline-offset:5px}@media(hover:hover){.ds-nav a:hover{color:#993314}}@media(max-width:52rem){.ds-nav{gap:0 1em}}@media(max-width:23rem){.ds-nav{gap:0 .75em}}"
+    },
+    {
+      "name": "Reply field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A sample name field with a visible label.",
+      "html": "<div class=\"ds-reply\"><label for=\"ds-guest\">Your name</label><input id=\"ds-guest\" autocomplete=\"off\" required maxlength=\"80\" pattern=\".*\\S.*\" title=\"Enter a name with at least one visible character.\"></div>",
+      "css": ".ds-reply{font:400 clamp(1.05rem, 2.2vw, 1.22rem)/1.5 var(--serif, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif);max-width:22em;text-align:left;color:var(--ink,#452821)}.ds-reply label{display:block;color:var(--wine,#69192b)}.ds-reply input,.ds-reply input:hover,.ds-reply input:active{box-sizing:border-box;font:inherit;color:inherit;width:100%;margin-top:.35em;padding:.6em .75em;border:1px solid #976940;border-radius:4px;background:#fffdf7;caret-color:var(--wine,#69192b)}.ds-reply input:focus-visible{outline:3px solid #07554e;outline-offset:5px}"
+    },
+    {
+      "name": "Guest question",
+      "kind": "custom",
+      "refersTo": "question",
+      "description": "FAQ icons use two 1.5px CSS strokes to form a plus sign. Opening a question hides the vertical stroke.",
+      "html": "<details class=\"ds-question\"><summary>What should I wear?</summary><p>Festive Indian attire or evening wear. A shawl and comfortable shoes will come in handy on the boat.</p></details>",
+      "css": ".ds-question{font:400 clamp(1.05rem, 2.2vw, 1.22rem)/1.5 var(--serif, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif);text-align:left;max-width:23em;margin:auto;color:var(--ink,#452821);border-block:1px solid var(--rule,#ca9e5e)}.ds-question summary,.ds-question summary:active{display:flex;justify-content:space-between;gap:.5em;padding:.72em .15em;list-style:none;cursor:pointer;color:var(--wine,#69192b)}.ds-question summary::-webkit-details-marker{display:none}.ds-question summary::after{content:\"\";flex:none;align-self:center;width:.78em;height:.78em;background:linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat}.ds-question[open] summary::after{background-size:100% 1.5px,0 0}.ds-question p{margin:.85em auto;padding:0 .15em .5em;font-size:.96em}.ds-question summary:focus-visible{outline:3px solid #07554e;outline-offset:5px}@media(hover:hover){.ds-question summary:hover{color:#993314}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A letter on the lake",
+    "overview": "Roses, palace walls and lotus leaves frame the open sky. The couple’s names and date sit in the clearing above the sealed envelope.\n\nThe lake stays in place as the letter opens. A softly edged terrace illustration brings the same sunset onto the paper. Gold lotus ornaments separate the sections of one continuous letter.",
+    "keyCharacteristics": [
+      "Calligraphic names on both the cover and the letter",
+      "A garnet seal and fine gold lines",
+      "A fixed garden behind a single sheet of ivory paper"
+    ],
+    "rules": [],
+    "dos": [
+      "Keep the sky clear behind the names and date.",
+      "Use a 3px white focus outline over the scene and a 3px jade outline on paper."
+    ],
+    "donts": [
+      "Adding a separate shadow under each section.",
+      "Making guests wait through the opening sequence when they prefer reduced motion."
+    ]
+  }
+}
