@@ -1,5 +1,9 @@
 # Decision log
 
+## December 24, 2026 - Original AI-assisted invitations
+
+Raghav adopted the [creation procedure](../PRODUCT-DRAFTS/README.md#original-prompts-and-creative-records) for both founders and every contributor and agent across machines. Record original prompts, human revisions, tool terms and asset rights from the first draft. Preserve Exclusive restrictions. Commercial clearance and version-specific integration approval remain separate.
+
 ## December 24, 2026 - Adopt the Royal Indian storefront preview
 
 Raghav accepted the isolated preview under the agreed keep-or-revert workflow. Keep the interactive phone, illustrated palace, streamlined navigation, direct demo and personalization actions, and package estimates through customization. The homepage sample transfers names and date only on explicit continuation. This decision covers the storefront only. Standalone product drafts, publication and commercial approval remain separate.

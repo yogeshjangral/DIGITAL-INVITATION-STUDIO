@@ -1,5 +1,7 @@
 # Digital Invitation Studio — project handbook
 
+On each computer, use the [shared creation procedure](../PRODUCT-DRAFTS/README.md#original-prompts-and-creative-records) and [rights templates](templates/draft-rights/). Repository instructions travel with the checkout. Personal memory, sign-ins and tool settings stay local. Supply AGENTS.md and PRODUCT-DRAFTS/README.md to assistants that lack repository context.
+
 Start each new invitation in [PRODUCT-DRAFTS](../PRODUCT-DRAFTS/README.md). Only Raghav can authorize integrating a reviewed version into the studio.
 
 See [the private product library](TEMPLATE-SYSTEM.md#offline-product-library) to verify the shared checkout, add or retire a design and refresh the studio release.

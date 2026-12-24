@@ -1,0 +1,1 @@
+Before working in this repository, read and follow AGENTS.md. For any invitation or revision, read PRODUCT-DRAFTS/README.md first. Use original human-directed prompts, keep the draft and rights records separate, and obtain Raghav's explicit version-specific integration permission. Never infer commercial clearance.
