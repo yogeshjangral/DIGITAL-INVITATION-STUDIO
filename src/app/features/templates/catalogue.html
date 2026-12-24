@@ -1,7 +1,6 @@
 <section class="studio-page text-center">
-  <p class="eyebrow">The collection</p>
   <h1>Explore Templates</h1>
-  <div class="finder">
+  <div class="search-row"><div class="finder">
     <input type="search" maxlength="100" list="suggestions" [value]="term()" placeholder="Search designs or occasions" aria-label="Search designs or occasions"
       (input)="term.set($any($event.target).value)">
     <datalist id="suggestions">
@@ -9,16 +8,12 @@
     </datalist>
   </div>
   <nav class="studio-actions justify-center occasions" aria-label="Filter by occasion">
-    @for (filter of shortcuts(); track filter) {
-      <a routerLink="/templates" [queryParams]="{category:filter === 'All' ? null : slug(filter)}" queryParamsHandling="merge"
-         [attr.aria-current]="(category() || 'all') === slug(filter) ? 'true' : null">{{ filter }}</a>
-    }
     <select class="occasion-picker" aria-label="Filter by occasion" (change)="choose('category',$any($event.target).value)">
       @for (filter of filters(); track filter) {
         <option [value]="filter === 'All' ? '' : slug(filter)" [selected]="(category() || 'all') === slug(filter)">{{ filter === 'All' ? 'All occasions' : filter }}</option>
       }
     </select>
-  </nav>
+  </nav></div>
   <div class="refine">
     <details>
       <summary>Filters{{active()?' ('+active()+')':''}}</summary>
@@ -65,27 +60,27 @@
       </button>
       <button [attr.data-compare]="design.id" [attr.aria-label]="'Compare '+design.name" [attr.aria-pressed]="market.comparison().includes(design)"
         [disabled]="market.comparison().length===3 && !market.comparison().includes(design)" (click)="market.compare(design)">Compare</button>
-      <button [attr.aria-label]="'Quick view '+design.name" (click)="panel.open([design])">Quick view</button>
     </div>
   </ng-template>
   <app-comparison #panel [extra]="months()" />
   @if (sites().length) {
     <section class="collection">
-      <h2>Invitation websites</h2>
+      <h2 class="sr-only">Invitation websites</h2>
       <a class="studio-link" routerLink="/" fragment="pricing">Compare packages</a>
       <div class="websites">
         @for (design of sites(); track design.id) {
-          <article><a [routerLink]="['/preview',design.id]" [queryParams]="{extra:months() || null}">
+          <article><a class="cover-link" [routerLink]="['/preview',design.id]" [queryParams]="{extra:months() || null}">
             <app-venue [thumbnail]="true" [design]="design.id" [premium]="design.tier==='Premium'" />
+            <span class="demo-label">View live demo ↗</span>
             <p>{{ design.tier }} · {{ design.category }}</p>
             <h3>{{ design.name }}</h3>
             @if (design.tier; as tier) {
               <div class="rate">{{ estimate(tier,months()) }} · {{ plans[tier].months + months() }} months of hosting</div>
             }
-            <span class="studio-link">Open live demo →</span>
+
           </a>
           <ng-container [ngTemplateOutlet]="tools" [ngTemplateOutletContext]="{$implicit:design}" />
-          <a class="select-plan" [routerLink]="['/checkout',design.id]" [queryParams]="{extra:months() || null}" [attr.aria-label]="'Review '+design.name+' at checkout'">Review at checkout</a></article>
+          <a class="select-plan" [routerLink]="['/editor',design.id]" [queryParams]="{extra:months() || null}" [attr.aria-label]="'Personalize '+design.name">Personalize this design</a></article>
         }
       </div>
     </section>

@@ -33,6 +33,7 @@
         "src/app/features/templates/catalogue.html",
         "src/app/features/home/components/hero-section.ts",
         "src/app/features/home/components/palace.html",
+        "src/app/features/home/components/packages.html",
         "src/app/shared/experience/card.ts",
         "src/app/shared/experience/ornament.ts"
       ],

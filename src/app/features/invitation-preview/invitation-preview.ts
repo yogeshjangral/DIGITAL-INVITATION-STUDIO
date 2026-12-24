@@ -17,7 +17,7 @@ import { requestedMaster } from '../../core/template-engine';
         <div class="intro">
           <p class="eyebrow">{{ item.category }} · {{ tier(id()) }}</p>
           <h1>{{ item.name }}</h1>
-            <a appSecondaryButton class="customize" [routerLink]="['/editor',item.id]" [queryParams]="{version:version()}">Customize {{ item.name }}</a>
+            <a appPrimaryButton class="customize" [routerLink]="['/editor',item.id]" [queryParams]="{version:version(),extra:months() || null}">Customize {{ item.name }}</a>
         </div>
         <div class="actions">
             <p>Personalized seal, illustrated cover, photo gallery, directions and RSVP.</p>
@@ -29,7 +29,7 @@ import { requestedMaster } from '../../core/template-engine';
             @if (tier(id()); as plan) {
               <p><strong>{{ estimate(plan,months()) }}</strong> · {{ plans[plan].months + months() }} months of hosting · {{ plans[plan].months }} months to edit</p>
             }
-            <a appPrimaryButton [routerLink]="['/checkout',item.id]" [queryParams]="{version:card().templateVersion,extra:months() || null}">Simulate checkout</a>
+            <a appSecondaryButton [routerLink]="['/checkout',item.id]" [queryParams]="{version:card().templateVersion,extra:months() || null}">Simulate checkout</a>
           <button class="studio-link" [disabled]="market.busy()" [attr.aria-pressed]="market.favorites().includes(item.id)" (click)="market.favorite(item.id)">{{market.favorites().includes(item.id)?'Remove from favorites':'Save to favorites'}}</button>
           <p role="status">{{market.notice()}}</p>
           <a class="studio-link" routerLink="/templates" [queryParams]="market.returnParams">Back to collection</a>

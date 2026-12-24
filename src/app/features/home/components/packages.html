@@ -11,12 +11,13 @@
           </button>
         }
       </div>
-      <p class="note">Extra hosting · ₹{{ monthly }} per month on Standard and Premium</p>
+      <p class="note">Extra hosting · ₹{{ monthly }} per month. Extra months keep the link live. Your editing deadline stays the same.</p>
       <span class="sr-only" aria-live="polite">Standard {{ estimate('Standard',extra()) }}, Premium {{ estimate('Premium',extra()) }}</span>
     </header>
     <div class="plans">
       @for (plan of offers; track plan.tier) {
         <article [class.featured]="plan.tier==='Premium'">
+          @if(plan.demo){<a class="example" [routerLink]="['/preview',plan.demo]" [queryParams]="{extra:extra() || null}" [attr.aria-label]="'Open '+plan.tier+' example'"><app-venue [design]="plan.demo" [thumbnail]="true" [premium]="plan.tier==='Premium'" /></a>}
           <div class="title"><h3>{{ plan.tier }}</h3>
             @if (plan.tier==='Premium') { <span class="badge">Studio pick</span> }
           </div>
@@ -29,6 +30,7 @@
         </article>
       }
       <article id="exclusive">
+        <div class="custom-art" aria-hidden="true"><svg viewBox="0 0 440 208" width="100%" height="100%" preserveAspectRatio="xMidYMax slice"><use href="#stars" transform="scale(.58)"/><use href="#pavilion" transform="translate(220 210) scale(.72)"/><use href="#pavilion" transform="translate(88 210) scale(.48)"/><use href="#pavilion" transform="translate(352 210) scale(.48)"/></svg></div>
         <div class="title"><h3>Exclusive</h3></div>
         <p>A custom invitation designed with our studio.</p>
         <strong class="range">{{ exclusive }}</strong>

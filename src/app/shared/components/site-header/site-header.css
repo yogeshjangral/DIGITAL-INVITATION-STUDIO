@@ -8,7 +8,9 @@ button,a{min-height:44px}
 button{justify-content:center;min-width:44px}
 a:hover,.active{text-decoration:underline;text-underline-offset:6px}
 .action{background:var(--wine);color:var(--light);padding:10px 18px;border-radius:4px;justify-content:center}
-.toggle{display:none}
+.mobile-create,.toggle{display:none}
+@media(max-width:1120px){.mobile-create{display:flex;margin-left:auto;margin-right:12px;font-size:.85rem;min-height:40px;padding:8px 14px}}
+@media(max-width:370px){.brand app-sun-gate{display:none}.mobile-create{padding-inline:9px;margin-right:6px}header .brand{font-size:1.05rem}}
 .explore{position:relative;margin-right:-12px}
 [aria-expanded=true] svg{transform:rotate(180deg)}
 #occasions:not([hidden]){position:absolute;top:100%;left:-20px;background:var(--paper);display:grid;grid-template-columns:1fr 1fr;width:410px;padding:14px 20px;border:1px solid var(--line);box-shadow:0 18px 36px #36192820}

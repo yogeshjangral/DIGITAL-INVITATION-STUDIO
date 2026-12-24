@@ -1,5 +1,9 @@
 # Decision log
 
+## December 24, 2026 - Adopt the Royal Indian storefront preview
+
+Raghav accepted the isolated preview under the agreed keep-or-revert workflow. Keep the interactive phone, illustrated palace, streamlined navigation, direct demo and personalization actions, and package estimates through customization. The homepage sample transfers names and date only on explicit continuation. This decision covers the storefront only. Standalone product drafts, publication and commercial approval remain separate.
+
 ## December 24, 2026 - Lotus at Dusk moved to drafts
 
 Yogesh moved the existing standalone invitation to `PRODUCT-DRAFTS/lotus-at-dusk/`. This supersedes its original location beside the product library. Keep only guest-facing files in `public/`. No integration was requested.

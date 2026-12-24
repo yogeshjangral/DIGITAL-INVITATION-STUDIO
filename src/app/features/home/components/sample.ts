@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, Injectable, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { SunGateComponent } from '../../../shared/ui/sun-gate';
+import { Router, RouterLink } from '@angular/router';
+import { HostedComponent } from '../../../shared/experience/websites/hosted';
+import { sample } from '../../../core/invitations';
 
 const samples = {
   wedding: {
@@ -22,34 +23,37 @@ class SampleSelection {
 
 @Component({
   selector: 'app-sample',
-  imports: [RouterLink, SunGateComponent],
+  imports: [RouterLink, HostedComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section aria-labelledby="sample-heading">
       <div>
-        <h2 id="sample-heading">See your names on an invitation</h2>
+        <h2 id="sample-heading">Make it yours</h2>
         <div class="options" role="group" aria-label="Sample occasion">
           <button [attr.aria-pressed]="occasion() === 'wedding'" (click)="occasion.set('wedding')">Wedding</button>
           <button [attr.aria-pressed]="occasion() === 'birthday'" (click)="occasion.set('birthday')">Birthday</button>
         </div>
-        <div class="options" role="group" aria-label="Sample language">
+        <div class="options" role="group" aria-label="Sample name and heading language">
           <button [attr.aria-pressed]="language() === 'en'" (click)="language.set('en')">English</button>
           <button lang="hi" [attr.aria-pressed]="language() === 'hi'" (click)="language.set('hi')">हिन्दी</button>
         </div>
         <label for="names">{{ occasion() === 'wedding' ? 'Couple’s names' : 'Birthday name' }}</label>
         <input id="names" maxlength="120" autocomplete="off" #names [value]="custom()"
           [placeholder]="copy()[0]" (input)="edit(names.value)" aria-describedby="privacy">
-        <p id="privacy">This sample stays on this page. Your changes won’t be saved.</p>
+        <strong class="instant" aria-live="polite" dir="auto" [lang]="language()">{{custom().trim() || copy()[0]}}</strong>
+        <label for="trial-date">{{language()==='hi'?'आयोजन की तारीख':'Event date'}}</label>
+        <input type="date" id="trial-date" [value]="card().date" (input)="setDate($any($event.target).value)">
+        <p id="privacy">Your details stay on this page until you choose to continue. No account needed to try.</p>
+        <button type="button" class="continue" (click)="continue()">{{language()==='hi'?'आगे बढ़ें':'Continue customizing'}} →</button>
         <div class="options">
           <a routerLink="/templates" [queryParams]="{ category: occasion() }">Browse {{ occasion() }} designs →</a>
           <button class="reset" (click)="edit('')">Reset name</button>
         </div>
       </div>
-      <div class="sample" [attr.data-event]="occasion()" [lang]="language()" aria-live="polite" aria-atomic="true">
-        <app-sun-gate />
-        <p>{{ copy()[1] }}</p>
-        <strong dir="auto">{{ custom().trim() || copy()[0] }}</strong>
-        <p>{{ copy()[2] }}</p>
+      <div class="sample" [attr.data-event]="occasion()">
+        @for(id of [design()]; track id) {
+          <app-hosted [card]="card()" [demoHeading]="copy()[1]" context="demo" />
+        }
       </div>
     </section>
   `,
@@ -67,12 +71,10 @@ class SampleSelection {
     #privacy { font-size:.875rem; margin-top:8px; color:var(--ink) }
     a,.reset { border:none; padding-inline:0; color:var(--wine); text-decoration:underline; text-underline-offset:4px }
     a { font-weight:bold; margin-right:14px }
-    .sample { display:grid; justify-items:center; gap:18px; text-align:center; padding:56px 8%;
-      background:var(--paper); border:1px solid #987c72; outline:1px solid var(--line); outline-offset:-12px;
-      border-radius:50% 50% 6px 6px / 120px 120px 6px 6px; color:var(--wine) }
-    strong { font:clamp(2rem,4vw,4.6rem)/1.25 serif; overflow-wrap:anywhere; max-width:100% }
-    .sample[data-event=birthday] { background:#fff0dc; color:#913f2b }
-    .sample p { color:var(--ink) }
+    .continue {background:var(--wine);color:var(--paper);margin-top:14px}
+    .instant{display:block;font:italic 1.6rem serif;color:var(--wine);margin-top:8px;overflow-wrap:anywhere}
+    .sample{width:min(100%,420px);max-height:590px;overflow:auto;justify-self:center;box-shadow:0 16px 38px #48142024;border-radius:18px}
+    .sample:has(.seal){max-height:none}
     @media(max-width:800px) { section { grid-template-columns:100%; gap:32px } }
   `,
 })
@@ -85,6 +87,20 @@ export class SampleComponent {
   private readonly key = computed(() => this.occasion() + '-' + this.language());
   protected readonly custom = computed(() => this.names()[this.key()] ?? '');
 
+  private readonly router=inject(Router);
+  private readonly dates=signal<Record<string,string>>({});
+  protected readonly design=computed(()=>this.occasion()==='wedding'?'marigold-veranda':'moonlit-regatta');
+  protected readonly card=computed(()=>{
+    const item=sample(this.design());
+    item.names=this.custom().trim() || this.copy()[0];
+    item.date=this.dates()[this.occasion()] || item.date;
+    return item;
+  });
+  protected setDate(date:string){ this.dates.update(current=>({...current,[this.occasion()]:date})); }
+  protected continue(){
+    const {template,names,date}=this.card();
+    void this.router.navigate(['/editor',template],{info:{trial:{template,names,date}}});
+  }
   protected edit(value: string) {
     this.names.update(names => ({ ...names, [this.key()]: value }));
   }

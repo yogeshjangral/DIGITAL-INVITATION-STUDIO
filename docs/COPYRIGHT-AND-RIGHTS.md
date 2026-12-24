@@ -1,5 +1,7 @@
 # Commercial rights and design review
 
+See the [December 24 rights audit](../rights/2026-12-24-clearance/README.md) for the current inventory, offline product checks, separate drafts and outstanding approvals.
+
 ## December 23, 2026 - Linked product release
 
 Product artwork.js files derive from studio TypeScript drawings now preserved under origin-v1 in the private library. The generated product-release.mjs records each artwork SHA-256 after normalizing newlines and trimming wrapper whitespace. No new visual designs were introduced. The release hash and command comparisons are technical records only. Check the original authorship, notices, distribution rights and paid-site reuse of every design and shared dependency separately. The asset monitor does not cover the product library.

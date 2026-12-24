@@ -1,5 +1,11 @@
 # Current status and handoff
 
+December 24 · [Commercial audit](../rights/2026-12-24-clearance/README.md) added the missing homepage pricing SVG source. Distribution and 11 rights tests passed. Release remains blocked by the unstaged register and missing private evidence.
+
+## December 24, 2026 - Storefront preview adopted locally
+
+The main application now uses the reviewed mobile and desktop storefront. See the [adoption handoff](team/2026-12-24-Raghav-storefront-adoption.md) for the affected flow, checks and remaining review.
+
 ## December 24, 2026 - Lotus at Dusk in PRODUCT-DRAFTS
 
 The [move handoff](team/2026-12-24-yogesh-lotus-draft-move.md) covers the new paths, draft preview and preserved [port 4327](http://127.0.0.1:4327/). All nine guest files match their original hashes. Both catalogues remain unchanged.

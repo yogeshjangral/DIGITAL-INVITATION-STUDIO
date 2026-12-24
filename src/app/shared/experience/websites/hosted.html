@@ -1,6 +1,6 @@
 @let item = card();
 @let settings = item.site!;
-<article [class.night]="premium" [class.lagoon]="settings.palette==='lagoon'"
+<article [class.embedded]="embedded()" [class.night]="premium" [class.lagoon]="settings.palette==='lagoon'"
   [class.modern]="settings.type==='sans-serif'" [class.artFirst]="settings.layout==='art-first'">
   <div class="cover">
     <div class="title">

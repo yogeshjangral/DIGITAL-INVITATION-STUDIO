@@ -18,6 +18,9 @@
       </section>
     } @else {
       <h1>Review your invitation</h1>
+      @if(validMonths() && !lifetime) {
+        <p class="summary-note">{{item.name}} · <strong>{{estimate(item.tier,months!)}}</strong> for {{plans[item.tier].months + months!}} months of hosting</p>
+      }
       <form class="review studio-form" (ngSubmit)="confirm()" ngNativeValidate>
         @let plan=plans[item.tier];
         <div class="panel details">

@@ -23,7 +23,6 @@ export default class CatalogueComponent {
     return ['All', ...new Set(items.map(item=>item.category))];
   }
   protected readonly filters = computed(()=>this.categories());
-  protected readonly shortcuts=computed(()=>this.filters().filter(label=>['All','Wedding','Birthday','Anniversary'].includes(label)));
   protected readonly market=inject(Market);
   private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector=inject(Injector);

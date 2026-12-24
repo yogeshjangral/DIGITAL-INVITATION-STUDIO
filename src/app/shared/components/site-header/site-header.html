@@ -1,9 +1,10 @@
 <header (focusout)="outside($event)" (keydown.escape)="escape()">
   <a class="brand" routerLink="/" (click)="close()"><app-sun-gate /><span>Digital Invitation<small>Studio</small></span></a>
+  <a class="mobile-create action" [routerLink]="studio.user()?'/dashboard':'/templates'" (click)="close()">{{studio.user()?'My Studio':'Create'}}</a>
   <button class="toggle" #toggle aria-controls="navigation" [attr.aria-expanded]="menu()" (click)="menu()?close():menu.set(true)">{{menu()?'Close':'Menu'}}</button>
   <nav id="navigation" aria-label="Main" [class.open]="menu()">
     <div class="explore" (focusout)="!collection.contains($any($event.relatedTarget)) && explore.set(false)" #collection>
-      <a routerLink="/templates" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="close()">Explore Templates</a>
+      <a routerLink="/templates" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="close()">Designs</a>
       <button #disclosure aria-controls="occasions" aria-label="Browse by occasion" [attr.aria-expanded]="explore()" (click)="explore.set(!explore())">
         <svg width="14" height="8" aria-hidden="true" viewBox="0 0 14 8"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
@@ -16,14 +17,14 @@
       </div>
     </div>
     <a routerLink="/" fragment="how-it-works" (click)="close()">How it works</a>
-    <a routerLink="/" fragment="pricing" (click)="close()">Packages</a>
-    <a routerLink="/" fragment="exclusive" (click)="close()">Exclusive</a>
-    <a routerLink="/contact" (click)="close()">Contact</a>
+    <a routerLink="/" fragment="pricing" (click)="close()">Pricing</a>
+    <a routerLink="/" fragment="faq" (click)="close()">FAQ</a>
+
     @if(studio.user()){
       <a class="action" routerLink="/dashboard" (click)="close()">My Studio</a>
     } @else {
       <a routerLink="/login" (click)="close()">Login</a>
-      <a class="action" routerLink="/" fragment="personalize" (click)="close()">Get started</a>
+      <a class="action" routerLink="/templates" (click)="close()">Create invitation</a>
     }
   </nav>
 </header>

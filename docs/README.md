@@ -8,6 +8,8 @@ For package selection, start with src/app/core/package-guide.ts and the home pac
 
 ## Mobile browsing and editor
 
+The approved [storefront update](team/2026-12-24-Raghav-storefront-adoption.md) starts in the home hero component. SampleComponent passes a one-time trial through Angular navigation info to EditorComponent. Keep personal values out of URLs. Additional hosting months use the extra query parameter.
+
 See the [December 22 follow-up](team/2026-12-22-Raghav-remaining-critique.md) for catalogue shortcuts, editor appearance previews, RSVP correction undo and shared guest heading changes.
 
 The [preview and guest access follow-up](team/2026-12-21-Raghav-preview-return.md) covers field focus restoration, the dashboard confirmation and verification.
