@@ -16,7 +16,7 @@ Yogesh requested a new standalone garden wedding invitation using The Sacred Gar
 
 ## Operating Context
 
-Use local demonstration data only, as in the [offline library](../../docs/TEMPLATE-SYSTEM.md#offline-product-library). The folder can be opened directly or served locally. The studio’s guest database, checkout, storefront and product release are outside this preview.
+Use local demonstration data only, following the [standalone workflow](../README.md). Open `public/index.html` directly or serve the public folder locally. The studio’s guest database, checkout, storefront and product release are outside this preview.
 
 ## Open decisions
 

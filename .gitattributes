@@ -11,3 +11,7 @@ docs/review/royal-system.* text eol=lf
 
 # Keep the portable demo files byte-identical to the recorded checksums.
 INVITATION-WEBSITE-PRODUCTS/** -text
+
+# Keep the standalone Lotus checksums and iCalendar CRLF endings portable.
+PRODUCT-DRAFTS/lotus-at-dusk/** -text
+PRODUCT-DRAFTS/lotus-at-dusk/public/wedding.ics whitespace=cr-at-eol

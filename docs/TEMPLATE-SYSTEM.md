@@ -17,7 +17,7 @@ DIGITAL-INVITATION-STUDIO is the Git root for both the website and INVITATION-WE
 
 ### Independent design preview
 
-The [Lotus at Dusk prototype](../INVITATION-WEBSITE-PRODUCTS/lotus-at-dusk/README.md) sits beside `products/`. This recovered preview is outside the shared inclusion list. Start new designs in [PRODUCT-DRAFTS](../PRODUCT-DRAFTS/README.md). To run the separate preview, use `node INVITATION-WEBSITE-PRODUCTS/lotus-at-dusk/serve.mjs` from the studio root and open [port 4327](http://127.0.0.1:4327/).
+The [Lotus at Dusk prototype](../PRODUCT-DRAFTS/lotus-at-dusk/README.md) is a [standalone draft](../PRODUCT-DRAFTS/README.md). Run `node PRODUCT-DRAFTS/preview.mjs lotus-at-dusk` from the studio root and open the printed address. The draft stays outside the studio and offline catalogues.
 
 ### One checkout for both founders
 

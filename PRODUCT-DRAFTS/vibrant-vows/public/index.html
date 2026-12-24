@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3db">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Ananya &amp; Kabir · 20 March 2027 · Vibrant Vows</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-rani selection:text-cream">
+  <!-- Inline original SVG symbols -->
+  <svg class="absolute h-0 w-0 overflow-hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="vv-mandala" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="8"/>
+        <circle cx="32" cy="32" r="3" fill="currentColor"/>
+        <path d="M32 6C38 15 38 21 32 24C26 21 26 15 32 6Z"/>
+        <path d="M32 58C38 49 38 43 32 40C26 43 26 49 32 58Z"/>
+        <path d="M6 32C15 26 21 26 24 32C21 38 15 38 6 32Z"/>
+        <path d="M58 32C49 26 43 26 40 32C43 38 49 38 58 32Z"/>
+        <path d="M13.6 13.6C22 15 25 20 26.3 26.3C20 25 15 22 13.6 13.6Z"/>
+        <path d="M50.4 13.6C42 15 39 20 37.7 26.3C44 25 49 22 50.4 13.6Z"/>
+        <path d="M13.6 50.4C22 49 25 44 26.3 37.7C20 39 15 42 13.6 50.4Z"/>
+        <path d="M50.4 50.4C42 49 39 44 37.7 37.7C44 39 49 42 50.4 50.4Z"/>
+      </g>
+    </symbol>
+    <symbol id="vv-spark" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M10 0Q11.2 8.8 20 10Q11.2 11.2 10 20Q8.8 11.2 0 10Q8.8 8.8 10 0"/>
+    </symbol>
+  </svg>
+
+  <!-- Fixed sunlit courtyard backdrop with continuous drone camera motion -->
+  <div class="vv-backdrop" aria-hidden="true">
+    <div class="vv-backdrop-cam">
+      <img src="art/hero-arch.jpg" alt="" fetchpriority="high">
+    </div>
+  </div>
+
+  <!-- Dual 3D canvas petal & gold ribbon layers -->
+  <canvas id="vv-petals-back" aria-hidden="true"></canvas>
+  <canvas id="vv-petals-front" aria-hidden="true"></canvas>
+  <!-- Sheer ivory-and-gold courtyard doors parting during the drone zoom-through -->
+  <div id="vv-doors" class="vv-doors pointer-events-none fixed inset-0 z-20 flex overflow-hidden" aria-hidden="true">
+    <div class="vv-door vv-door-l h-full w-1/2"></div>
+    <div class="vv-door vv-door-r h-full w-1/2"></div>
+  </div>
+
+  <!-- Opt-in synthesized music button -->
+  <button hidden id="vv-music" class="vv-music fixed right-4 top-4 z-40 grid h-12 w-12 cursor-pointer place-items-center rounded-full sm:right-6 sm:top-6" type="button" aria-label="Play music" aria-pressed="false" title="Play music">
+    <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+      <path d="M13 9v14.5M25 6v14" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 8L26 4V9L12 13Z"/>
+      <ellipse cx="9" cy="24" rx="5" ry="3.6" transform="rotate(-22 9 24)"/>
+      <ellipse cx="21" cy="21" rx="5" ry="3.6" transform="rotate(-22 21 21)"/>
+      <path class="vv-mute" d="M5 4L28 27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Opening 3D Cover -->
+  <section id="vv-cover" class="vv-cover relative z-10 flex min-h-svh flex-col items-center justify-center gap-6 px-4 py-10 text-center sm:gap-8" aria-label="Wedding invitation cover">
+    <div class="vv-cover-heading max-w-2xl">
+      <svg class="vv-cover-crest mx-auto mb-3 h-12 w-12 text-marigold sm:h-14 sm:w-14" aria-hidden="true"><use href="#vv-mandala"/></svg>
+      <p class="font-display text-xs font-semibold uppercase tracking-[0.28em] text-teal sm:text-sm">Together with our families</p>
+      <h1 class="vv-couple-title mt-2 text-5xl font-normal leading-tight sm:text-7xl md:text-8xl">Ananya &amp; Kabir</h1>
+      <div class="mt-3 flex items-center justify-center gap-3 font-display text-xs font-semibold uppercase tracking-[0.24em] text-rani-deep sm:text-sm">
+        <span class="h-px w-8 bg-gold-rule sm:w-14"></span>
+        <time datetime="2027-03-20">20 March 2027 · Jaipur</time>
+        <span class="h-px w-8 bg-gold-rule sm:w-14"></span>
+      </div>
+    </div>
+
+    <button id="vv-open" type="button" class="vv-cover-open group flex cursor-pointer flex-col items-center gap-6 focus-visible:outline-none sm:gap-7" aria-controls="vv-invitation">
+      <span class="vv-envelope relative block aspect-[16/10] w-[min(78vw,31rem)] overflow-hidden rounded-md sm:w-[min(46vw,31rem)]" aria-hidden="true">
+        <img src="art/envelope-vibrant.jpg" alt="" class="block h-full w-full object-cover" fetchpriority="high">
+      </span>
+      <span class="vv-open-btn inline-flex min-h-13 items-center justify-center gap-3 rounded-full px-8 py-3 text-base tracking-wide sm:text-lg">
+        <svg class="h-4 w-4 text-marigold-light" aria-hidden="true"><use href="#vv-spark"/></svg>
+        Open Celebration
+        <svg class="h-4 w-4 text-marigold-light" aria-hidden="true"><use href="#vv-spark"/></svg>
+      </span>
+    </button>
+  </section>
+
+  <!-- Whole-Card 3D Opened Invitation -->
+  <main id="vv-invitation" hidden class="relative z-10 mx-auto my-6 w-[min(calc(100%-1.5rem),54rem)] sm:my-12 sm:w-[min(calc(100%-3rem),54rem)]">
+    <article id="vv-card" class="vv-letter rounded-3xl px-5 py-10 text-center sm:px-10 sm:py-14 md:px-14">
+      <header class="mx-auto max-w-2xl">
+        <div class="relative mx-auto -mt-2 mb-5 max-w-xl overflow-hidden rounded-2xl border border-gold-rule/50 shadow-md">
+          <img id="vv-terrace" class="vv-terrace block aspect-[16/7] w-full object-cover object-top" src="art/hero-arch.jpg" alt="Sunlit courtyard archway draped with marigold garlands and bougainvillea">
+          <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-cream/10 via-cream/35 to-cream/70">
+            <svg class="h-12 w-12 text-marigold drop-shadow-sm sm:h-14 sm:w-14" aria-hidden="true"><use href="#vv-mandala"/></svg>
+            <span class="mt-1 font-display text-xs font-semibold uppercase tracking-[0.3em] text-rani-deep">A &amp; K</span>
+          </div>
+        </div>
+        <p class="vv-stagger-1 font-display text-xs font-semibold uppercase tracking-[0.28em] text-teal">Vibrant Vows · Spring Celebration</p>
+        <h1 id="vv-couple" tabindex="-1" class="vv-couple-title vv-inner-title mt-2 text-5xl font-normal leading-tight outline-none sm:text-6xl md:text-7xl">Ananya &amp; Kabir</h1>
+        <p class="vv-stagger-2 mx-auto mt-4 max-w-xl font-display text-lg italic leading-relaxed text-plum/90 sm:text-xl">
+          With full hearts, bright marigolds, and music under the open sky, we invite you to celebrate the start of our life together in Jaipur.
+        </p>
+        <p class="vv-stagger-3 mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-rani sm:text-base">
+          <time id="vv-ceremony" datetime="2027-03-20T18:00:00+05:30">Saturday, 20 March 2027</time>
+          <span class="mx-2 text-gold-rule">·</span>
+          <span>Surya Bagh Courtyard, Jaipur</span>
+        </p>
+
+        <nav class="vv-stagger-3 mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold tracking-wide text-rani-deep" aria-label="Invitation sections">
+          <a class="vv-nav-link py-2" href="#festivities">Festivities</a>
+          <a class="vv-nav-link py-2" href="#flow">Timeline</a>
+          <a class="vv-nav-link py-2" href="#palette">Dress Palette</a>
+          <a class="vv-nav-link py-2" href="#venue">Venue</a>
+        </nav>
+
+        <!-- 3D Countdown Plaques -->
+        <div id="vv-countdown" hidden class="vv-stagger-4 mx-auto mt-8 max-w-md">
+          <p class="font-display text-sm italic text-plum/75">Counting down to the vows</p>
+          <dl class="mt-3 grid grid-cols-4 gap-2 sm:gap-3" style="perspective: 750px;">
+            <div class="vv-count-box flex flex-col-reverse rounded-xl border border-gold-rule/40 border-t-4 border-t-marigold px-1 py-2.5 sm:py-3">
+              <dt class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-plum/70">Days</dt>
+              <dd class="vv-digit text-2xl text-rani-deep sm:text-4xl">00</dd>
+            </div>
+            <div class="vv-count-box flex flex-col-reverse rounded-xl border border-gold-rule/40 border-t-4 border-t-coral px-1 py-2.5 sm:py-3">
+              <dt class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-plum/70">Hours</dt>
+              <dd class="vv-digit text-2xl text-rani-deep sm:text-4xl">00</dd>
+            </div>
+            <div class="vv-count-box flex flex-col-reverse rounded-xl border border-gold-rule/40 border-t-4 border-t-rani px-1 py-2.5 sm:py-3">
+              <dt class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-plum/70">Mins</dt>
+              <dd class="vv-digit text-2xl text-rani-deep sm:text-4xl">00</dd>
+            </div>
+            <div class="vv-count-box flex flex-col-reverse rounded-xl border border-gold-rule/40 border-t-4 border-t-teal px-1 py-2.5 sm:py-3">
+              <dt class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-plum/70">Secs</dt>
+              <dd class="vv-digit text-2xl text-rani-deep sm:text-4xl">00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <a class="vv-stagger-4 mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold-rule/60 bg-cream/90 px-5 py-2 text-sm font-semibold text-rani-deep shadow-sm transition hover:-translate-y-0.5 hover:border-rani hover:shadow-md" href="wedding.ics" download="Ananya-and-Kabir-Vibrant-Vows.ics">
+          <svg class="h-4 w-4 text-marigold" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M9 15l2 2 4-4"/></svg>
+          Add to calendar
+        </a>
+      </header>
+
+      <!-- 3D Flip-Card Celebration Events -->
+      <section id="festivities" class="vv-reveal mt-16">
+        <div class="vv-divider mx-auto mb-3 flex items-center justify-center gap-3 text-marigold" aria-hidden="true">
+          <span class="h-px w-16 bg-gradient-to-r from-transparent to-gold-rule sm:w-24"></span>
+          <svg class="h-8 w-8"><use href="#vv-mandala"/></svg>
+          <span class="h-px w-16 bg-gradient-to-l from-transparent to-gold-rule sm:w-24"></span>
+        </div>
+        <h2 class="font-display text-3xl font-normal text-rani-deep sm:text-5xl">The Festivities</h2>
+        <p class="mt-2 text-sm text-plum/75">Tap or click any celebration card to flip it in 3D for dress notes &amp; details.</p>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          <div class="vv-flip-scene">
+            <button type="button" class="vv-flip-card focus-visible:outline-none" aria-pressed="false" data-burst="#f59e0b">
+              <span class="vv-face vv-face-haldi">
+                <span class="flex items-center justify-between text-xs font-bold uppercase tracking-[0.2em] opacity-80">
+                  <span>Day 1 · Morning</span>
+                  <span>10:30 am</span>
+                </span>
+                <span class="my-auto py-4">
+                  <span class="block font-display text-3xl font-normal leading-tight">Haldi &amp; Marigolds</span>
+                  <span class="mt-1.5 block text-sm opacity-85">Sunlit Courtyard</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest opacity-85">
+                  Flip for details →
+                </span>
+              </span>
+              <span class="vv-face vv-face-back vv-face-haldi">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">Dress &amp; Vibe</span>
+                <span class="my-auto py-3 text-sm leading-relaxed">
+                  Wear sunny yellows, ivory, or soft florals that you don’t mind getting kissed by turmeric and marigold petals. Fresh mango lassi and dhol rhythms await!
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-200">Tap to flip back ↺</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="vv-flip-scene">
+            <button type="button" class="vv-flip-card focus-visible:outline-none" aria-pressed="false" data-burst="#14b8a6">
+              <span class="vv-face vv-face-sangeet">
+                <span class="flex items-center justify-between text-xs font-bold uppercase tracking-[0.2em] opacity-80">
+                  <span>Day 1 · Dusk</span>
+                  <span>5:00 pm</span>
+                </span>
+                <span class="my-auto py-4">
+                  <span class="block font-display text-3xl font-normal leading-tight">Mehendi &amp; Sangeet</span>
+                  <span class="mt-1.5 block text-sm opacity-85">Peacock Veranda</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest opacity-85">
+                  Flip for details →
+                </span>
+              </span>
+              <span class="vv-face vv-face-back vv-face-sangeet">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-200">Dress &amp; Vibe</span>
+                <span class="my-auto py-3 text-sm leading-relaxed">
+                  Bring your dancing shoes! Think emerald, peacock teal, or jewel-toned lehengas &amp; kurtas. Live acoustic folk fusion kicks off at twilight.
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-widest text-teal-200">Tap to flip back ↺</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="vv-flip-scene">
+            <button type="button" class="vv-flip-card focus-visible:outline-none" aria-pressed="false" data-burst="#e11d6b">
+              <span class="vv-face vv-face-vows">
+                <span class="flex items-center justify-between text-xs font-bold uppercase tracking-[0.2em] opacity-80">
+                  <span>Day 2 · Evening</span>
+                  <span>6:00 pm</span>
+                </span>
+                <span class="my-auto py-4">
+                  <span class="block font-display text-3xl font-normal leading-tight">Vows &amp; Starlight</span>
+                  <span class="mt-1.5 block text-sm opacity-85">Surya Bagh Lawn</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest opacity-85">
+                  Flip for details →
+                </span>
+              </span>
+              <span class="vv-face vv-face-back vv-face-vows">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-pink-200">Dress &amp; Vibe</span>
+                <span class="my-auto py-3 text-sm leading-relaxed">
+                  Rani magenta, sunset coral, royal gold, or festive evening wear. Ceremony under floral canopies followed by a candlelit courtyard feast.
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-widest text-pink-200">Tap to flip back ↺</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 3D Timeline -->
+      <section id="flow" class="vv-reveal mt-16">
+        <div class="vv-divider mx-auto mb-3 flex items-center justify-center gap-3 text-coral" aria-hidden="true">
+          <span class="h-px w-16 bg-gradient-to-r from-transparent to-gold-rule sm:w-24"></span>
+          <svg class="h-8 w-8"><use href="#vv-mandala"/></svg>
+          <span class="h-px w-16 bg-gradient-to-l from-transparent to-gold-rule sm:w-24"></span>
+        </div>
+        <h2 class="font-display text-3xl font-normal text-rani-deep sm:text-5xl">Evening Flow</h2>
+        <p class="mt-2 text-sm text-plum/75">20 March 2027 · Hover or tap each moment</p>
+
+        <ol class="vv-timeline mx-auto mt-7 max-w-md space-y-3 text-left text-sm sm:text-base">
+          <li class="vv-row"><time datetime="17:30">5:30 pm</time><span>Welcome drinks &amp; floral garlands</span></li>
+          <li class="vv-row"><time datetime="18:00">6:00 pm</time><span>Vows under the marigold mandap</span></li>
+          <li class="vv-row"><time datetime="19:15">7:15 pm</time><span>Lantern lighting &amp; courtyard portraits</span></li>
+          <li class="vv-row"><time datetime="20:00">8:00 pm</time><span>Royal feast, live sitar &amp; dancing</span></li>
+        </ol>
+        <p class="mt-3 text-xs text-plum/65">All times are in India Standard Time (IST).</p>
+      </section>
+
+      <!-- Interactive 3D Dress Palette Chips -->
+      <section id="palette" class="vv-reveal mt-16">
+        <div class="vv-divider mx-auto mb-3 flex items-center justify-center gap-3 text-teal" aria-hidden="true">
+          <span class="h-px w-16 bg-gradient-to-r from-transparent to-gold-rule sm:w-24"></span>
+          <svg class="h-8 w-8"><use href="#vv-mandala"/></svg>
+          <span class="h-px w-16 bg-gradient-to-l from-transparent to-gold-rule sm:w-24"></span>
+        </div>
+        <h2 class="font-display text-3xl font-normal text-rani-deep sm:text-5xl">Wear the Palette</h2>
+        <p class="mx-auto mt-2 max-w-md text-sm text-plum/75">Tap any color jewel to shower the page in matching petals.</p>
+
+        <div class="mx-auto mt-7 flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+          <button type="button" class="group flex cursor-pointer flex-col items-center gap-2 focus-visible:outline-none" data-swatch="marigold">
+            <span class="vv-swatch block h-14 w-14 rounded-full border-2 border-cream sm:h-16 sm:w-16" style="background: radial-gradient(circle at 32% 30%, #fde68a, #f59e0b 58%, #b45309);"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-plum/80">Marigold</span>
+          </button>
+          <button type="button" class="group flex cursor-pointer flex-col items-center gap-2 focus-visible:outline-none" data-swatch="rani">
+            <span class="vv-swatch block h-14 w-14 rounded-full border-2 border-cream sm:h-16 sm:w-16" style="background: radial-gradient(circle at 32% 30%, #f9a8d4, #e11d6b 58%, #881337);"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-plum/80">Rani Pink</span>
+          </button>
+          <button type="button" class="group flex cursor-pointer flex-col items-center gap-2 focus-visible:outline-none" data-swatch="coral">
+            <span class="vv-swatch block h-14 w-14 rounded-full border-2 border-cream sm:h-16 sm:w-16" style="background: radial-gradient(circle at 32% 30%, #fed7aa, #f05a36 58%, #9a3412);"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-plum/80">Coral</span>
+          </button>
+          <button type="button" class="group flex cursor-pointer flex-col items-center gap-2 focus-visible:outline-none" data-swatch="teal">
+            <span class="vv-swatch block h-14 w-14 rounded-full border-2 border-cream sm:h-16 sm:w-16" style="background: radial-gradient(circle at 32% 30%, #99f6e4, #0f766e 58%, #134e4a);"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-plum/80">Peacock Teal</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Venue & FAQs -->
+      <section id="venue" class="vv-reveal mt-16">
+        <div class="vv-divider mx-auto mb-3 flex items-center justify-center gap-3 text-rani" aria-hidden="true">
+          <span class="h-px w-16 bg-gradient-to-r from-transparent to-gold-rule sm:w-24"></span>
+          <svg class="h-8 w-8"><use href="#vv-mandala"/></svg>
+          <span class="h-px w-16 bg-gradient-to-l from-transparent to-gold-rule sm:w-24"></span>
+        </div>
+        <h2 class="font-display text-3xl font-normal text-rani-deep sm:text-5xl">In the Courtyard</h2>
+        <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-plum/85">
+          Join us at <strong class="text-rani-deep">Surya Bagh Courtyard</strong>,<br>Jaipur, Rajasthan.
+        </p>
+        <p class="mx-auto mt-1 max-w-sm text-xs text-plum/60">Fictional standalone design preview. No live booking or RSVP connected.</p>
+
+        <a class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-rani/30 bg-cream/90 px-5 py-2 text-sm font-semibold text-rani-deep shadow-sm transition hover:-translate-y-0.5 hover:border-rani hover:shadow-md" href="https://www.google.com/maps/search/?api=1&amp;query=Jaipur+Rajasthan" target="_blank" rel="noopener noreferrer">
+          <svg class="h-4 w-4 text-coral" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 15 4 10a8 8 0 0 1 16 0c0 5-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Open in Maps
+        </a>
+
+        <div class="mx-auto mt-8 max-w-md border-y border-gold-rule/50 text-left">
+          <details class="vv-faq border-b border-gold-rule/40">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-sm font-semibold text-rani-deep sm:text-base">What about evening weather?</summary>
+            <p class="pb-3.5 text-sm leading-relaxed text-plum/80">March evenings in Jaipur are warm and breezy — a light embroidered shawl or jacket works beautifully after 8 pm.</p>
+          </details>
+          <details class="vv-faq">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-sm font-semibold text-rani-deep sm:text-base">Are children welcome?</summary>
+            <p class="pb-3.5 text-sm leading-relaxed text-plum/80">Absolutely! The lawn has open space, fairy lights, and a sweet-treat corner just for our youngest guests.</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="vv-reveal mt-16 border-t border-gold-rule/35 pt-8">
+        <p class="font-display text-2xl italic text-rani-deep sm:text-3xl">With joy &amp; marigolds,<br>Ananya &amp; Kabir</p>
+        <button hidden id="vv-close" type="button" class="mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-gold-rule/50 bg-cream/85 px-5 py-2 text-sm font-semibold text-rani-deep transition hover:-translate-y-0.5 hover:border-rani">
+          ← Return to cover
+        </button>
+      </footer>
+    </article>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

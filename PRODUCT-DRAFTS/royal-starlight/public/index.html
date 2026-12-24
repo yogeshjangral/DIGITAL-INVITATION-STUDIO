@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Meera &amp; Rohan · 18 April 2027 · Royal Starlight</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased">
+  <svg class="absolute h-0 w-0 overflow-hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="rs-star" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M24 3C26.5 18 30 21.5 45 24C30 26.5 26.5 30 24 45C21.5 30 18 26.5 3 24C18 21.5 21.5 18 24 3Z"/>
+        <circle cx="24" cy="24" r="5" fill="currentColor" fill-opacity="0.25"/>
+        <path d="M13 13L35 35M35 13L13 35" stroke-opacity="0.45"/>
+      </g>
+    </symbol>
+    <symbol id="rs-spark" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/>
+    </symbol>
+  </svg>
+
+  <!-- Fixed starlit palace courtyard with continuous aerial drone motion -->
+  <div class="rs-backdrop" aria-hidden="true">
+    <div class="rs-backdrop-cam">
+      <img src="art/starlight-hall.jpg" alt="" fetchpriority="high">
+    </div>
+  </div>
+
+  <!-- Dual 3D canvas night-sky particles (small jasmine petals, dusty-rose petals, gold flecks & fireflies) -->
+  <canvas id="rs-sky-back" aria-hidden="true"></canvas>
+  <canvas id="rs-sky-front" aria-hidden="true"></canvas>
+
+  <!-- Parting deep-emerald velvet courtyard doors -->
+  <div id="rs-doors" class="rs-doors pointer-events-none fixed inset-0 z-20 flex overflow-hidden" aria-hidden="true">
+    <div class="rs-door-l h-full w-1/2"></div>
+    <div class="rs-door-r h-full w-1/2"></div>
+  </div>
+
+  <!-- Opt-in synthesized starlight harp button -->
+  <button hidden id="rs-music" class="rs-music fixed right-4 top-4 z-40 grid h-12 w-12 cursor-pointer place-items-center rounded-full sm:right-6 sm:top-6" type="button" aria-label="Play music" aria-pressed="false" title="Play music">
+    <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+      <path d="M13 9v14.5M25 6v14" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 8L26 4V9L12 13Z"/>
+      <ellipse cx="9" cy="24" rx="5" ry="3.6" transform="rotate(-22 9 24)"/>
+      <ellipse cx="21" cy="21" rx="5" ry="3.6" transform="rotate(-22 21 21)"/>
+      <path class="rs-mute" d="M5 4L28 27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- 3D Opening Starlight Cover -->
+  <section id="rs-cover" class="rs-cover relative z-10 flex min-h-svh flex-col items-center justify-center gap-6 px-4 py-10 text-center sm:gap-8" aria-label="Wedding invitation cover">
+    <div class="rs-cover-heading relative max-w-2xl">
+      <!-- 3D Counter-rotating celestial gold rings -->
+      <div class="rs-astrolabe" aria-hidden="true">
+        <span class="rs-ring rs-ring-a"></span>
+        <span class="rs-ring rs-ring-b"></span>
+        <span class="rs-ring rs-ring-c"></span>
+      </div>
+      <svg class="mx-auto mb-3 h-10 w-10 text-champagne sm:h-12 sm:w-12" aria-hidden="true"><use href="#rs-star"/></svg>
+      <p class="font-display text-xs font-medium uppercase tracking-[0.3em] text-champagne-light/85 sm:text-sm">An evening beneath the stars</p>
+      <h1 class="rs-gold-title mt-2 text-5xl font-normal leading-tight sm:text-7xl md:text-8xl">Meera &amp; Rohan</h1>
+      <div class="mt-3 flex items-center justify-center gap-3 font-display text-xs uppercase tracking-[0.24em] text-champagne-light/90 sm:text-sm">
+        <span class="h-px w-8 bg-champagne/60 sm:w-14"></span>
+        <time datetime="2027-04-18">18 April 2027 · Jodhpur</time>
+        <span class="h-px w-8 bg-champagne/60 sm:w-14"></span>
+      </div>
+    </div>
+
+    <button id="rs-open" type="button" class="rs-cover-open group flex cursor-pointer flex-col items-center gap-6 focus-visible:outline-none sm:gap-7" aria-controls="rs-invitation">
+      <span class="rs-envelope relative block aspect-[16/10] w-[min(78vw,31rem)] overflow-hidden rounded-md sm:w-[min(46vw,31rem)]" aria-hidden="true">
+        <img src="art/envelope-starlight.jpg" alt="" class="block h-full w-full object-cover" fetchpriority="high">
+      </span>
+      <span class="rs-open-btn inline-flex min-h-13 items-center justify-center gap-3 rounded-full px-8 py-3 text-base tracking-wide sm:text-lg">
+        <svg class="h-3.5 w-3.5 text-champagne" aria-hidden="true"><use href="#rs-spark"/></svg>
+        Enter the Evening
+        <svg class="h-3.5 w-3.5 text-champagne" aria-hidden="true"><use href="#rs-spark"/></svg>
+      </span>
+    </button>
+  </section>
+
+  <!-- Whole-Card 3D Opened Starlight Invitation -->
+  <main id="rs-invitation" hidden class="relative z-10 mx-auto my-6 w-[min(calc(100%-1.5rem),54rem)] sm:my-12 sm:w-[min(calc(100%-3rem),54rem)]">
+    <article id="rs-card" class="rs-card rounded-3xl px-5 py-10 text-center sm:px-10 sm:py-14 md:px-14">
+      <header class="mx-auto max-w-2xl">
+        <div class="relative mx-auto -mt-2 mb-5 max-w-xl overflow-hidden rounded-2xl border border-champagne/35 shadow-xl">
+          <img class="block aspect-[16/7] w-full object-cover object-top" src="art/starlight-hall.jpg" alt="Candlelit midnight palace archway under stars">
+          <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-midnight/20 via-midnight/40 to-midnight/75">
+            <svg class="h-11 w-11 text-champagne-light drop-shadow-md sm:h-12 sm:w-12" aria-hidden="true"><use href="#rs-star"/></svg>
+            <span class="mt-1 font-display text-xs uppercase tracking-[0.34em] text-champagne-light">M &amp; R</span>
+          </div>
+        </div>
+        <p class="font-display text-xs uppercase tracking-[0.3em] text-champagne/85">Royal Starlight · Wedding Invitation</p>
+        <h1 id="rs-couple" tabindex="-1" class="rs-gold-title mt-2 text-5xl font-normal leading-tight outline-none sm:text-6xl md:text-7xl">Meera &amp; Rohan</h1>
+        <p class="mx-auto mt-4 max-w-xl font-display text-lg italic leading-relaxed text-pearl/85 sm:text-xl">
+          Under a canopy of lanterns and quiet stars, join our families for vows, live strings, and a candlelit dinner in the courtyard.
+        </p>
+        <p class="mt-4 text-sm font-medium uppercase tracking-[0.18em] text-champagne-light sm:text-base">
+          <time id="rs-ceremony" datetime="2027-04-18T19:00:00+05:30">Sunday, 18 April 2027</time>
+          <span class="mx-2 text-champagne/50">·</span>
+          <span>The Banyan Pavilion, Jodhpur</span>
+        </p>
+
+        <nav class="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium tracking-wide text-champagne-light/90" aria-label="Invitation sections">
+          <a class="rs-nav-link py-2" href="#story">Our Story</a>
+          <a class="rs-nav-link py-2" href="#evening">Schedule</a>
+          <a class="rs-nav-link py-2" href="#details">Details</a>
+        </nav>
+
+        <!-- 3D Countdown Plaques -->
+        <div id="rs-countdown" hidden class="mx-auto mt-8 max-w-md">
+          <p class="font-display text-sm italic text-pearl/70">Until the lanterns are lit</p>
+          <dl class="mt-3 grid grid-cols-4 gap-2 sm:gap-3" style="perspective: 750px;">
+            <div class="rs-count-box flex flex-col-reverse rounded-xl px-1 py-2.5 sm:py-3">
+              <dt class="mt-0.5 text-[11px] uppercase tracking-wider text-champagne-light/70">Days</dt>
+              <dd class="rs-digit text-2xl text-pearl sm:text-4xl">00</dd>
+            </div>
+            <div class="rs-count-box flex flex-col-reverse rounded-xl px-1 py-2.5 sm:py-3">
+              <dt class="mt-0.5 text-[11px] uppercase tracking-wider text-champagne-light/70">Hours</dt>
+              <dd class="rs-digit text-2xl text-pearl sm:text-4xl">00</dd>
+            </div>
+            <div class="rs-count-box flex flex-col-reverse rounded-xl px-1 py-2.5 sm:py-3">
+              <dt class="mt-0.5 text-[11px] uppercase tracking-wider text-champagne-light/70">Mins</dt>
+              <dd class="rs-digit text-2xl text-pearl sm:text-4xl">00</dd>
+            </div>
+            <div class="rs-count-box flex flex-col-reverse rounded-xl px-1 py-2.5 sm:py-3">
+              <dt class="mt-0.5 text-[11px] uppercase tracking-wider text-champagne-light/70">Secs</dt>
+              <dd class="rs-digit text-2xl text-pearl sm:text-4xl">00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <a class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-champagne/50 bg-emerald-deep/70 px-5 py-2 text-sm font-medium text-champagne-light transition hover:-translate-y-0.5 hover:border-champagne-light" href="wedding.ics" download="Meera-and-Rohan-Starlight.ics">
+          <svg class="h-4 w-4 text-champagne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M9 15l2 2 4-4"/></svg>
+          Add to calendar
+        </a>
+      </header>
+
+      <!-- 3D Flip Story Cards -->
+      <section id="story" class="rs-reveal mt-16">
+        <div class="mx-auto mb-3 flex items-center justify-center gap-3 text-champagne" aria-hidden="true">
+          <span class="rs-div-rule h-px w-16 bg-gradient-to-r from-transparent to-champagne/70 sm:w-24"></span>
+          <svg class="h-7 w-7"><use href="#rs-star"/></svg>
+          <span class="rs-div-rule h-px w-16 bg-gradient-to-l from-transparent to-champagne/70 sm:w-24"></span>
+        </div>
+        <h2 class="rs-gold-title text-3xl font-normal sm:text-5xl">Our Story</h2>
+        <p class="mt-2 text-sm text-pearl/65">Tap or click any chapter card to flip it in 3D.</p>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          <div class="rs-flip-scene">
+            <button type="button" class="rs-flip-card focus-visible:outline-none" aria-pressed="false">
+              <span class="rs-face">
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Chapter I · 2022</span>
+                <span class="my-auto py-4">
+                  <span class="block font-display text-3xl font-normal text-pearl">First Coffee</span>
+                  <span class="mt-1.5 block text-sm text-pearl/70">A rainy bookstore afternoon</span>
+                </span>
+                <span class="text-xs uppercase tracking-widest text-champagne-light/80">Flip to read →</span>
+              </span>
+              <span class="rs-face rs-face-back">
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne-light">2022</span>
+                <span class="my-auto py-3 text-sm leading-relaxed text-pearl/90">One borrowed umbrella and two cups of cardamom latte turned a ten-minute pause into four hours of effortless conversation.</span>
+                <span class="text-xs uppercase tracking-widest text-champagne">Tap to flip back ↺</span>
+              </span>
+            </button>
+          </div>
+          <div class="rs-flip-scene">
+            <button type="button" class="rs-flip-card focus-visible:outline-none" aria-pressed="false">
+              <span class="rs-face">
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Chapter II · 2024</span>
+                <span class="my-auto py-4">
+                  <span class="block font-display text-3xl font-normal text-pearl">Monsoon Drive</span>
+                  <span class="mt-1.5 block text-sm text-pearl/70">Wrong turn, best evening</span>
+                </span>
+                <span class="text-xs uppercase tracking-widest text-champagne-light/80">Flip to read →</span>
+              </span>
+              <span class="rs-face rs-face-back">
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne-light">2024</span>
+                <span class="my-auto py-3 text-sm leading-relaxed text-pearl/90">We missed the highway exit outside Udaipur and stumbled upon a quiet lakeside tea stall glowing with brass lamps.</span>
+                <span class="text-xs uppercase tracking-widest text-champagne">Tap to flip back ↺</span>
+              </span>
+            </button>
+          </div>
+          <div class="rs-flip-scene">
+            <button type="button" class="rs-flip-card focus-visible:outline-none" aria-pressed="false">
+              <span class="rs-face">
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Chapter III · 2026</span>
+                <span class="my-auto py-4">
+                  <span class="block font-display text-3xl font-normal text-pearl">Under the Stars</span>
+                  <span class="mt-1.5 block text-sm text-pearl/70">A simple yes in Jodhpur</span>
+                </span>
+                <span class="text-xs uppercase tracking-widest text-champagne-light/80">Flip to read →</span>
+              </span>
+              <span class="rs-face rs-face-back">
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne-light">2026</span>
+                <span class="my-auto py-3 text-sm leading-relaxed text-pearl/90">With jasmine in the evening breeze and the sky clear above the ridge, Rohan asked — and now we celebrate with all of you.</span>
+                <span class="text-xs uppercase tracking-widest text-champagne">Tap to flip back ↺</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 3D Timeline -->
+      <section id="evening" class="rs-reveal mt-16">
+        <div class="mx-auto mb-3 flex items-center justify-center gap-3 text-champagne" aria-hidden="true">
+          <span class="rs-div-rule h-px w-16 bg-gradient-to-r from-transparent to-champagne/70 sm:w-24"></span>
+          <svg class="h-7 w-7"><use href="#rs-star"/></svg>
+          <span class="rs-div-rule h-px w-16 bg-gradient-to-l from-transparent to-champagne/70 sm:w-24"></span>
+        </div>
+        <h2 class="rs-gold-title text-3xl font-normal sm:text-5xl">Evening Schedule</h2>
+        <p class="mt-2 text-sm text-pearl/65">Hover or tap any moment for a shimmer burst</p>
+
+        <ol class="rs-timeline mx-auto mt-7 max-w-md space-y-3 text-left text-sm text-pearl/90 sm:text-base">
+          <li class="rs-row"><time datetime="18:30">6:30 pm</time><span>Arrival &amp; rose-cardamom welcome</span></li>
+          <li class="rs-row"><time datetime="19:00">7:00 pm</time><span>Candlelit vows under the banyan</span></li>
+          <li class="rs-row"><time datetime="20:00">8:00 pm</time><span>Courtyard cocktails &amp; live santoor</span></li>
+          <li class="rs-row"><time datetime="21:00">9:00 pm</time><span>Starlight dinner &amp; midnight desserts</span></li>
+        </ol>
+        <p class="mt-3 text-xs text-pearl/55">All times are in India Standard Time (IST).</p>
+      </section>
+
+      <!-- Details & FAQs -->
+      <section id="details" class="rs-reveal mt-16">
+        <div class="mx-auto mb-3 flex items-center justify-center gap-3 text-champagne" aria-hidden="true">
+          <span class="rs-div-rule h-px w-16 bg-gradient-to-r from-transparent to-champagne/70 sm:w-24"></span>
+          <svg class="h-7 w-7"><use href="#rs-star"/></svg>
+          <span class="rs-div-rule h-px w-16 bg-gradient-to-l from-transparent to-champagne/70 sm:w-24"></span>
+        </div>
+        <h2 class="rs-gold-title text-3xl font-normal sm:text-5xl">At the Pavilion</h2>
+        <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-pearl/85">
+          We await you at <strong class="text-champagne-light">The Banyan Pavilion</strong>,<br>Jodhpur, Rajasthan.
+        </p>
+        <p class="mx-auto mt-1 max-w-sm text-xs text-pearl/55">Fictional standalone design preview. No live booking or RSVP connected.</p>
+
+        <a class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-champagne/45 bg-emerald-deep/70 px-5 py-2 text-sm font-medium text-champagne-light transition hover:-translate-y-0.5 hover:border-champagne-light" href="https://www.google.com/maps/search/?api=1&amp;query=Jodhpur+Rajasthan" target="_blank" rel="noopener noreferrer">
+          <svg class="h-4 w-4 text-champagne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 15 4 10a8 8 0 0 1 16 0c0 5-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Open in Maps
+        </a>
+
+        <div class="mx-auto mt-8 max-w-md border-y border-champagne/30 text-left">
+          <details class="rs-faq border-b border-champagne/25">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-sm font-medium text-champagne-light sm:text-base">What should we wear?</summary>
+            <p class="pb-3.5 text-sm leading-relaxed text-pearl/75">Evening formal or festive Indian attire — emerald, midnight blue, champagne gold, ivory, or dusty rose look luminous under the lanterns.</p>
+          </details>
+          <details class="rs-faq">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-sm font-medium text-champagne-light sm:text-base">Is parking available?</summary>
+            <p class="pb-3.5 text-sm leading-relaxed text-pearl/75">Yes, complimentary valet arrives at the main courtyard gate from 6:00 pm onward.</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="rs-reveal mt-16 border-t border-champagne/25 pt-8">
+        <p class="font-display text-2xl italic text-champagne-light sm:text-3xl">See you beneath the stars,<br>Meera &amp; Rohan</p>
+        <button hidden id="rs-close" type="button" class="mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-champagne/40 bg-emerald-deep/60 px-5 py-2 text-sm font-medium text-champagne-light transition hover:-translate-y-0.5 hover:border-champagne-light">
+          ← Return to cover
+        </button>
+      </footer>
+    </article>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
