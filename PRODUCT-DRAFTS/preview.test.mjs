@@ -22,6 +22,11 @@ test('each preview serves one public folder on its own port',async t=>{
   assert.notEqual(servers[0].address().port,servers[1].address().port);
   const url='http://127.0.0.1:'+servers[0].address().port;
   assert.equal(await (await fetch(url)).text(),'one');
+  await writeFile(join(root,'one','public','wedding.ics'),'BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n');
+  const calendar=await fetch(url+'/wedding.ics');
+  assert.equal(calendar.status,200);
+  assert.match(calendar.headers.get('content-type'),/^text\/calendar/);
+  assert.equal(await calendar.text(),'BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n');
   for(const path of ['/..%2fnotes.json','/..%2f..%2ftwo/public/index.html','/api/events'])
     assert.equal((await fetch(url+path)).status,404);
   assert.equal((await fetch(url,{method:'POST'})).status,403);

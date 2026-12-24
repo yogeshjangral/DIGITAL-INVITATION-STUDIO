@@ -1,0 +1,22 @@
+{
+    "origin":  "Crimson Heirloom standalone draft, 24 December 2026. Original AI-generated ruby velvet curtain illustration plus original Tailwind CSS v4 layout, EN/HI/HG copy, and 3D motion code. See ORIGINS.md for details.",
+    "holder":  "Unverified. Contributor permissions, ownership, and AI generation terms require founder review.",
+    "terms":  "Private standalone development review only. No commercial approval or main-site integration.",
+    "sources":  [
+                    "ORIGINS.md",
+                    "SHA256SUMS",
+                    "src/input.css",
+                    "build-css.mjs",
+                    "public/index.html",
+                    "public/styles.css",
+                    "public/app.js"
+                ],
+    "files":  {
+                  "public/art/ruby-curtain.jpg":  {
+                                                      "sha256":  "4e7252c6794a8aa3a575032cb4108d1517392fd6e271b26f9395f40d4e4fc497"
+                                                  },
+                  "public/art/medallion-couple.jpg":  {
+                                                          "sha256":  "44c77b93f54f444d69b3d5fd85e2996dd30cb7af600e7605b3e127f84d8e642e"
+                                                      }
+              }
+}

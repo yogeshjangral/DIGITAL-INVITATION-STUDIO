@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Digital Invitation Studio//Royal Starlight Preview//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:royal-starlight-meera-rohan-2027@local-preview
+DTSTAMP:20261224T050000Z
+DTSTART:20270418T133000Z
+DTEND:20270418T183000Z
+SUMMARY:Meera & Rohan — Royal Starlight Wedding Evening
+LOCATION:The Banyan Pavilion, Jodhpur, Rajasthan (fictional preview venue)
+DESCRIPTION:An evening of vows, candlelight, and live strings beneath the stars. Sample preview event only.
+END:VEVENT
+END:VCALENDAR

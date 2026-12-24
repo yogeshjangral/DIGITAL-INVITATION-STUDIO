@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a0207">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Kavya &amp; Aarav · 26 November 2027 · Wedding Invitation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-wine" href="#letter">Skip to invitation</a>
+
+  <!-- Delicate small 3D falling ruby rose petals & gold motes -->
+  <canvas id="ch-petals" aria-hidden="true"></canvas>
+
+  <!-- Floating Top-Right Controls: Language Pill (EN | हिं | HG) + Music Toggle -->
+  <div class="fixed right-3 top-3 z-40 flex items-center gap-2 sm:right-5 sm:top-5">
+    <div id="ch-lang" class="ch-lang-pill inline-flex rounded-full p-1" role="group" aria-label="Invitation language">
+      <button type="button" class="ch-lang-btn cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wider text-gold-bright transition" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="ch-lang-btn cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold text-gold-bright transition" data-lang="hi" aria-pressed="false">हिं</button>
+      <button type="button" class="ch-lang-btn cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wider text-gold-bright transition" data-lang="hg" aria-pressed="false">HG</button>
+    </div>
+
+    <button hidden type="button" id="ch-music" class="ch-music-btn grid h-9 w-9 cursor-pointer place-items-center rounded-full sm:h-10 sm:w-10" aria-pressed="false" aria-label="Play music" title="Play music">
+      <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M13 9v14.5M25 6v14" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M12 8L26 4V9L12 13Z"/>
+        <ellipse cx="9" cy="24" rx="5" ry="3.6" transform="rotate(-22 9 24)"/>
+        <ellipse cx="21" cy="21" rx="5" ry="3.6" transform="rotate(-22 21 21)"/>
+        <path class="ch-mute" d="M5 4L28 27" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <main>
+    <!-- 1. Velvet Curtain Opening Stage revealing the Rotating 3D Royal Medallion -->
+    <section id="ch-hero" class="ch-hero flex min-h-svh flex-col items-center justify-center gap-6 px-4 py-16 text-center sm:gap-7" aria-label="Wedding invitation cover">
+      <img class="ch-hero-bg" src="art/ruby-curtain.jpg" alt="" fetchpriority="high">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-wine/45 via-wine/25 to-wine/85" aria-hidden="true"></div>
+      <!-- Ruby velvet pleated curtains open first to reveal the spinning 3D medallion -->
+      <div class="ch-curtain ch-curtain-l" aria-hidden="true"></div>
+      <div class="ch-curtain ch-curtain-r" aria-hidden="true"></div>
+
+      <!-- True 3D Spinning Double-Sided Royal Medallion (drag or hover to spin!) -->
+      <div class="ch-medallion-stage relative z-10 flex flex-col items-center">
+        <div class="ch-halo-ring" aria-hidden="true"></div>
+        <div class="ch-halo-ring ch-halo-ring-2" aria-hidden="true"></div>
+        <div id="ch-rotor" class="ch-rotor" role="img" aria-label="Rotating 3D royal wedding medallion for Kavya and Aarav">
+          <div class="ch-coin-edge" style="transform: translateZ(-5px);"></div>
+          <div class="ch-coin-edge" style="transform: translateZ(-3px);"></div>
+          <div class="ch-coin-edge" style="transform: translateZ(-1px);"></div>
+          <div class="ch-coin-edge" style="transform: translateZ(1px);"></div>
+          <div class="ch-coin-edge" style="transform: translateZ(3px);"></div>
+          <div class="ch-coin-edge" style="transform: translateZ(5px);"></div>
+
+          <!-- Front Face: Royal Couple Medallion Artwork -->
+          <div class="ch-face ch-face-front">
+            <img src="art/medallion-couple.jpg" alt="Kavya and Aarav beneath a glowing royal ruby pavilion" class="h-full w-full scale-[1.09] rounded-full object-cover" fetchpriority="high">
+            <div class="ch-face-rim" aria-hidden="true"></div>
+          </div>
+
+          <!-- Back Face: Embossed Gold K · A Royal Crest -->
+          <div class="ch-face ch-face-back">
+            <div class="flex h-full w-full flex-col items-center justify-center rounded-full border-2 border-gold/65 bg-gradient-to-br from-[#5d0b1a] via-[#31050d] to-[#1a0207] p-6 text-center shadow-inner">
+              <span class="font-serif text-[10px] uppercase tracking-[0.34em] text-gold/85" data-i18n="blessing">Shubh Vivah</span>
+              <span class="ch-gold-text my-2 text-5xl font-normal tracking-wider sm:text-6xl">K &amp; A</span>
+              <span class="my-1 h-px w-16 bg-gold/60"></span>
+              <span class="font-serif text-xs tracking-[0.28em] text-gold-bright/95">26 · 11 · 2027</span>
+              <span class="mt-2 font-serif text-[10px] uppercase tracking-[0.28em] text-gold/75">Jaipur</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-5 text-[11px] uppercase tracking-[0.26em] text-gold/65" data-i18n="dragHint">Drag to spin in 3D</p>
+      </div>
+
+      <div class="relative z-10 max-w-2xl">
+        <p class="font-serif text-xs uppercase tracking-[0.32em] text-gold-bright/90 sm:text-sm" data-i18n="eyebrow">With the blessings of our families</p>
+        <h1 class="ch-gold-text mt-2 text-5xl font-normal leading-none sm:text-7xl md:text-8xl" data-i18n="couple">Kavya &amp; Aarav</h1>
+        <div class="mt-3 flex items-center justify-center gap-3 font-serif text-xs uppercase tracking-[0.26em] text-gold/95 sm:text-sm">
+          <span class="h-px w-8 bg-gold/60 sm:w-14"></span>
+          <time datetime="2027-11-26" data-i18n="shortDate">26 November 2027 · Jaipur</time>
+          <span class="h-px w-8 bg-gold/60 sm:w-14"></span>
+        </div>
+
+        <div class="mt-7 flex flex-col items-center gap-3">
+          <button id="ch-open" type="button" class="ch-gold-pill inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-8 py-3 text-base font-medium tracking-wide" data-i18n="openBtn">Unveil the Letter</button>
+          <a href="#letter" class="text-xs uppercase tracking-[0.2em] text-gold/75 underline-offset-4 transition hover:text-gold-bright hover:underline" data-i18n="scrollHint">Scroll to unveil ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Silk Section — Sticky Scroll-Driven 3D Envelope & Rising Ivory Letter -->
+    <section id="letter" class="ch-silk-bg ch-env-track">
+      <div class="ch-env-sticky">
+        <div id="ch-env-stage" class="ch-env-stage">
+          <div class="ch-env-back"></div>
+          <article class="ch-letter-paper">
+            <div class="ch-letter-border p-4 sm:p-6">
+              <p class="font-serif text-[11px] uppercase tracking-[0.26em] text-ink-muted" data-i18n="blessing">Shubh Vivah · Auspicious Union</p>
+              <h2 class="mt-2 font-serif text-3xl font-normal text-ruby sm:text-4xl" data-i18n="couple">Kavya &amp; Aarav</h2>
+              <p class="mx-auto mt-3 max-w-sm font-serif text-sm italic leading-relaxed text-ink-ivory/90 sm:text-base" data-i18n="letterBody">
+                Together with our parents and loved ones, we warmly invite you to bless our union and share in an evening of timeless vows, music, and joy.
+              </p>
+              <p class="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted" data-i18n="letterDate">Friday · 26 November 2027 · 7:00 pm IST</p>
+            </div>
+          </article>
+          <div class="ch-env-flap"></div>
+          <div class="ch-env-front"></div>
+          <div class="ch-seal" aria-hidden="true">K·A</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Deep Wine Section — Hanging 3D Swinging Calendar Sheet & Countdown -->
+    <section id="date" class="ch-wine-bg ch-reveal px-4 py-24 text-center sm:py-28">
+      <div class="mx-auto max-w-xl">
+        <p class="font-serif text-xs uppercase tracking-[0.3em] text-gold/85" data-i18n="saveLabel">Save the Date</p>
+        <h2 class="ch-gold-text mt-2 text-4xl font-normal sm:text-5xl" data-i18n="calHeading">November 2027</h2>
+
+        <!-- Brass Hanging Rod & Swinging 3D Calendar -->
+        <div id="ch-cal-wrap" class="ch-cal-wrap mx-auto mt-10 max-w-xs sm:max-w-sm">
+          <div class="relative mx-auto h-1.5 w-44 rounded-full bg-gradient-to-r from-[#8f672f] via-[#f2d9ab] to-[#8f672f] shadow-md"></div>
+          <div class="mx-auto flex w-28 justify-between">
+            <span class="block h-5 w-1 bg-gradient-to-b from-gold-bright to-gold"></span>
+            <span class="block h-5 w-1 bg-gradient-to-b from-gold-bright to-gold"></span>
+          </div>
+
+          <div id="ch-cal-card" class="ch-cal-card relative rounded-2xl bg-ivory p-5 text-ink-ivory sm:p-6">
+            <div class="flex items-center justify-between border-b border-ink-muted/20 pb-3">
+              <span class="font-serif text-lg font-semibold text-ruby" data-i18n="monthName">November</span>
+              <span class="font-serif text-sm font-semibold tracking-widest text-ink-muted">2027</span>
+            </div>
+            <div class="mt-3 grid grid-cols-7 gap-1 text-[10px] font-bold uppercase tracking-wider text-ink-muted/80" id="ch-weekdays">
+              <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+            </div>
+            <div class="mt-2 grid grid-cols-7 gap-y-2 text-xs font-medium sm:text-sm" id="ch-cal-grid"></div>
+          </div>
+        </div>
+
+        <p class="mt-9 font-serif text-base text-ivory/85 sm:text-lg" data-i18n="dateCaption">Friday, 26 November 2027 · 7:00 pm IST</p>
+
+        <!-- Live 3D Countdown -->
+        <div id="ch-countdown" hidden class="mx-auto mt-6 grid max-w-sm grid-cols-4 gap-2 sm:gap-3">
+          <div class="ch-count-box rounded-xl py-2.5">
+            <div class="ch-digit text-2xl text-gold-bright sm:text-3xl">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-ivory/70" data-i18n="cdDays">Days</div>
+          </div>
+          <div class="ch-count-box rounded-xl py-2.5">
+            <div class="ch-digit text-2xl text-gold-bright sm:text-3xl">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-ivory/70" data-i18n="cdHours">Hours</div>
+          </div>
+          <div class="ch-count-box rounded-xl py-2.5">
+            <div class="ch-digit text-2xl text-gold-bright sm:text-3xl">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-ivory/70" data-i18n="cdMins">Mins</div>
+          </div>
+          <div class="ch-count-box rounded-xl py-2.5">
+            <div class="ch-digit text-2xl text-gold-bright sm:text-3xl">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-ivory/70" data-i18n="cdSecs">Secs</div>
+          </div>
+        </div>
+
+        <a class="ch-gold-pill mt-8 inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold" href="wedding.ics" download="Kavya-and-Aarav.ics">
+          <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M9 15l2 2 4-4"/></svg>
+          <span data-i18n="addCal">Add to Calendar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Ivory Scalloped Lace Band — 3D Schedule Timeline -->
+    <section id="schedule" class="ch-ivory-band ch-reveal px-4 py-20 text-center sm:py-24">
+      <div class="ch-lace-top" aria-hidden="true"></div>
+      <div class="mx-auto max-w-xl">
+        <p class="font-serif text-xs uppercase tracking-[0.3em] text-ink-muted" data-i18n="schedLabel">Wedding Celebration</p>
+        <h2 class="mt-2 font-serif text-4xl font-normal text-ruby sm:text-5xl" data-i18n="schedHeading">Order of Events</h2>
+        <p class="mt-2 text-sm text-ink-muted/85" data-i18n="schedSub">Hover or tap any moment along the timeline</p>
+
+        <ol class="ch-timeline mx-auto mt-8 max-w-md space-y-3 text-left text-sm sm:text-base">
+          <li class="ch-row"><time datetime="17:30">5:30 pm</time><span data-i18n="ev1">Baraat &amp; royal welcome</span></li>
+          <li class="ch-row"><time datetime="18:30">6:30 pm</time><span data-i18n="ev2">Varmala under the floral canopy</span></li>
+          <li class="ch-row"><time datetime="19:15">7:15 pm</time><span data-i18n="ev3">Pheras &amp; sacred vows</span></li>
+          <li class="ch-row"><time datetime="20:30">8:30 pm</time><span data-i18n="ev4">Royal banquet &amp; live music</span></li>
+        </ol>
+        <p class="mt-4 text-xs text-ink-muted/75" data-i18n="tzNote">All times are in India Standard Time (IST).</p>
+      </div>
+      <div class="ch-lace-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- 5. Deep Wine Arched Venue Card -->
+    <section id="venue" class="ch-wine-bg ch-reveal px-4 py-24 text-center sm:py-28">
+      <div id="ch-arch-card" class="ch-arch-card mx-auto max-w-md px-8 pb-12 pt-20 sm:px-10 sm:pt-24">
+        <p class="font-serif text-xs uppercase tracking-[0.28em] text-gold/85" data-i18n="venueLabel">The Venue</p>
+        <h2 class="ch-gold-text mt-3 text-3xl font-normal sm:text-4xl" data-i18n="venueName">Maharani Bagh Courtyard</h2>
+        <p class="mt-4 text-sm leading-relaxed text-ivory/85 sm:text-base" data-i18n="venueAddr">Civil Lines, Heritage Road,<br>Jaipur, Rajasthan 302006</p>
+        <p class="mt-2 text-xs text-ivory/55" data-i18n="previewNote">Fictional preview venue. Local draft only.</p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a class="ch-gold-pill inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold" href="https://www.google.com/maps/search/?api=1&amp;query=Jaipur+Rajasthan" target="_blank" rel="noopener noreferrer">
+            <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 15 4 10a8 8 0 0 1 16 0c0 5-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span data-i18n="openMap">Open in Maps</span>
+          </a>
+          <button id="ch-copy" type="button" class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-gold/50 bg-wine/70 px-5 py-2 text-sm font-medium text-gold-bright transition hover:-translate-y-0.5 hover:border-gold-bright">
+            <span data-i18n="copyAddr">Copy Address</span>
+          </button>
+        </div>
+        <p id="ch-copy-status" class="mt-3 min-h-5 text-xs text-gold-bright" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 6. Ivory Scalloped Lace Wishes & Family Note Band -->
+    <section id="wishes" class="ch-ivory-band ch-reveal px-4 py-20 text-center sm:py-24">
+      <div class="ch-lace-top" aria-hidden="true"></div>
+      <div class="mx-auto max-w-2xl rounded-2xl border border-gold/45 bg-[#fffcf8] p-8 shadow-lg sm:p-10">
+        <p class="font-serif text-xs uppercase tracking-[0.28em] text-ink-muted" data-i18n="wishesLabel">With Warm Regards</p>
+        <h2 class="mt-2 font-serif text-3xl font-normal text-ruby sm:text-4xl" data-i18n="wishesHeading">Your Presence is Our Blessing</h2>
+
+        <div class="mt-8 grid gap-6 border-y border-ink-muted/15 py-6 text-center sm:grid-cols-2 sm:text-left">
+          <div>
+            <h3 class="font-serif text-sm font-semibold uppercase tracking-[0.18em] text-ruby" data-i18n="hostsTitle">Hosted By</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-ivory/85" data-i18n="hostsBody">The Sharma &amp; Mehta Families<br>Warmly welcoming all relatives &amp; friends</p>
+          </div>
+          <div>
+            <h3 class="font-serif text-sm font-semibold uppercase tracking-[0.18em] text-ruby" data-i18n="attireTitle">Dress Code</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-ivory/85" data-i18n="attireBody">Royal Indian festive or evening formals.<br>Deep ruby, gold, ivory &amp; emerald tones.</p>
+          </div>
+        </div>
+
+        <p class="mt-6 font-serif text-xl italic text-ruby" data-i18n="signoff">With love, Kavya &amp; Aarav</p>
+        <a href="#ch-hero" class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-ruby/30 bg-ivory px-6 py-2 text-sm font-semibold text-ruby transition hover:-translate-y-0.5 hover:border-ruby" data-i18n="backTop">↑ Back to Top</a>
+      </div>
+      <div class="ch-lace-bottom" aria-hidden="true"></div>
+    </section>
+
+    <footer class="bg-wine px-4 py-10 text-center text-xs tracking-widest text-gold/65">
+      <p data-i18n="footerNote">KAVYA &amp; AARAV · 26 NOVEMBER 2027 · PREVIEW EDITION</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -30,15 +30,8 @@
     <img src="art/lake.png" alt="" fetchpriority="high">
   </picture>
 
-  <canvas id="snow" aria-hidden="true"></canvas>
-  <button hidden id="snow-toggle" class="music snow-toggle" type="button" aria-label="Falling snow" aria-pressed="true" title="Stop snow">
-    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path id="branch" d="M16 2V30M12 5L16 9L20 5M12 27L16 23L20 27"/>
-      <use href="#branch" transform="rotate(60 16 16)"/>
-      <use href="#branch" transform="rotate(-60 16 16)"/>
-      <path class="mute" d="M4 4L28 28"/>
-    </svg>
-  </button>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <canvas id="petals-front" aria-hidden="true"></canvas>
   <button hidden id="music" class="music" type="button" aria-label="Play music" aria-pressed="false" title="Play music">
     <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
       <path d="M13 9v14.5M25 6v14" stroke="currentColor" stroke-width="2"/>
@@ -86,7 +79,6 @@
       <nav aria-label="Wedding details">
         <a href="#evening">Schedule</a>
         <a href="#arrival">Directions</a>
-        <a href="#rsvp">RSVP</a>
       </nav>
       <div class="countdown" hidden>
         <p>Until our nikah</p>
@@ -134,31 +126,6 @@
       </details>
     </section>
 
-    <section id="rsvp">
-      <div class="divider" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
-      <h2>Will you join us?</h2>
-      <p>Please reply by 24 January 2027.</p>
-      <p class="small" id="demo">Preview only. Use a sample name. Replies stay on this page and disappear on reload.</p>
-      <form id="reply" autocomplete="off" aria-describedby="demo" hidden>
-        <label for="guest">Your name</label>
-        <input id="guest" name="guest" required maxlength="80" pattern=".*\S.*" title="Enter a name with at least one visible character.">
-        <fieldset>
-          <legend>Attendance</legend>
-          <label><input type="radio" name="answer" value="yes" required> I’ll be there</label>
-          <label><input type="radio" name="answer" value="no"> I can’t attend</label>
-        </fieldset>
-        <div id="party" hidden>
-          <label for="count">Guests, including you</label>
-          <select id="count" name="count"><option>1</option><option>2</option><option>3</option><option>4</option></select>
-        </div>
-        <button class="seal-action" type="submit">Confirm reply</button>
-      </form>
-      <div id="confirmation" hidden>
-        <p tabindex="-1" role="status"></p>
-        <button id="edit" type="button" class="link">Edit reply</button>
-      </div>
-      <noscript>Enable JavaScript to try the sample RSVP.</noscript>
-    </section>
     <footer>
       <p>With love,<br>Noor &amp; Zain</p>
       <button hidden id="close" class="link" type="button">Return to envelope</button>

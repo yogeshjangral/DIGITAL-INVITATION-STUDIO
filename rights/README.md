@@ -36,7 +36,7 @@ For both, document synchronization, streaming, paid templates, customization, pu
 
 ## Standalone media
 
-Keep new invitation artwork in `PRODUCT-DRAFTS/<slug>/public/`. A recovered standalone preview such as [Lotus at Dusk](../INVITATION-WEBSITE-PRODUCTS/lotus-at-dusk/asset-register.json) uses its existing `art/` directory. Place `asset-register.json` directly in the draft folder, outside the served files. Keep the record specific to that design.
+Keep new invitation artwork in `PRODUCT-DRAFTS/<slug>/public/`. The [Lotus at Dusk register](../PRODUCT-DRAFTS/lotus-at-dusk/asset-register.json) shows how to record files under `public/art/`. Place `asset-register.json` directly in the draft folder, outside the served files. Keep the record specific to that design.
 
 - Document the creator and inputs in `origin`, describe known ownership or uncertainties in `holder` and record restrictions in `terms`.
 - List the draft-relative provenance and supporting files in `sources`. Map each media path relative to the draft folder to its `sha256` in `files`. The Lotus register shows the format. A new draft uses paths such as `public/illustration.svg`.

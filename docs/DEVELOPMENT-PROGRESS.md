@@ -1,5 +1,9 @@
 # Current status and handoff
 
+## December 24, 2026 - Lotus at Dusk in PRODUCT-DRAFTS
+
+The [move handoff](team/2026-12-24-yogesh-lotus-draft-move.md) covers the new paths, draft preview and preserved [port 4327](http://127.0.0.1:4327/). All nine guest files match their original hashes. Both catalogues remain unchanged.
+
 ## December 24, 2026 - Standalone rights checks
 
 The [rights handoff](team/2026-12-24-yogesh-standalone-rights.md) records the local asset register for Lotus at Dusk and restored name checks for the eleven connected websites. Standalone artwork remains outside the studio release. Commercial clearance is pending.

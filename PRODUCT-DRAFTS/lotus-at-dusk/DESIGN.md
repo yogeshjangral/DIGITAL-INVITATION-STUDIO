@@ -126,7 +126,7 @@ The letter leaves 1rem on either side until it reaches 42rem. At 52rem and below
 
 ## Elevation & Depth
 
-The entire letter casts one soft brown shadow (0 15px 48px #49280f4d). Each section lies flat on the paper. Two drop shadows follow the envelope edges. Snow scatters from the seal as the flap pivots. The illustrated insert rises and expands into the letter, followed by an ink reveal across the names. The lotus opens at the reply form. Reduced motion removes snow and reveals the letter and reply controls immediately.
+The entire letter floats as layered ivory cotton stationery with stacked paper edges and a dynamic directional shadow. Two dynamic drop shadows follow the tilted envelope edges. Deep red rose petals, five-petal crimson blossoms, and botanical green rose leaves tumble continuously in 3D across both the cover and the opened letter, bursting outward when the wax seal opens, when the letter reveals, and when a schedule row is tapped. The opened card responds gently to pointer tilt, golden surface sheen, subtle floating breath, and scroll-velocity micro-tilt. Inside the letter, the terrace painting settles in 3D, header copy staggers in, countdown plaques lift with flipping digits on each tick, the schedule displays a vertical gold timeline with a gliding glint and 3D-tilting ivory rows whose faceted diamond jewels spin on hover, FAQ answers glide open, lotus dividers breathe gently, and the closing signature reveals on scroll. The RSVP form section has been removed. Reduced motion removes 3D tilt, floating, sheen, flipping, timeline glint, and falling petals and reveals the letter immediately.
 
 ## Shapes
 
@@ -135,7 +135,7 @@ Square paper corners meet a double inset border. Each section opens with a 3rem 
 ## Components
 
 - **Seal action** pairs the envelope and its label in one button. Opening and confirming share a gold inset line, brighter hover and .97 pressed scale.
-- **Snow** uses the upper left control. Snowflakes drift behind the open sheet and stop when the page is hidden. The snow control and music control scroll with the page on narrow screens.
+- **3D red flower petals & leaves** replace snowfall with no top-left toggle icon. Velvet scarlet, garnet, and ruby rose petals, five-petal red blossoms, botanical rose leaves with veins, and subtle gold dusk motes drift continuously in 3D perspective on both the cover and the opened letter, softly easing opacity over the inner reading column so text stays crisp.
 - **Music** stays fixed at the top right on wide screens. At 52rem and below, it scrolls with the page to keep the text and form clear. Playing reverses the colours and removes the mute stroke. An unavailable control dims to .7 opacity.
 - **Links** retain a gold underline and a 44px minimum target height. Hover turns the text russet.
 - **FAQ icons** use two 1.5px CSS strokes to form a plus sign. Opening a question hides the vertical stroke.

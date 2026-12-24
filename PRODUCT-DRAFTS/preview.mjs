@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 const types={
   '.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
   '.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml',
+  '.ics':'text/calendar; charset=utf-8',
   '.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp',
   '.avif':'image/avif','.gif':'image/gif','.woff2':'font/woff2','.mp3':'audio/mpeg',
   '.webm':'video/webm','.mp4':'video/mp4','.glb':'model/gltf-binary'

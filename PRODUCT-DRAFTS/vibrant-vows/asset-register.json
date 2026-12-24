@@ -1,0 +1,22 @@
+{
+    "origin":  "Vibrant Vows standalone draft, 24 December 2026. Original AI-generated illustrations (hero-arch.jpg, envelope-vibrant.jpg) plus original Tailwind CSS v4 layout, inline SVG emblems, and 3D motion code. See ORIGINS.md for details.",
+    "holder":  "Unverified. Contributor permissions, ownership, and AI generation terms require founder review.",
+    "terms":  "Private standalone development review only. No commercial approval or main-site integration.",
+    "sources":  [
+                    "ORIGINS.md",
+                    "SHA256SUMS",
+                    "src/input.css",
+                    "build-css.mjs",
+                    "public/index.html",
+                    "public/styles.css",
+                    "public/app.js"
+                ],
+    "files":  {
+                  "public/art/hero-arch.jpg":  {
+                                                   "sha256":  "8f49376f1395115603819798862b2756a3347c6af8445e785bef03f34d2f00bf"
+                                               },
+                  "public/art/envelope-vibrant.jpg":  {
+                                                          "sha256":  "da362cddfc852ef745cb9f605b746c2826f2efd0c54d51ba3c606c5b13166e0a"
+                                                      }
+              }
+}

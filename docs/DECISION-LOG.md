@@ -1,5 +1,9 @@
 # Decision log
 
+## December 24, 2026 - Lotus at Dusk moved to drafts
+
+Yogesh moved the existing standalone invitation to `PRODUCT-DRAFTS/lotus-at-dusk/`. This supersedes its original location beside the product library. Keep only guest-facing files in `public/`. No integration was requested.
+
 ## December 24, 2026 - Separate garden invitation preview
 
 Yogesh requested an independent design outside the main website. Keep Lotus at Dusk beside the imported products directory and serve it separately. This request covers a local prototype only.

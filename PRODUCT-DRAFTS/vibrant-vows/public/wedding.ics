@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Digital Invitation Studio//Vibrant Vows Preview//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vibrant-vows-ananya-kabir-2027@local-preview
+DTSTAMP:20261224T043000Z
+DTSTART:20270320T123000Z
+DTEND:20270320T173000Z
+SUMMARY:Ananya & Kabir — Vibrant Vows Wedding Celebration
+LOCATION:Surya Bagh Courtyard, Jaipur, Rajasthan (fictional preview venue)
+DESCRIPTION:Join us for a joyful evening of vows, live music, and dinner under marigold canopies. Sample preview event only.
+END:VEVENT
+END:VCALENDAR

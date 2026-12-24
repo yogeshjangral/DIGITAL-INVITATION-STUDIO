@@ -29,7 +29,7 @@ const server = createServer(async (request, response) => {
     return;
   }
   try {
-    const bytes = await readFile(new URL('.' + file, import.meta.url));
+    const bytes = await readFile(new URL('./public' + file, import.meta.url));
     response.writeHead(200, { 'Content-Type': files.get(file), 'Content-Length': bytes.length });
     response.end(request.method === 'HEAD' ? undefined : bytes);
   } catch {

@@ -1,0 +1,22 @@
+{
+    "origin":  "Royal Starlight standalone draft, 24 December 2026. Original AI-generated illustrations (starlight-hall.jpg, envelope-starlight.jpg) plus original Tailwind CSS v4 layout, inline SVG emblems, and 3D motion code. See ORIGINS.md for details.",
+    "holder":  "Unverified. Contributor permissions, ownership, and AI generation terms require founder review.",
+    "terms":  "Private standalone development review only. No commercial approval or main-site integration.",
+    "sources":  [
+                    "ORIGINS.md",
+                    "SHA256SUMS",
+                    "src/input.css",
+                    "build-css.mjs",
+                    "public/index.html",
+                    "public/styles.css",
+                    "public/app.js"
+                ],
+    "files":  {
+                  "public/art/starlight-hall.jpg":  {
+                                                        "sha256":  "de53790c4bd129de16e7db14064cab5f64850e75215f71f1f58c7b56b8e1457d"
+                                                    },
+                  "public/art/envelope-starlight.jpg":  {
+                                                            "sha256":  "3aabf1203acaea25b89382baf066c775ea81af9d1ccd5e88ba067b53544ae6d8"
+                                                        }
+              }
+}

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Digital Invitation Studio//Crimson Heirloom Preview//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:crimson-heirloom-kavya-aarav-2027@local-preview
+DTSTAMP:20261224T050500Z
+DTSTART:20271126T133000Z
+DTEND:20271126T183000Z
+SUMMARY:Kavya & Aarav — Wedding Celebration
+LOCATION:Maharani Bagh Courtyard, Jaipur, Rajasthan (fictional preview venue)
+DESCRIPTION:Join our families for an evening of vows, live music, and dinner. Sample preview event only.
+END:VEVENT
+END:VCALENDAR
