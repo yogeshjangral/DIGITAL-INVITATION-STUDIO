@@ -2,6 +2,13 @@
   <header>
     <a class="studio-link" routerLink="/templates">← Browse templates</a>
     <h1>Invitation Editor</h1>
+    @if (ready() && !edit()) {
+      @if(selection; as chosen){
+        <p class="chosen"><strong>{{chosen.name}}</strong> · {{chosen.tier}} · {{chosen.total}}<br>
+        {{chosen.hosting}} months of hosting
+        <a class="studio-link" [routerLink]="['/preview',card.template]" [queryParams]="{extra:chosen.months || null}">Review design</a></p>
+      }
+    }
   </header>
   @if (ready()) {
     @if (compact()) {
@@ -39,7 +46,7 @@
       <div class="draft">
         <div class="draft-status">
           <span role="status">{{ processing() ? 'Preparing media...' : status() || (!studio.user() ? 'Draft not saved' : 'Save this invitation first. Private autosave starts when you reopen it.') }}</span>
-          @if (compact()) {
+          @if (compact() && later()) {
             <button type="button" #shortcut class="studio-link jump" aria-controls="draft-preview"
               [attr.aria-expanded]="expanded()" (click)="jumpToPreview()">Preview</button>
           }

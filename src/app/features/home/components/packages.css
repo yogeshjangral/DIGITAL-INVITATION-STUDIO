@@ -11,6 +11,9 @@ p,li,td,th,.demo {font-size:.94rem;line-height:1.55}
 button {cursor:pointer;border-radius:3rem;color:var(--wine);min-height:44px;font-weight:600;font-size:clamp(.75rem,2.8vw,.9rem);padding:0 clamp(.55rem,2vw,1.45rem)}
 button[aria-pressed=true],.featured .choose,.choose:hover {background:var(--wine);color:white}
 .note,.terms {color:#70594e;font-size:.875rem}
+.custom-art{background:#6b1731}.custom-art,.example{display:block;overflow:hidden;border-radius:.6rem;margin-bottom:1rem;height:clamp(130px,12vw,172px);align-content:center}
+.example app-venue{display:block}
+#exclusive{background:linear-gradient(150deg,#f3dfb9,#fffaf0 65%)}
 .plans {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.7rem}
 article {display:flex;flex-direction:column;background:#fffcf6;border-radius:1.15rem;border:1px solid #d8c8ae;padding:clamp(1.2rem,2.2vw,2rem);scroll-margin-top:6rem}
 .featured {border:1px solid var(--wine);box-shadow:0 0 0 4px #d5b57555,0 15px 32px #510f2110}

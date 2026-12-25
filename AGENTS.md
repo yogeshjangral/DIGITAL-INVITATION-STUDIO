@@ -6,6 +6,10 @@ Applies to both founders, collaborators and their agents. Start each new product
 
 Only Raghav's explicit permission to add that specific version to the main website authorizes integration. A preview request, positive feedback, another contributor's approval or a hidden listing does not qualify. Until then keep the draft out of the website, generated release, offline catalogue and included product list. Record the permission and version in the handoff before integration. Integration does not authorize publishing, pushing, or commercial clearance.
 
+### Original AI-assisted products
+
+Every founder, contributor and AI agent on every machine must follow the [creation and evidence procedure](PRODUCT-DRAFTS/README.md#original-prompts-and-creative-records) from the first prompt through each revision. Copy the shared rights templates into the draft before generation. Document human decisions, tool terms, source files and permissions. Never assume original prompts establish ownership, exclusivity or commercial clearance. Never resell or reuse an Exclusive customer's design.
+
 ## Shared development tools
 
 Default to repository scope for new portable project skills and reusable tool settings so both founders receive them in the same checkout. Put Codex skills in `.agents/skills/<name>/`. Verify the source, version and redistribution terms, include required notices and document setup in docs/README.md. Keep personal configuration, credentials, sign-ins, downloaded engines and caches local. Document separate setup for account-bound plugins and machine-specific integrations. Prefer the repository copy if a personal skill has the same name.

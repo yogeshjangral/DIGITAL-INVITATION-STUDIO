@@ -1,3 +1,5 @@
+import { extraMonths,estimate,hostedPlans } from '../../core/package-guide';
+import { tierFor } from '../../core/template-engine';
 import { HostedComponent } from '../../shared/experience/websites/hosted';
 import { TeaserComponent } from '../../shared/experience/websites/teaser';
 import { termsVersion } from '../../core/invitations';
@@ -21,9 +23,11 @@ import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/u
     .draft button.studio-link {display:block}
     .draft-status {display:flex;align-items:center;justify-content:space-between;gap:.75rem;overflow-wrap:anywhere}
     .draft .jump {margin:0;min-height:44px;flex:none}
+    .draft-status{min-height:44px}
 
     .studio-page { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); column-gap:3rem; align-items:start; }
     .preview { grid-area:1/2/4/3; position:sticky; top:1rem; text-align:center; }
+    .chosen {margin:.6rem 0;color:#65152b;font-size:.95rem;line-height:1.6}
     .save-help { margin:1rem 0; line-height:1.65; }
     .toggle-preview { width:100%; margin-top:1rem; }
     .toggle-preview[aria-expanded=true] { margin-bottom:1rem; }
@@ -46,6 +50,14 @@ import { PrimaryButtonComponent, SecondaryButtonComponent } from '../../shared/u
 })
 export default class EditorComponent implements OnChanges {
   readonly id = input('marigold-veranda', {transform: designId});
+  readonly extra=input('');
+  protected readonly later=signal(false);
+  protected get selection(){
+    const tier=tierFor(this.card.template);
+    const months=extraMonths(this.extra());
+    return tier && {tier,months,name:websites.find(item=>item.id===this.card.template)?.name,
+      total:estimate(tier,months),hosting:hostedPlans[tier].months+months};
+  }
   readonly edit = input('');
   readonly version = input<string>();
   protected readonly library = websites;
@@ -121,6 +133,9 @@ export default class EditorComponent implements OnChanges {
   protected undoRemoval?: () => void;
 
   constructor() {
+    const track=()=>this.later.set((this.previewToggle()?.nativeElement.getBoundingClientRect().bottom ?? 0)<0);
+    window.addEventListener('scroll',track,{passive:true});
+    inject(DestroyRef).onDestroy(()=>window.removeEventListener('scroll',track));
     const resize=()=>this.compact.set(!!this.narrow?.matches);
     this.narrow?.addEventListener?.('change',resize);
     inject(DestroyRef).onDestroy(()=>{
@@ -319,6 +334,7 @@ export default class EditorComponent implements OnChanges {
 
   protected revision = 0;
   async ngOnChanges() {
+    this.later.set(false);
     this.returnPoint=undefined;
     this.lastField=undefined;
     this.returning.set(false);
@@ -360,6 +376,12 @@ export default class EditorComponent implements OnChanges {
           this.studio.pending = undefined;
         } else {
           this.card = sample(master.id,master.version);
+          const info=(this.router.currentNavigation() ?? this.router.lastSuccessfulNavigation())?.extras.info as {trial?:{template:string;names:string;date:string}}|undefined;
+          if(info?.trial?.template===master.id){
+            this.card.names=info.trial.names;
+            this.card.date=info.trial.date;
+            delete info.trial;
+          }
         }
       }
       this.ready.set(true);

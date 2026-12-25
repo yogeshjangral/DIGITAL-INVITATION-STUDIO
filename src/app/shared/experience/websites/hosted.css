@@ -3,6 +3,12 @@ article {container-type:inline-size; text-align:center; color:#753119; backgroun
   --accent:#862f17; --paper:#fff2d7; --text:#743018; --seal:#9a3416; --shine:#ef9752}
 .night {--paper:#101c42; --text:#fff3d4; --accent:#ffda92; --seal:#214570; --shine:#6fb8ce; background:var(--paper); color:var(--text)}
 .lagoon {--paper:#062c36; --seal:#12565a; --shine:#65caba}
+.embedded:not(:has(.paper)){min-height:100cqh;display:flex;flex-direction:column;justify-content:space-evenly}
+.embedded .seal{padding-block:8px 14px;min-height:113px;gap:6px}
+.embedded .title{padding-block:8cqw 6cqw}
+.embedded h1{font-size:11.2cqw}
+.embedded .kicker{font-size:clamp(.68rem,3.5cqw,.78rem);letter-spacing:.14em}
+.embedded .date{font-size:clamp(.86rem,5cqw,1.1rem)}
 .cover {display:flex; flex-direction:column}
 .title {padding:9cqw 4cqw 6cqw}
 h1 {font:italic 400 clamp(2.3rem,12cqw,5.6rem)/1.12 serif; margin:4cqw 0; letter-spacing:-.04em}
@@ -24,8 +30,20 @@ p {color:inherit; line-height:1.5}
 .tools {display:flex; justify-content:center; flex-wrap:wrap; gap:12px}
 .tools button {min-height:44px; text-decoration:underline; text-underline-offset:4px; color:var(--accent); font-size:.9rem}
 button:focus-visible {outline:3px solid currentColor;outline-offset:-3px}
-.night .cover {position:sticky; top:-34cqw}
-.night.artFirst .cover {top:0}
+.night .embedded:not(:has(.paper)){min-height:100cqh;display:flex;flex-direction:column;justify-content:space-evenly}
+.embedded .seal{padding-block:8px 14px;min-height:113px;gap:6px}
+.embedded .title{padding-block:8cqw 6cqw}
+.embedded h1{font-size:11.2cqw}
+.embedded .kicker{font-size:clamp(.68rem,3.5cqw,.78rem);letter-spacing:.14em}
+.embedded .date{font-size:clamp(.86rem,5cqw,1.1rem)}
+.cover {position:sticky; top:-34cqw}
+.night.artFirst .embedded:not(:has(.paper)){min-height:100cqh;display:flex;flex-direction:column;justify-content:space-evenly}
+.embedded .seal{padding-block:8px 14px;min-height:113px;gap:6px}
+.embedded .title{padding-block:8cqw 6cqw}
+.embedded h1{font-size:11.2cqw}
+.embedded .kicker{font-size:clamp(.68rem,3.5cqw,.78rem);letter-spacing:.14em}
+.embedded .date{font-size:clamp(.86rem,5cqw,1.1rem)}
+.cover {top:0}
 .night .paper {border-top:1px solid #ffda9255; box-shadow:0 -16px 25px #071b331c}
 @media (prefers-reduced-motion:no-preference) {
   .paper {animation:reveal .45s ease-out}

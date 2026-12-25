@@ -190,6 +190,16 @@ test('mobile discovery, customization and draft preview preserve input',{timeout
   const {chrome,worker}=await startJourney(t,true);
   const {profile,go,see,evaluate,fill,click,until}=chrome;
   await profile('mobile-editor',390);
+  await go('/#personalize');
+  await see('#names');
+  await fill('#names','Garden couple');
+  await fill('#trial-date','2028-01-03');
+  await click('app-sample .continue');
+  await see('input[name=names]');
+  assert.equal(await evaluate("document.querySelector('input[name=names]').value"),'Garden couple');
+  assert.equal(await evaluate("document.querySelector('input[name=date]').value"),'2028-01-03');
+  assert.equal(await evaluate("location.href.includes('Garden')"),false);
+  assert.equal(await evaluate("!!document.querySelector('.draft .jump')"),false);
   await go('/templates');
   await see('.websites article');
   await evaluate('document.fonts.ready.then(()=>true)');
@@ -219,6 +229,7 @@ test('mobile discovery, customization and draft preview preserve input',{timeout
   await until("document.querySelector('#draft-preview').hidden",'collapse preview');
   await evaluate("document.querySelector('input[name=venue]').focus(); document.activeElement.scrollIntoView({block:'center',behavior:'instant'})");
   await fill('input[name=venue]','Rehearsal Hall');
+  await see('.draft .jump');
   const venueTop=await top('input[name=venue]');
   assert.ok(await top('.draft .jump')<120);
   await click('.draft .jump');

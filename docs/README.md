@@ -1,5 +1,7 @@
 # Digital Invitation Studio — project handbook
 
+On each computer, use the [shared creation procedure](../PRODUCT-DRAFTS/README.md#original-prompts-and-creative-records) and [rights templates](templates/draft-rights/). Repository instructions travel with the checkout. Personal memory, sign-ins and tool settings stay local. Supply AGENTS.md and PRODUCT-DRAFTS/README.md to assistants that lack repository context.
+
 Start each new invitation in [PRODUCT-DRAFTS](../PRODUCT-DRAFTS/README.md). Only Raghav can authorize integrating a reviewed version into the studio.
 
 See [the private product library](TEMPLATE-SYSTEM.md#offline-product-library) to verify the shared checkout, add or retire a design and refresh the studio release.
@@ -7,6 +9,8 @@ See [the private product library](TEMPLATE-SYSTEM.md#offline-product-library) to
 For package selection, start with src/app/core/package-guide.ts and the home packages component. Follow the extra query parameter through the catalogue, comparison dialog and invitation preview to checkout. See the [pricing handoff](team/2026-12-21-Raghav-22-pricing.md). Server quotes and saved order records still use the checkout contract.
 
 ## Mobile browsing and editor
+
+The approved [storefront update](team/2026-12-24-Raghav-storefront-adoption.md) starts in the home hero component. SampleComponent passes a one-time trial through Angular navigation info to EditorComponent. Keep personal values out of URLs. Additional hosting months use the extra query parameter.
 
 See the [December 22 follow-up](team/2026-12-22-Raghav-remaining-critique.md) for catalogue shortcuts, editor appearance previews, RSVP correction undo and shared guest heading changes.
 

@@ -38,7 +38,7 @@ import type { Design } from './market';
           @if (d.tier) {
             <a class="checkout" [routerLink]="['/checkout',d.id]" [queryParams]="{extra:extra() || null}">Review at checkout</a>
           }
-          <a class="studio-link" [routerLink]="['/editor',d.id]">Try your details</a>
+          <a class="studio-link" [routerLink]="['/editor',d.id]" [queryParams]="{extra:extra() || null}">Personalize</a>
         </article>
       }
     </div>

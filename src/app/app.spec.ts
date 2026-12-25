@@ -69,7 +69,7 @@ describe('Studio routing', () => {
     buttons[2].click();
     harness.detectChanges();
     expect(input.value).toBe('Ali and Sam');
-    buttons[4].click();
+    sample.querySelector<HTMLButtonElement>('.reset')!.click();
     harness.detectChanges();
     expect(name()).toBe('Asha and Dev');
     for (const link of page.querySelectorAll<HTMLAnchorElement>('header a[href*="#"]')) {
@@ -91,10 +91,10 @@ describe('Studio routing', () => {
     const harness = await RouterTestingHarness.create('/');
     const hero = harness.routeNativeElement!.querySelector('app-hero-section')!;
     for(const slug of ['marigold-veranda','moonlit-regatta','amber-stepwell','marigold-veranda']) {
-      expect(hero.querySelector('.front')?.getAttribute('href')).toBe('/preview/'+slug);
-      expect(hero.querySelector('.actions a')?.getAttribute('href')).toBe('/editor/'+slug);
-      expect(hero.querySelector('.front app-venue')).toBeTruthy();
-      hero.querySelector<HTMLButtonElement>('[aria-label="Next illustration"]')!.click();
+      expect(hero.querySelector('.caption a')?.getAttribute('href')).toBe('/preview/'+slug);
+      expect(hero.querySelector('.actions a')?.getAttribute('href')).toBe('/templates');
+      expect(hero.querySelector('.phone app-venue')).toBeTruthy();
+      hero.querySelector<HTMLButtonElement>('[aria-label="Next design"]')!.click();
       harness.detectChanges();
     }
   });
@@ -349,8 +349,9 @@ describe('Studio routing', () => {
   });
 
   it('validates email before adding an address to the studio list', async () => {
-    const harness = await RouterTestingHarness.create('/');
-    const form = harness.routeNativeElement!.querySelector('app-newsletter-section form')!;
+    const harness=TestBed.createComponent((await import('./features/home/components/newsletter-section')).NewsletterSectionComponent);
+    harness.detectChanges();
+    const form = (harness.nativeElement as HTMLElement).querySelector('form')!;
     const input = form.querySelector('input')!;
     const button = form.querySelector('button')!;
     input.value = 'incomplete';
@@ -370,7 +371,7 @@ describe('Studio routing', () => {
     const harness = await RouterTestingHarness.create('/templates/rose?color=gold');
     const active = harness.routeNativeElement!.querySelectorAll('header [aria-current="page"]');
     expect(active).toHaveLength(1);
-    expect(active[0].textContent).toContain('Explore Templates');
+    expect(active[0].textContent).toContain('Designs');
   });
 
   it('closes the menu on Escape and returns focus to its trigger', async () => {

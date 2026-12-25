@@ -1,3 +1,4 @@
+import { VenueComponent } from '../../../shared/experience/websites/cover';
 import { products } from '../../../core/product-release.mjs';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -5,7 +6,7 @@ import { estimate, exclusiveRange, hostedPlans, monthlyExtension } from '../../.
 
 @Component({
   selector:'app-packages',
-  imports:[RouterLink],
+  imports:[RouterLink,VenueComponent],
   templateUrl:'./packages.html',
   styleUrl:'./packages.css',
   changeDetection:ChangeDetectionStrategy.OnPush

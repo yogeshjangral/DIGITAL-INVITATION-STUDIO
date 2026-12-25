@@ -1,0 +1,32 @@
+@if(designs.length){
+  <section aria-labelledby="hero-title">
+    <app-palace aria-hidden="true" />
+    <div class="stage">
+      <div class="copy">
+        <div class="eyeline">Invitation websites</div>
+        <h1 id="hero-title">An invitation<br>that feels <em>like you.</em></h1>
+        <p>Make a beautiful website for your celebration. Share the details, directions and RSVP in one link.</p>
+        <div class="price">From <strong>{{start}}</strong> · 2 months of hosting included</div>
+        <div class="actions">
+          <a class="primary" routerLink="/templates">Create your invitation <span aria-hidden="true">→</span></a>
+          <a class="try" routerLink="/" fragment="personalize">Try your names</a>
+        </div>
+      </div>
+      <div class="showcase" role="region" aria-label="Live invitation examples">
+        <div class="frame">
+          <button aria-label="Previous design" (click)="paused.set(true);change(-1)">‹</button>
+          @for (item of [card()]; track item.template) {
+            <div class="phone" (pointerenter)="$event.pointerType==='mouse' && paused.set(true)" (focusin)="paused.set(true)" (pointerdown)="paused.set(true)" (wheel)="paused.set(true)" tabindex="0" role="region" aria-label="Interactive guest preview">
+              <app-hosted [card]="item" context="demo" [embedded]="true" />
+            </div>
+          }
+          <button aria-label="Next design" (click)="paused.set(true);change(1)">›</button>
+        </div>
+        <div class="caption" (focusin)="pauseForLink($event)">
+          <a [routerLink]="['/preview',current().id]" [attr.aria-live]="paused()?'polite':'off'">{{current().name}} · {{ price() }} ↗</a>
+          <button class="rotate" (click)="paused.set(!paused())" [attr.aria-label]="paused()?'Resume featured designs':'Pause featured designs'">{{paused()?'▶':'Ⅱ'}}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+}

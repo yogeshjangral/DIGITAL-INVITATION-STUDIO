@@ -73,7 +73,7 @@ The registry assigns each website its package by ID. The catalogue, editor and g
 
 Search the 11 websites by name, occasion, illustration or attributes. Try regtata. Combine occasion links with package, style, color and feature filters. Filter choices appear in the URL. Search text stays in memory.
 
-Quick view opens one design. Compare up to three. Live demo simulates interactions. Customize opens the editor. Favorites, recent designs and comparison only show websites.
+Open the design artwork for a live demo or select Personalize this design to enter the editor. Compare up to three designs. The selected hosting extension follows the demo and comparison links into customization. Favorites, recent designs and comparison only show websites.
 
 Price and broader cultural filters need approved catalogue data. The dashboard suggests designs by occasion. Verified buyer reviews and seasonal controls remain planned.
 

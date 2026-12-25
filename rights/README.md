@@ -1,6 +1,6 @@
 # Commercial release file · 17 December 2026
 
-The [pricing handoff](../docs/team/2026-12-21-Raghav-22-pricing.md) records the latest source changes and updated release fingerprint. The original December 19 schedule remains a historical snapshot.
+The [December 24 audit](2026-12-24-clearance/README.md) records the current working fingerprint, corrected pricing artwork inventory, packaging checks and outstanding evidence. The [pricing handoff](../docs/team/2026-12-21-Raghav-22-pricing.md) and December 19 schedule are historical snapshots.
 
 The [December 21 homepage intro](../docs/team/2026-12-21-Raghav-22-home-intro.md) adds original CSS motion and reuses the existing header mark. Review it with the inline artwork, brand and motion checks. No permissions have been granted.
 

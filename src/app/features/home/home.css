@@ -10,18 +10,24 @@ h2 { font-size:clamp(2rem,3.5vw,4rem); letter-spacing:-.025em }
 h3 { font-size:1.7rem }
 p { margin-top:14px; color:inherit }
 .label { display:block; letter-spacing:.17em; text-transform:uppercase; font-size:.78rem; font-weight:bold; margin-bottom:18px }
-.hero { color:var(--light); background:linear-gradient(120deg,var(--deep),var(--wine) 55%,#8d303b); overflow:hidden }
-.hero .wrap { display:grid; grid-template-columns:45% 55%; align-items:center }
-.intro { position:relative; z-index:1; padding-block:clamp(42px,5vw,88px) }
-.hero p { max-width:39ch; margin-top:20px }
-.hero .label,em { color:var(--gold) }
-app-palace { width:115%; align-self:end; justify-self:center }
+.benefits{display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,65px);background:#f4e7ce;color:#602038;padding:18px var(--gutter);border-bottom:1px solid var(--line);font:1.25rem serif;text-align:center}
+.benefits span{display:flex;align-items:center;gap:clamp(12px,4vw,65px)}
+.benefits span+span:before{content:"✦";font-size:.8rem;color:#926226}
+@media(max-width:650px){.benefits{font-size:.97rem}.benefits span{flex:1;justify-content:center}}
+app-sample,app-packages,app-faq-section{display:block;scroll-margin-top:82px}
 .actions,.choices { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin-top:26px }
 a { display:inline-flex; align-items:center; min-height:46px; font-weight:600; font-size:.96rem }
 a:hover { text-decoration:underline; text-underline-offset:5px }
 .cta,.choices a { padding:10px 18px; border-radius:4px; background:var(--wine); color:var(--light) }
-.hero .cta { background:var(--gold); color:var(--deep) }
-.hero a:focus-visible { outline-color:var(--light) }
+.selection{padding-top:clamp(32px,5vw,70px)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.line a{color:var(--wine)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.gallery a{display:block;color:var(--wine)}
+.gallery h3{margin:14px 0 5px}
+.gallery span{font-weight:400}
+.gallery app-venue{display:block;overflow:hidden;border-radius:48% 48% 0 0 / 28% 28% 0 0}
+@media(max-width:700px){.gallery{display:flex;gap:18px;overflow:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px}.gallery a{flex:0 0 76%;scroll-snap-align:start}.gallery h3{font-size:1.35rem}.line{gap:0}.line h2{font-size:1.7rem}}
 .browse { text-align:center; padding-block:clamp(36px,4vw,64px) }
 .choices { justify-content:center; gap:10px }
 .choices a { color:var(--wine); background:transparent; border:1px solid #987c72; border-radius:28px }
@@ -32,9 +38,7 @@ li { counter-increment:step }
 li::before { content:'0' counter(step); display:block; font:italic 2rem serif; color:var(--wine); margin-bottom:12px }
 .questions .actions { justify-content:center; margin:0 0 48px }
 @media(max-width:800px) {
-  .hero .wrap,.columns { grid-template-columns:100% }
-  .intro { padding-bottom:12px }
-  app-palace { width:min(112%,610px) }
+  .columns { grid-template-columns:100% }
   .choices a { padding-inline:12px; font-size:.875rem }
   .actions { gap:6px 18px }
   li::before { font-size:1.35rem }

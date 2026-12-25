@@ -74,11 +74,11 @@ describe('invitation isolation',()=>{
     const harness=await RouterTestingHarness.create('/templates?format=website');
     const root=harness.routeNativeElement!;
     expect(root.querySelectorAll('.websites a[href^="/preview/"]')).toHaveLength(websites.length);
-    expect(root.querySelectorAll('.websites a[href^="/checkout/"]')).toHaveLength(websites.length);
+    expect(root.querySelectorAll('.websites a[href^="/editor/"]')).toHaveLength(websites.length);
     expect(root.querySelector('.films,.card-grid')).toBeNull();
     await harness.navigateByUrl('/templates?format=website&category=birthday');
     expect(root.querySelectorAll('.websites a[href^="/preview/"]')).toHaveLength(2);
-    expect(root.querySelectorAll('.websites a[href^="/checkout/"]')).toHaveLength(2);
+    expect(root.querySelectorAll('.websites a[href^="/editor/"]')).toHaveLength(2);
     expect(root.querySelector('.websites a')?.getAttribute('href')).toBe('/preview/moonlit-regatta');
     await expect(renderCard(sample('marigold-veranda'))).rejects.toThrow('hosted');
   });

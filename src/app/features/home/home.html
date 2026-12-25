@@ -1,21 +1,22 @@
 @if (showIntro()) {
   <app-studio-intro (finished)="showIntro.set(false)" />
 }
-<section class="hero">
-  <div class="wrap">
-    <div class="intro">
-      <span class="label">Digital invitations</span>
-      <h1>An invitation<br>with a sense<br><em>of occasion.</em></h1>
-      <p>Bring your guests together with a personal invitation website, from the first welcome to the last RSVP.</p>
-      <div class="actions">
-        <a class="cta" routerLink="/" fragment="personalize">Personalize a sample ↓</a>
-        <a routerLink="/templates">Explore templates →</a>
-      </div>
-    </div>
-    <app-palace />
+<app-hero-section id="featured" />
+<div class="benefits" aria-label="Included with every design">
+  <span>One shareable link</span><span>Venue directions</span><span>Guest RSVPs</span>
+</div>
+<section class="wrap selection" aria-labelledby="selection">
+  <div class="line"><h2 id="selection">Featured invitations</h2><a routerLink="/templates">All designs →</a></div>
+  <div class="gallery">
+    @for (item of featured; track item.id) {
+      <a [routerLink]="['/preview',item.id]">
+        <app-venue [design]="item.id" [premium]="tier(item.id)==='Premium'" [thumbnail]="true" />
+        <h3>{{item.name}} ↗</h3>
+        <span>{{item.category}} · {{estimate(tier(item.id)!,0)}}</span>
+      </a>
+    }
   </div>
 </section>
-
 <section class="wrap browse" aria-labelledby="browse">
   <h2 id="browse">Browse by occasion</h2>
   <div class="choices">
@@ -25,12 +26,10 @@
   </div>
 </section>
 
-<app-hero-section id="featured" />
 <app-sample id="personalize" />
 
 <section class="wrap block" id="how-it-works">
-  <span class="label">How it works</span>
-  <h2>From a first look to a guest list</h2>
+  <h2>How it works</h2>
   <ol class="columns">
     <li><h3>Choose a design</h3><p>Open a demo to see the invitation as your guests will see it.</p></li>
     <li><h3>Make it personal</h3><p>Add names, dates and directions. Check your invitation privately before you share it.</p></li>
@@ -40,11 +39,10 @@
 
 <app-packages id="pricing" />
 
-<app-faq-section />
+<app-faq-section id="faq" />
 <div class="wrap questions">
   <div class="actions">
     <a class="cta" routerLink="/templates">Find your invitation</a>
     <a routerLink="/contact">Ask the studio →</a>
   </div>
 </div>
-<app-newsletter-section />

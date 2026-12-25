@@ -18,6 +18,7 @@ p, label { line-height:1.55 }
   .summary div { font-size:.92rem; gap:.5rem }
 }
 
+.summary-note{max-width:60ch;margin:.6rem auto 1.4rem;text-align:center;line-height:1.6}
 .review {display:grid;grid-template-columns:1.14fr 1fr;align-items:start;gap:clamp(1rem,3vw,2.25rem)}
 .review .panel {min-width:0;border-radius:1.15rem;border:1px solid #d8c8ae}
 .review .payment {border:1px solid #68182b;box-shadow:0 0 0 4px #d5b57544}
@@ -34,7 +35,8 @@ p, label { line-height:1.55 }
 .payment button {width:100%;min-height:48px}
 .payment fieldset label:has(input[type=checkbox]) {display:flex;align-items:flex-start;font-size:.94rem}
 .payment input[type=checkbox] {flex:none;margin-top:.2rem}
-@media(max-width:49rem){.review {grid-template-columns:100%}.studio-page {max-width:36rem}}
+@media(max-width:49rem){
+.review {grid-template-columns:100%}.studio-page {max-width:36rem}}
 
 .payment a.button-primary {background:#68182b;color:white}
 .payment a.button-primary:hover {background:#510f21}
